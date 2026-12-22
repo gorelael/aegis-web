@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radiation Safety for Hospital Ancillary Staff | Aegis Health Physics</title>
+<meta name="description" content="Annual radiation safety training for environmental services, security, patient transport, facilities and other hospital staff who work near radiation. About 75 minutes, role tracks, certificate. $50 per person, or a facility license for unlimited staff.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+main.cs{max-width:960px;margin:0 auto;padding:32px 24px 48px;min-height:60vh}
+.cs-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.cs-hero h1{color:#0B2A4A;margin:6px 0 10px;font-size:clamp(28px,4vw,40px);line-height:1.1}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a6400}
+.cs-hero p{font-size:17px;color:#263746}
+.cs-list{margin:14px 0 0;padding-left:20px;color:#263746}.cs-list li{margin:6px 0}
+.panel{border:1px solid #D5DEE7;border-radius:12px;padding:24px;background:#fff}
+.panel h2{margin:0 0 6px;color:#0B2A4A;font-size:22px}
+.price{font-size:34px;font-weight:800;color:#0B2A4A;margin:4px 0}
+.price small{font-size:15px;font-weight:600;color:#5C6B7A}
+form.auth{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+form.auth label{font-size:14px;font-weight:600}
+form.auth input{min-height:46px;padding:0 12px;border:1px solid #C9D5E2;border-radius:8px;font:inherit;font-size:16px}
+.bigbtn{display:block;width:100%;min-height:50px;border:0;border-radius:8px;background:#0B2A4A;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer;margin-top:12px}
+.bigbtn[disabled]{opacity:.6;cursor:default}
+button.link{background:none;border:0;color:#163d66;font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0;font-size:15px}
+.msg{font-size:15px;padding:10px 12px;border-radius:8px;background:#F3F6F9;margin-top:10px}
+.msg.err{background:#FCEBEA;color:#8a1c15}
+.fine{font-size:13px;color:#5C6B7A;margin-top:12px}
+.who{font-size:14px;color:#5C6B7A;margin-bottom:6px}
+@media(max-width:760px){.cs-hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a href="/"><img src="/assets/logo.webp" alt="Aegis Health Physics home"></a>
+  <nav aria-label="Main"><a href="/consulting/">Consulting</a><a href="/education/" aria-current="page">Education</a><a href="/contact/">Contact</a><a href="/app/">Study app</a></nav>
+</header>
+<main class="cs">
+  <div class="cs-hero">
+    <div>
+      <span class="eyebrow">10 CFR 19.12</span>
+      <h1>Radiation Safety for Hospital Ancillary Staff</h1>
+      <p>The annual radiation safety training hospitals give staff who work near radiation but don't use it: environmental services, security, patient transport, facilities, dietary and nursing staff outside therapy units.</p>
+      <ul class="cs-list">
+        <li>Covers the worker instruction topics in 10 CFR 19.12: where radiation is, risks, precautions, rules, reporting and warnings</li>
+        <li>Signs and restricted areas, packages, therapy rooms, trash and linens, spills and alarms, pregnancy and worker rights</li>
+        <li>Role tracks: environmental services, security, patient transport, facilities and maintenance</li>
+        <li>15-question final exam and a certificate for your training file</li>
+        <li>About 75 minutes, self-paced, works on a phone. 12 months of access.</li>
+      </ul>
+    </div>
+    <div class="panel" id="side" aria-live="polite"><p>Loading…</p></div>
+  </div>
+  <p class="fine">Buying for a team? Save 10% on 3 to 5 seats and 15% on 6 to 10 at checkout. Training a whole facility? A <b>facility license</b> covers unlimited staff at one facility for $750 a year, with a roster of who has finished. Already bought seats or a license? <a href="/courses/anc/?seats=1">See your codes</a>. See the <a href="/education/#refunds">refund policy</a>.</p>
+</main>
+<footer class="site" id="contact">
+  <div class="wrap"><span>Aegis Health Physics · Tennessee · Veteran-owned</span><span><a href="mailto:info@aegishealthphysics.com">info@aegishealthphysics.com</a></span></div>
+</footer>
+<script>
+(function(){
+const COURSE="anc",PATH="/courses/anc/",PRICE=5000,LIC=75000;
+const money=c=>"$"+(c%100?(c/100).toFixed(2):String(c/100));
+const disc=n=>n>=6?0.15:n>=3?0.10:0;const unit=n=>Math.round(PRICE*(1-disc(n)));
+const side=document.getElementById("side");let sb,session,cfg;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const msg=(t,err)=>`<p class="msg${err?" err":""}">${esc(t)}</p>`;
+async function init(){
+  try{cfg=await (await fetch("/api/config")).json();sb=supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey)}
+  catch(e){side.innerHTML=msg("The course store is not available right now. Please try again shortly.",true);return}
+  session=(await sb.auth.getSession()).data.session;
+  sb.auth.onAuthStateChange((ev,s)=>{const was=session&&session.user&&session.user.id,now=s&&s.user&&s.user.id;session=s;if(ev==="SIGNED_IN"&&was===now)return;if(ev==="PASSWORD_RECOVERY")return newPassword();if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")route()});
+  route();
+}
+async function courseCall(){const r=await fetch("/api/course?id="+COURSE,{headers:{Authorization:"Bearer "+session.access_token}});return {status:r.status,body:await r.json().catch(()=>({}))}}
+async function route(){
+  if(!session)return auth("up");
+  side.innerHTML="<p>Checking your access…</p>";
+  const p=new URLSearchParams(location.search);
+  let r=await courseCall();
+  if(r.status===402&&p.get("checkout")==="success"){side.innerHTML=msg("Payment received. Unlocking your course…");for(let k=0;k<12&&r.status===402;k++){await new Promise(x=>setTimeout(x,2500));r=await courseCall();if(r.status===402){const q=await fetch("/api/seats?course="+COURSE,{headers:{Authorization:"Bearer "+session.access_token}}).then(x=>x.json()).catch(()=>({}));if((q.seats&&q.seats.length)||(q.licenses&&q.licenses.length))break}}}
+  if(p.get("checkout"))history.replaceState(null,"",PATH);
+  if(r.status===200&&r.body.html&&p.get("seats")==="1"){buy(false);return}
+  if(r.status===200&&r.body.html){if(!(r.body.access&&r.body.access.admin)||p.get("preview")==="1")return openCourse(r.body.html);if(r.body.open)buy(false);else soon();side.insertAdjacentHTML("beforeend",`<div class="fine" style="margin-top:14px;padding:10px 12px;border:1px dashed #9aa;border-radius:8px">Owner view: customers see the panel above. <a href="${PATH}?preview=1">Open the course as owner</a></div>`);return}
+  if(r.status===402)return r.body.open===false?soon():buy(p.get("checkout")==="cancel");
+  side.innerHTML=msg(r.body.error||"Something went wrong. Please try again.",true);
+}
+function whoLine(){return `<p class="who">Signed in as ${esc(session.user.email)} · <button class="link" id="out">Sign out</button></p>`}
+function bindOut(){const b=document.getElementById("out");if(b)b.onclick=()=>sb.auth.signOut()}
+function buy(cancelled){
+  const opts=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}${i?" seats":" seat (just me)"}</option>`).join("");
+  side.innerHTML=whoLine()+`<h2>Get the course</h2><div class="price">${money(PRICE)} <small>per person</small></div><p style="margin:0">One payment, 12 months of access. Retake the exam as often as you need.</p>
+  <label for="seats" style="display:block;margin:14px 0 4px;font-weight:600">How many people?</label><select id="seats" style="width:100%;padding:10px;font-size:16px;border-radius:8px;border:1px solid #c7d2dd">${opts}</select>
+  <p id="tot" style="margin:8px 0 0"></p><button class="bigbtn" id="buy">Buy now</button><div id="bout">${cancelled?msg("Checkout was cancelled. You have not been charged."):""}</div>
+  <p class="fine">Group pricing: 10% off 3 to 5 seats, 15% off 6 to 10. For 11 or more, email info@aegishealthphysics.com for an invoice at 20% off.</p><p class="fine">Buying for others? You will get one seat code per person to hand out. Payment is handled securely by Stripe. You will get an email receipt.</p><div style="margin-top:16px;padding:14px;border:2px solid #E5AC00;border-radius:10px;background:#FFFDF5"><b style="color:#0B2A4A">Facility license: ${money(LIC)} a year</b><p style="margin:4px 0 8px;font-size:15px">Unlimited staff at one facility for 12 months. You get one code to share, and a roster showing who has started and who has finished, with certificate numbers for your training records.</p><label for="fac" style="display:block;font-weight:600;font-size:14px;margin-bottom:4px">Facility name</label><input id="fac" maxlength="120" placeholder="e.g. Mercy Regional Medical Center" style="width:100%;box-sizing:border-box;padding:10px;font-size:16px;border-radius:8px;border:1px solid #c7d2dd"><button class="bigbtn" id="buyLic">Buy facility license</button><div id="lout"></div></div><div id="seatbox"></div>`;
+  bindOut();seatTools();
+  const bl=document.getElementById("buyLic");bl.onclick=async()=>{const out=document.getElementById("lout");out.innerHTML="";const fac=document.getElementById("fac").value.trim();if(fac.length<3){out.innerHTML=msg("Enter the facility name for the license.",true);return}bl.disabled=true;bl.textContent="Opening checkout…";
+    try{const r=await fetch("/api/checkout",{method:"POST",headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"},body:JSON.stringify({course:COURSE,license:true,facility:fac})});const j=await r.json();if(!r.ok)throw new Error(j.error||"Checkout failed");location.href=j.url}
+    catch(e){out.innerHTML=msg(e.message,true);bl.disabled=false;bl.textContent="Buy facility license"}};
+  const sel=document.getElementById("seats"),tot=document.getElementById("tot");
+  const upd=()=>{const n=+sel.value,u=unit(n),d=disc(n);tot.innerHTML=n===1?"":`<b>${money(u*n)}</b> for ${n} seats (${money(u)} each${d?`, ${d*100}% off`:""})`};sel.onchange=upd;upd();
+  const b=document.getElementById("buy");b.onclick=async()=>{b.disabled=true;b.textContent="Opening checkout…";
+    try{const r=await fetch("/api/checkout",{method:"POST",headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"},body:JSON.stringify({course:COURSE,seats:+sel.value})});const j=await r.json();if(!r.ok)throw new Error(j.error||"Checkout failed");location.href=j.url}
+    catch(e){document.getElementById("bout").innerHTML=msg(e.message,true);b.disabled=false;b.textContent="Buy now"}};
+}
+async function seatTools(){
+  const box=document.getElementById("seatbox");if(!box)return;
+  box.innerHTML=`<form id="rd" style="margin-top:14px;padding-top:12px;border-top:1px solid #dde4ea"><label for="code" style="display:block;font-weight:600;margin-bottom:4px">Have a seat or facility code?</label><div style="display:flex;gap:8px"><input id="code" placeholder="AEG-… or FAC-…" autocomplete="off" style="flex:1;min-width:0;padding:10px;font-size:16px;border-radius:8px;border:1px solid #c7d2dd"><button class="link" type="submit" style="white-space:nowrap">Redeem</button></div><div id="rout"></div></form><div id="mine"></div>`;
+  document.getElementById("rd").onsubmit=async e=>{e.preventDefault();const out=document.getElementById("rout");out.innerHTML="";
+    try{const r=await fetch("/api/seats",{method:"POST",headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"},body:JSON.stringify({code:document.getElementById("code").value})});const j=await r.json();if(!r.ok)throw new Error(j.error||"Could not redeem");if(j.course!==COURSE)return location.href=j.path;route()}
+    catch(err){out.innerHTML=msg(err.message,true)}};
+  try{const r=await fetch("/api/seats?course="+COURSE,{headers:{Authorization:"Bearer "+session.access_token}});const j=await r.json();const list=(j.seats||[]),lics=(j.licenses||[]);if(!list.length&&!lics.length)return;
+    const fmt=d=>d?new Date(d).toLocaleDateString():"";
+    const licHtml=lics.map(l=>`<div style="margin-top:14px;padding:12px;border-radius:8px;background:#FFF8E1;border:1px solid #F1D98A"><b>Facility license: ${esc(l.facility_name)}</b><p style="margin:4px 0;font-size:15px">Code <code style="font-size:16px;font-weight:700">${esc(l.code)}</code> · ${l.status==="active"?(new Date(l.valid_until)>new Date()?"valid through "+fmt(l.valid_until):"expired "+fmt(l.valid_until)):"refunded"}</p><p class="fine" style="margin:4px 0 8px">Share this code with your staff. Each person creates an account on this page and enters it. ${l.roster.length} redeemed, ${l.roster.filter(x=>x.completed_at).length} completed.</p>${l.roster.length?`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="text-align:left;border-bottom:1px solid #d5dee7"><th style="padding:4px">Email</th><th style="padding:4px">Started</th><th style="padding:4px">Completed</th><th style="padding:4px">Certificate</th></tr></thead><tbody>${l.roster.map(x=>`<tr style="border-bottom:1px solid #eef2f5"><td style="padding:4px">${esc(x.email||"")}</td><td style="padding:4px">${fmt(x.redeemed_at)}</td><td style="padding:4px">${x.completed_at?fmt(x.completed_at):"Not yet"}</td><td style="padding:4px">${esc(x.certificate_id||"")}</td></tr>`).join("")}</tbody></table></div>`:""}</div>`).join("");
+    document.getElementById("mine").innerHTML=licHtml+(list.length?`<div style="margin-top:14px;padding:12px;border-radius:8px;background:#F3F6F9"><b>Your seat codes</b><p class="fine" style="margin:4px 0 8px">Give one code to each learner. They create an account on this page and enter the code.</p><ul style="margin:0;padding-left:18px;font-size:14px">${list.map(x=>`<li><code>${esc(x.code)}</code> · ${x.status==="redeemed"?"used by "+esc(x.redeemed_email||""):x.status==="refunded"?"refunded":"available"}</li>`).join("")}</ul></div>`:"")}catch(e){}
+}
+function soon(){
+  side.innerHTML=whoLine()+`<h2>Get the course</h2><div class="price">${money(PRICE)} <small>per person</small></div><p style="margin:0">Online purchase isn't open yet. Email us and we'll get you enrolled.</p><a class="bigbtn" style="display:grid;place-items:center;text-decoration:none" href="mailto:info@aegishealthphysics.com?subject=Enrollment%3A%20Ancillary%20staff%20radiation%20safety%20course">Email us</a><p class="fine">Group pricing: 10% off 3 to 5 seats, 15% off 6 to 10. Training a whole department? A facility license covers unlimited staff at one facility for ${money(LIC)} a year.</p><div id="seatbox"></div>`;bindOut();seatTools()}
+function auth(mode){
+  const title=mode==="up"?"Create your account":mode==="reset"?"Reset your password":"Sign in";
+  side.innerHTML=`<h2>${title}</h2><div class="price">${money(PRICE)} <small>per person</small></div><p style="margin:0 0 4px">${mode==="up"?"Create an account to buy and start the course.":mode==="in"?"Sign in to buy or continue your course.":"We will email you a reset link."}</p>
+  <form class="auth" id="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required>${mode==="reset"?"":`<label for="pw">Password</label><input id="pw" type="password" minlength="8" autocomplete="${mode==="up"?"new-password":"current-password"}" required>`}<button class="bigbtn" type="submit">${mode==="up"?"Create account":mode==="reset"?"Send reset link":"Sign in"}</button></form><div id="aout"></div>
+  <p style="margin:10px 0 0">${mode==="up"?'<button class="link" data-m="in">Already have an account? Sign in</button>':'<button class="link" data-m="up">New here? Create an account</button>'}${mode==="in"?' &nbsp; <button class="link" data-m="reset">Forgot password?</button>':''}</p>`;
+  side.querySelectorAll("button[data-m]").forEach(b=>b.onclick=()=>auth(b.dataset.m));
+  const f=document.getElementById("f"),out=document.getElementById("aout");
+  f.onsubmit=async e=>{e.preventDefault();const go=f.querySelector("button");go.disabled=true;out.innerHTML="";const em=f.em.value.trim(),pw=f.pw?f.pw.value:"";let r;
+    if(mode==="up")r=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+PATH}});
+    else if(mode==="reset")r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+PATH});
+    else r=await sb.auth.signInWithPassword({email:em,password:pw});
+    go.disabled=false;
+    if(r.error)return out.innerHTML=msg(r.error.message,true);
+    if(mode==="reset")return out.innerHTML=msg("Check your email for a reset link.");
+    if(mode==="up"&&!r.data.session)out.innerHTML=msg("Check your email to confirm your account, then come back and sign in.")};
+}
+function newPassword(){side.innerHTML=`<h2>Choose a new password</h2><form class="auth" id="np"><label for="pw">New password</label><input id="pw" type="password" minlength="8" autocomplete="new-password" required><button class="bigbtn" type="submit">Save password</button></form><div id="nout"></div>`;
+  document.getElementById("np").onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:e.target.pw.value});if(error)return document.getElementById("nout").innerHTML=msg(error.message,true);route()}}
+function openCourse(html){
+  const boot='<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script><script>window.AEGIS_SB=supabase.createClient('+JSON.stringify(cfg.supabaseUrl)+','+JSON.stringify(cfg.supabaseAnonKey)+');<\/script>';
+  const i=html.indexOf('<script src="/courses/aegis-config.js">');
+  html=i>=0?html.slice(0,i)+boot+html.slice(i):html.replace("</body>",boot+"</body>");
+  document.open();document.write(html);document.close();
+}
+init();
+})();
+</script>
+</body>
+</html>

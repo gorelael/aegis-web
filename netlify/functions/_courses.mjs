@@ -1,0 +1,31 @@
+// Training courses sold one at a time. Price in cents; access in days.
+// sellable: false = listed but not for sale yet (awaiting a state or board confirmation).
+const xr = (ed, state, aud, price, sellable, status) => ({
+  name: `X-ray Operator Radiation Safety: ${state} Edition${aud ? " (" + aud + ")" : ""}`,
+  price, days: 365, path: `/courses/xr-${ed}/`, page: "xray", edition: ed, sellable, status,
+});
+export const COURSES = {
+  "dot-ram": { name: "DOT Hazmat Shipper Training: Radioactive Materials", price: 14900, days: 365, path: "/courses/dot-ram/", page: "dot-ram", sellable: true },
+  "rpt": { name: "Radiopharmaceutical Therapy Safety for Clinical and Outpatient Staff", price: 15000, days: 365, path: "/courses/rpt/", page: "rpt", sellable: true },
+  // license: optional facility license (unlimited staff at one facility for its term). cert: course_id recorded on completions.
+  "anc": { name: "Radiation Safety for Hospital Ancillary Staff", price: 5000, days: 365, path: "/courses/anc/", page: "anc", sellable: true, cert: "AEGIS-ANC", license: { price: 75000, days: 365 } },
+  "rso": { name: "The Medical RSO: Running a Radiation Safety Program", price: 25000, days: 365, path: "/courses/rso/", page: "rso", sellable: true },
+  // Downloadable document package: one license per facility, 12 months of downloads and updates.
+  "rso-pkg": { name: "RSO Program Package: Radiation Safety Program Templates", price: 39900, days: 365, path: "/courses/rso-pkg/", kind: "download", sellable: true },
+  // Online question bank (one person per purchase); access is checked in the database by has_nmt_access().
+  "nmt-bank": { name: "Nuclear Medicine Technologist Exam Prep (ARRT(N) and NMTCB CNMT)", price: 15000, days: 183, path: "/nmt/app/", kind: "qbank", sellable: true },
+  "fluoro": { name: "Fluoroscopy Radiation Safety for the Technologist", price: 15000, days: 365, path: "/courses/fluoro/", page: "fluoro", sellable: true },
+  "xr-ga-med": xr("ga-med", "Georgia", "Medical", 15900, true),
+  "xr-ga-dent": xr("ga-dent", "Georgia", "Dental", 15900, true),
+  "xr-ga-vet": xr("ga-vet", "Georgia", "Veterinary", 15900, true),
+  "xr-al": xr("al", "Alabama", "", 12900, true),
+  "xr-sc-vet": xr("sc-vet", "South Carolina", "Veterinary", 12900, true),
+  "xr-ky-dent": xr("ky-dent", "Kentucky", "Dental", 15900, false, "Pending confirmation from the Kentucky Board of Dentistry"),
+  "xr-tn": xr("tn", "Tennessee", "Medical", 9900, false, "Pending Tennessee Board of Medical Examiners approval"),
+  "xr-ms": xr("ms", "Mississippi", "Limited operators", 12900, false, "Pending Mississippi Board of Medical Licensure approval"),
+};
+
+// Group pricing: discount by number of seats bought in one order. 11 or more: invoice by request.
+export const MAX_SEATS = 10;
+export const groupDiscount = (n) => (n >= 6 ? 0.15 : n >= 3 ? 0.10 : 0);
+export const unitPrice = (c, n) => Math.round(c.price * (1 - groupDiscount(n)));

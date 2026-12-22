@@ -1,0 +1,16 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/about/*"
+  to = "/contact/#about"
+  status = 301
+
+[[redirects]]
+  from = "/about"
+  to = "/contact/#about"
+  status = 301

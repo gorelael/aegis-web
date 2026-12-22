@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner Dashboard | Aegis Health Physics</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#0B2A4A;--ink:#263746;--mut:#5C6B7A;--line:#D5DEE7;--bg:#F3F6F9;--gold:#E5AC00;--ok:#1d7a46;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 16px}
+header .in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:18px;letter-spacing:.02em}header b span{color:var(--gold)}
+header button{background:none;border:1px solid #ffffff66;color:#fff;border-radius:6px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px}
+h1{margin:0 0 4px;color:var(--navy);font-size:24px}h2{margin:0 0 12px;color:var(--navy);font-size:18px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 20px}
+form{display:flex;flex-direction:column;gap:10px;max-width:380px}
+label{font-weight:600;font-size:14px}
+input{min-height:46px;padding:0 12px;border:1px solid #C9D5E2;border-radius:8px;font:inherit}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:8px;min-height:46px;font:inherit;font-weight:700;cursor:pointer}
+.msg{padding:10px 12px;border-radius:8px;background:var(--bg);font-size:15px}.msg.err{background:#FCEBEA;color:#8a1c15}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.tile .v{font-size:28px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.tile .k{font-size:13px;color:var(--mut)}
+.mode{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.mode.test{background:#FFF4D6;color:#8a6400}.mode.live{background:#E6F6EE;color:var(--ok)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+td.num,th.num{text-align:right}
+.pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.pill.y{background:#E6F6EE;color:var(--ok)}.pill.n{background:#EEF1F4;color:var(--mut)}.pill.r{background:#FCEBEA;color:var(--bad)}
+.filter{min-height:40px;width:100%;max-width:320px;margin-bottom:12px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.links a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--navy);text-decoration:none;background:#fff}
+.links a b{display:block}.links a small{color:var(--mut)}
+.links a:hover{border-color:var(--navy)}
+tr.click{cursor:pointer}tr.click:hover td{background:#F3F6F9}tr.sel td{background:#FFF8E1}
+.detail{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.detail h3{margin:0 0 4px;color:var(--navy);font-size:17px}
+.empty{color:var(--mut);font-size:15px;padding:8px 0}
+</style>
+</head>
+<body>
+<header><div class="in"><b>AEGIS <span>·</span> Owner Dashboard</b><span id="who"></span></div></header>
+<main id="root"><div class="panel"><p class="msg">Loading…</p></div></main>
+<script>
+const root=document.getElementById("root"),who=document.getElementById("who");let sb,session;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=(c,cur="usd")=>new Intl.NumberFormat("en-US",{style:"currency",currency:cur.toUpperCase()}).format((c||0)/100);
+const day=d=>d?new Date(d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"—";
+async function init(){
+  try{const c=await (await fetch("/api/config")).json();sb=supabase.createClient(c.supabaseUrl,c.supabaseAnonKey)}
+  catch(e){root.innerHTML='<div class="panel"><p class="msg err">Could not reach the site settings. Try again shortly.</p></div>';return}
+  session=(await sb.auth.getSession()).data.session;
+  sb.auth.onAuthStateChange((ev,s)=>{const was=session&&session.user&&session.user.id,now=s&&s.user&&s.user.id;session=s;if(ev==="SIGNED_IN"&&was===now)return;if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")route()});
+  route();
+}
+function route(){who.innerHTML="";if(!session)return signIn();
+  const b=document.createElement("button");b.textContent="Sign out";b.onclick=()=>sb.auth.signOut();who.append(b);load()}
+function signIn(){
+  root.innerHTML=`<div class="panel"><h1>Owner sign-in</h1><p class="sub">Use the same email and password as the study app. Only administrator accounts can see this dashboard.</p>
+  <form id="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required>
+  <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+  <button class="btn" type="submit">Sign in</button></form><div id="out" style="margin-top:12px"></div></div>`;
+  document.getElementById("f").onsubmit=async e=>{e.preventDefault();const out=document.getElementById("out");out.innerHTML="";
+    const r=await sb.auth.signInWithPassword({email:em.value.trim(),password:pw.value});
+    if(r.error)out.innerHTML=`<p class="msg err">${esc(r.error.message)}</p>`};
+}
+async function load(){
+  root.innerHTML='<div class="panel"><p class="msg">Loading your numbers…</p></div>';
+  const r=await fetch("/api/admin",{headers:{Authorization:"Bearer "+session.access_token}});
+  const d=await r.json().catch(()=>({error:"The dashboard did not answer."}));
+  if(!r.ok){root.innerHTML=`<div class="panel"><h1>No access</h1><p class="msg err">${esc(d.error)}</p></div>`;return}
+  render(d);
+}
+let students=[],sortKey="joined",sortDir=-1;
+function render(d){
+  students=d.students||[];const t=d.totals||{};const mode=d.stripeMode||"test";
+  root.innerHTML=`
+  <h1>Overview <span class="mode ${mode==="live"?"live":"test"}">${mode==="live"?"LIVE":"TEST MODE"}</span></h1>
+  <p class="sub">Updated ${esc(new Date(d.generatedAt).toLocaleString())} · <a href="#" id="rf">Refresh</a></p>
+  ${(d.problems||[]).length?`<div class="panel"><p class="msg err">${d.problems.map(esc).join("<br>")}</p></div>`:""}
+  <div class="tiles">
+    <div class="tile"><div class="v">${t.accounts??0}</div><div class="k">Accounts</div></div>
+    <div class="tile"><div class="v">${t.withAccess??0}</div><div class="k">With paid access</div></div>
+    <div class="tile"><div class="v">${money(t.revenue)}</div><div class="k">Revenue, last 50 payments</div></div>
+    <div class="tile"><div class="v">${money(t.revenue30)}</div><div class="k">Revenue, last 30 days</div></div>
+    <div class="tile"><div class="v">${t.activeStudents30??0}</div><div class="k">Studied in last 30 days</div></div>
+    <div class="tile"><div class="v">${(t.answered??0).toLocaleString()}</div><div class="k">Questions answered</div></div>
+  </div>
+  <div class="panel"><h2>Course materials</h2><div class="links">${(d.materials||[]).map(m=>`<a href="${esc(m.url)}" target="_blank" rel="noopener"><b>${esc(m.name)}</b><small>${esc(m.note)}</small></a>`).join("")}</div></div>
+  <div class="panel"><h2>Reviewer and free access</h2><p class="sub" style="margin:0 0 12px">Give someone free access to only the courses and question banks you tick, for a set time. If they don't have an account yet, one is created and they get an email to set their password. Either way, they're emailed links to what you gave them. Access ends on its own; Remove ends it early.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px"><input id="ce" type="email" placeholder="Reviewer's email (blank = you)" style="flex:1 1 240px;max-width:340px" aria-label="Email for free access">
+    <label class="sub" for="cd" style="margin:0">For</label><select id="cd" aria-label="How long"><option value="30">30 days</option><option value="60" selected>60 days</option><option value="90">90 days</option><option value="365">1 year</option></select></div>
+    <div id="cc" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 14px;margin-bottom:12px">${(d.accessOptions||[]).map(o=>`<label style="display:flex;gap:8px;align-items:flex-start;font-size:14px"><input type="checkbox" value="${esc(o.id)}" style="margin-top:3px">${esc(o.name)}</label>`).join("")}</div>
+    <button class="btn" id="cg" style="padding:0 16px">Give access</button><div id="cout" style="margin-top:10px"></div>
+    <h3 style="margin:18px 0 6px;font-size:16px">Current free access</h3><div class="tw" id="gt"></div></div>
+  <div class="panel"><h2>CHP question review</h2><p class="sub" style="margin:0 0 10px">Check each question's wording, keyed answer and references, exam by exam.</p><div class="links"><a href="/admin/review/"><b>Open question review</b><small>Filter by exam and by what is still unchecked</small></a></div></div>
+  <div class="panel"><h2>CHP Part I study metrics</h2><p class="sub" style="margin:0 0 10px">Practice and exam results for each person. Click a row for exam-by-exam results and weakest topics. Study time is estimated from answer timestamps.</p><div class="tw" id="chpT"></div><div id="chpD"></div></div>
+  <div class="panel"><h2>Students</h2><input class="filter" id="q" placeholder="Filter by email" aria-label="Filter by email"><div class="tw" id="st"></div></div>
+  <div class="panel"><h2>Course sales</h2><div class="tw">${simpleTable(d.coursePurchases||[],[["date","Date",day],["email","Buyer"],["course","Course"],["amount","Paid",v=>v==null?"—":money(v)],["status","Status"],["until","Access until",day]],"No course sales yet.")}</div></div>
+  <div class="panel"><h2>Course progress</h2><p class="sub" style="margin:0 0 10px">Where each learner is in each course. Updates as they work.</p><div class="tw">${simpleTable(d.progress||[],[["date","Last active",day],["email","Learner"],["course","Course"],["modules","Modules done",v=>v+" of 10"],["hours","Time logged",v=>v==null?"—":v+" h"],["score","Exam score",(v,r)=>v==null||v===0?"—":v],["passed","Passed",v=>v?"Yes":"No"]],"No one has started a course yet.")}</div></div>
+  <div class="panel"><h2>Course completions</h2><p class="sub" style="margin:0 0 10px">Look up a certificate ID here when an employer or inspector asks you to verify a training record.</p><input class="filter" id="cq" placeholder="Filter by name, email, employer or certificate ID" aria-label="Filter completions"><div class="tw" id="ct"></div></div>
+  <div class="panel"><h2>Recent payments</h2><div class="tw">${payTable(d.payments||[])}</div></div>
+  <div class="panel"><h2>Under the hood</h2><div class="links">
+    <a href="https://dashboard.stripe.com/${mode==="live"?"":"test/"}payments" target="_blank" rel="noopener"><b>Stripe</b><small>Payments, refunds, receipts</small></a>
+    <a href="https://supabase.com/dashboard/projects" target="_blank" rel="noopener"><b>Supabase</b><small>Accounts and database tables</small></a>
+    <a href="https://app.netlify.com/" target="_blank" rel="noopener"><b>Netlify</b><small>Deploys, function logs, credits</small></a>
+    <a href="https://github.com/gorelael/aegis-site" target="_blank" rel="noopener"><b>GitHub</b><small>Site code and change history</small></a>
+    <a href="/api/health" target="_blank" rel="noopener"><b>Setup check</b><small>Are all the keys working?</small></a>
+  </div><p class="sub" style="margin:12px 0 0">Course completions from the training courses arrive by email, not here.</p></div>`;
+  document.getElementById("rf").onclick=e=>{e.preventDefault();load()};
+  const post=async body=>{const out=document.getElementById("cout");out.innerHTML='<p class="msg">Working…</p>';
+    const r=await fetch("/api/admin",{method:"POST",headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({error:"No answer."}));out.innerHTML=`<p class="msg${r.ok?"":" err"}">${esc(j.message||j.error)}</p>`;if(r.ok)setTimeout(load,1500)};
+  document.getElementById("cg").onclick=()=>{const courses=[...document.querySelectorAll("#cc input:checked")].map(x=>x.value);
+    post({action:"grant-courses",email:document.getElementById("ce").value.trim()||undefined,courses,days:+document.getElementById("cd").value})};
+  const grants=d.grants||[];
+  document.getElementById("gt").innerHTML=grants.length?`<table><thead><tr><th>Email</th><th>Course or bank</th><th>Until</th><th></th></tr></thead><tbody>${grants.map((g,i)=>`<tr><td>${esc(g.email)}</td><td>${esc(g.name)}</td><td>${day(g.until)}</td><td><button data-g="${i}" style="background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit">Remove</button></td></tr>`).join("")}</tbody></table>`:'<p class="sub" style="margin:0">No free access given.</p>';
+  document.getElementById("gt").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;const g=grants[+b.dataset.g];
+    if(confirm(`Remove ${g.email}'s access to ${g.name}?`))post({action:"revoke-grant",id:g.id,course:g.course,email:g.email})};
+  document.getElementById("q").oninput=drawStudents;drawStudents();
+  drawChp(d.chp||[]);
+  const comps=d.completions||[],drawC=()=>{const q=(document.getElementById("cq").value||"").toLowerCase();document.getElementById("ct").innerHTML=simpleTable(comps.filter(c=>[c.name,c.email,c.employer,c.cert].join(" ").toLowerCase().includes(q)),[["date","Completed",day],["name","Name"],["email","Email"],["employer","Employer"],["course","Course"],["track","Track"],["score","Score",(v,r)=>v==null?"—":v+" / "+r.total],["cert","Certificate ID"]],"No completions yet.")};
+  document.getElementById("cq").oninput=drawC;drawC();
+}
+const cols=[["email","Email"],["joined","Joined"],["access","Access"],["accessUntil","Access until"],["answered","Answered","num"],["score","Score","num"],["lastStudied","Last studied"],["lastSignIn","Last sign-in"]];
+function drawStudents(){
+  const q=(document.getElementById("q").value||"").toLowerCase();
+  const rows=students.filter(s=>(s.email||"").toLowerCase().includes(q)).map(s=>({...s,score:s.answered?Math.round(100*s.correct/s.answered):-1}));
+  rows.sort((a,b)=>{const x=a[sortKey],y=b[sortKey];return (x>y?1:x<y?-1:0)*sortDir});
+  const el=document.getElementById("st");
+  if(!rows.length){el.innerHTML='<p class="empty">No students yet.</p>';return}
+  el.innerHTML=`<table><thead><tr>${cols.map(([k,l,c])=>`<th class="${c||""}" data-k="${k}">${l}${sortKey===k?(sortDir<0?" ▾":" ▴"):""}</th>`).join("")}</tr></thead><tbody>${rows.map(s=>`<tr>
+    <td>${esc(s.email)}${s.confirmed?"":' <span class="pill n">unconfirmed</span>'}</td><td>${day(s.joined)}</td>
+    <td>${s.access?'<span class="pill y">Paid</span>':s.status==="refunded"?'<span class="pill r">Refunded</span>':'<span class="pill n">None</span>'}</td>
+    <td>${day(s.accessUntil)}</td><td class="num">${s.answered}</td><td class="num">${s.score<0?"—":s.score+"%"}</td>
+    <td>${day(s.lastStudied)}</td><td>${day(s.lastSignIn)}</td></tr>`).join("")}</tbody></table>`;
+  el.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortDir=sortKey===k?-sortDir:-1;sortKey=k;drawStudents()});
+}
+function simpleTable(rows,cols,empty){if(!rows.length)return `<p class="empty">${empty}</p>`;
+  return `<table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[2]?esc(c[2](r[c[0]],r)):esc(r[c[0]]??"")}</td>`).join("")}</tr>`).join("")}</tbody></table>`}
+function pctCell(v){if(v==null)return "—";const c=v>=80?"y":v>=70?"n":"r";return `<span class="pill ${c}">${v}%</span>`}
+function drawChp(list){const el=document.getElementById("chpT");if(!list.length){el.innerHTML='<p class="empty">No one has studied yet.</p>';return}
+ el.innerHTML=`<table><thead><tr><th>Learner</th><th>Last active</th><th class="num">Answered</th><th class="num">Study time</th><th class="num">Practice</th><th class="num">Exams taken</th><th class="num">Avg latest exam</th><th>Weakest topic</th></tr></thead><tbody>${list.map((u,i)=>`<tr class="click" data-i="${i}"><td>${esc(u.email)}</td><td>${day(u.lastActive)}</td><td class="num">${u.answered}</td><td class="num">${u.hours} h</td><td class="num">${u.practice.n?u.practice.n+" · "+pctCell(u.practice.pct):"—"}</td><td class="num">${u.exam.runs}</td><td class="num">${pctCell(u.exam.avgLatest)}</td><td>${u.weakest[0]?esc(u.weakest[0].topic)+" ("+u.weakest[0].pct+"%)":"—"}</td></tr>`).join("")}</tbody></table>`;
+ el.querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>{el.querySelectorAll("tr.click").forEach(x=>x.classList.toggle("sel",x===tr));drawChpDetail(list[+tr.dataset.i])})}
+function drawChpDetail(u){const ex=new Map(u.exams.map(e=>[e.exam,e])),pr=new Map(u.practiceByExam.map(e=>[e.exam,e]));
+ const rows=[1,2,3,4,5,6,7,8].map(n=>{const e=ex.get(n),p=pr.get(n);return `<tr><td>Exam ${n}</td><td class="num">${p?p.unique+" of 150":"—"}</td><td class="num">${p?pctCell(p.pct):"—"}</td><td class="num">${e?e.runs:0}</td><td class="num">${e?pctCell(e.last):"—"}</td><td class="num">${e?pctCell(e.best):"—"}</td><td>${e?day(e.lastAt):"—"}</td></tr>`}).join("");
+ document.getElementById("chpD").innerHTML=`<div class="detail"><h3>${esc(u.email)}</h3><p class="sub" style="margin:0 0 10px">${u.answered} answers in ${u.sessions} study session${u.sessions===1?"":"s"}, about ${u.hours} hours. Practice: ${u.practice.unique} different questions, ${u.practice.pct??"—"}% correct. Exam mode: ${u.exam.n} answers, ${u.exam.pct??"—"}% correct.</p>
+ <div class="tw"><table><thead><tr><th>Exam</th><th class="num">Practice seen</th><th class="num">Practice correct</th><th class="num">Times taken</th><th class="num">Latest score</th><th class="num">Best score</th><th>Last taken</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <h3 style="margin-top:16px">Topics, weakest first</h3><div class="tw"><table><thead><tr><th>Topic</th><th class="num">Answered</th><th class="num">Correct</th></tr></thead><tbody>${u.topics.map(t=>`<tr><td>${esc(t.topic)}</td><td class="num">${t.n}</td><td class="num">${pctCell(t.pct)}</td></tr>`).join("")}</tbody></table></div></div>`}
+function payTable(p){
+  if(!p.length)return '<p class="empty">No payments yet.</p>';
+  return `<table><thead><tr><th>Date</th><th>Customer</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>${p.map(x=>`<tr>
+    <td>${day(x.date)}</td><td>${esc(x.email||"—")}</td><td class="num">${money(x.amount,x.currency)}</td>
+    <td>${x.refunded>=x.amount&&x.amount>0?'<span class="pill r">Refunded</span>':x.refunded>0?'<span class="pill r">Part refunded</span>':x.paid?'<span class="pill y">Paid</span>':'<span class="pill n">'+esc(x.status)+'</span>'}</td></tr>`).join("")}</tbody></table>`;
+}
+init();
+</script>
+</body>
+</html>

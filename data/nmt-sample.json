@@ -1,0 +1,310 @@
+{
+ "questions": [
+  {
+   "id": "nmsample1",
+   "exam": 1,
+   "seq": 1,
+   "code": "1.4",
+   "topic": "Mild contrast reaction",
+   "diff": "Medium",
+   "type": "mc",
+   "q": "A patient develops a few hives after IV contrast but has normal breathing and vital signs. The technologist should:",
+   "o": [
+    "Start chest compressions",
+    "Leave the patient alone to rest",
+    "Stay, monitor and notify the physician",
+    "Give epinephrine right away",
+    "Ignore it and discharge the patient"
+   ],
+   "a": 2,
+   "ex": "Mild reactions are monitored, with physician evaluation; they may progress. Treatment depends on symptoms and physician orders.",
+   "why": [
+    "Not indicated.",
+    "Do not leave the patient.",
+    "Correct.",
+    "Not indicated for mild hives alone.",
+    "May progress."
+   ],
+   "ref": [
+    "ACR Manual on Contrast Media, American College of Radiology (current edition)"
+   ],
+   "vizp": null
+  },
+  {
+   "id": "nmsample2",
+   "exam": 1,
+   "seq": 2,
+   "code": "2.3",
+   "topic": "Records retention",
+   "diff": "Hard",
+   "type": "mc",
+   "q": "Records of individual occupational dose must be kept:",
+   "o": [
+    "Until the NRC ends the license",
+    "For 1 year",
+    "Only while the worker is employed",
+    "For 30 days",
+    "Not at all"
+   ],
+   "a": 0,
+   "ex": "10 CFR 20.2106 requires keeping individual monitoring results until the Commission terminates the license. Many other Part 35 records are kept for 3 years.",
+   "why": [
+    "Correct.",
+    "Too short.",
+    "Too short.",
+    "Too short.",
+    "Required."
+   ],
+   "ref": [
+    "10 CFR 20.2106"
+   ],
+   "vizp": null
+  },
+  {
+   "id": "nmsample3",
+   "exam": 1,
+   "seq": 3,
+   "code": "2.4",
+   "topic": "Pregnant worker duties",
+   "diff": "Medium",
+   "type": "mc",
+   "q": "A declared pregnant technologist may be assigned to reduce dose by:",
+   "o": [
+    "Working without a fetal badge",
+    "Limiting high-activity tasks",
+    "Removing her dosimeter",
+    "Doing all of the I-131 therapies",
+    "Increasing her hot lab time"
+   ],
+   "a": 1,
+   "ex": "Programs may adjust duties (such as limiting elutions or therapy handling) and provide fetal monitoring to keep fetal dose well below 5 mSv.",
+   "why": [
+    "Fetal monitoring is common.",
+    "Correct.",
+    "Monitoring is needed.",
+    "Increases dose.",
+    "Increases dose."
+   ],
+   "ref": [
+    "10 CFR 20.1208",
+    "NUREG-1556, Vol. 9, Rev. 3, Program-Specific Guidance About Medical Use Licenses (2019)"
+   ],
+   "vizp": null
+  },
+  {
+   "id": "nmsample4",
+   "exam": 1,
+   "seq": 4,
+   "code": "3.2",
+   "topic": "Crystal thickness",
+   "diff": "Hard",
+   "type": "mc",
+   "q": "A thicker NaI(Tl) crystal gives:",
+   "o": [
+    "More sensitivity, poorer resolution",
+    "No change in performance at all",
+    "Better energy resolution only",
+    "A smaller useful field of view",
+    "Better resolution, less sensitivity"
+   ],
+   "a": 0,
+   "ex": "Thicker crystals stop more high-energy photons but spread light more, degrading intrinsic resolution. 3/8 inch is common for Tc-99m work.",
+   "why": [
+    "Correct.",
+    "Performance changes.",
+    "Not the main effect.",
+    "Not related.",
+    "The opposite."
+   ],
+   "ref": [
+    "Cherry SR, Sorenson JA, Phelps ME. Physics in Nuclear Medicine, 4th ed. Elsevier; 2012"
+   ],
+   "vizp": null
+  },
+  {
+   "id": "nmsample5",
+   "exam": 1,
+   "seq": 5,
+   "code": "3.3",
+   "topic": "Reducing CT dose",
+   "diff": "Medium",
+   "type": "mc",
+   "q": "Which CT setting change usually lowers patient dose for attenuation-correction CT?",
+   "o": [
+    "Repeating the CT scan",
+    "Lower tube current (mA)",
+    "Higher tube current (mA)",
+    "Lower pitch",
+    "Longer scan range"
+   ],
+   "a": 1,
+   "ex": "Low-dose CT for attenuation correction and localization uses lower mA (often with automatic modulation). Dose scales roughly with mAs.",
+   "why": [
+    "Increases dose.",
+    "Correct.",
+    "Increases dose.",
+    "Increases dose.",
+    "Increases dose."
+   ],
+   "ref": [
+    "Boellaard R, et al. FDG PET/CT: EANM procedure guidelines for tumour imaging, version 2.0. Eur J Nucl Med Mol Imaging. 2015;42:328-354",
+    "Bushberg JT, Seibert JA, Leidholdt EM, Boone JM. The Essential Physics of Medical Imaging, 4th ed. Wolters Kluwer; 2021"
+   ],
+   "vizp": null
+  },
+  {
+   "id": "nmsample6",
+   "exam": 1,
+   "seq": 6,
+   "code": "4.1",
+   "topic": "Types of impurity",
+   "diff": "Medium",
+   "type": "mc",
+   "q": "Mo-99 found in a Tc-99m eluate is an example of which kind of impurity?",
+   "o": [
+    "Chemical impurity",
+    "Particulate impurity",
+    "Radionuclidic impurity",
+    "Biological impurity",
+    "Radiochemical impurity"
+   ],
+   "a": 2,
+   "ex": "A radionuclidic impurity is a different radionuclide than the one wanted (Mo-99 in Tc-99m). A radiochemical impurity is the right radionuclide in the wrong chemical form (free pertechnetate in Tc-99m MDP). A chemical impurity is a non-radioactive contaminant (aluminum ion).",
+   "why": [
+    "Chemical impurity is non-radioactive, like aluminum.",
+    "Particulates are visible particles in a solution.",
+    "Correct.",
+    "Biological impurities are bacteria or endotoxins.",
+    "Radiochemical impurity is the right nuclide in the wrong chemical form."
+   ],
+   "ref": [
+    "Saha GB. Fundamentals of Nuclear Pharmacy, 7th ed. Springer; 2018",
+    "Waterstram-Rich KM, Gilmore D, eds. Nuclear Medicine and PET/CT: Technology and Techniques, 8th ed. Elsevier; 2017"
+   ],
+   "vizp": null
+  },
+  {
+   "id": "nmsample7",
+   "exam": 1,
+   "seq": 7,
+   "code": "4.2",
+   "topic": "Diaphragmatic attenuation",
+   "diff": "Medium",
+   "type": "mc",
+   "q": "Which technique helps distinguish diaphragmatic attenuation from a true inferior wall defect?",
+   "o": [
+    "Prone imaging or CT-based attenuation correction",
+    "Imaging the heart with a pinhole collimator",
+    "Using a narrower 10% energy window",
+    "Delaying the stress images to 24 hours",
+    "Acquiring with a coarse 32 x 32 matrix"
+   ],
+   "a": 0,
+   "ex": "In men especially, the diaphragm and abdominal contents attenuate inferior wall counts. Prone imaging shifts the heart and diaphragm, and attenuation correction compensates directly. A defect that resolves prone or with correction is likely artifact.",
+   "why": [
+    "Correct.",
+    "Pinhole collimators are not used for cardiac SPECT.",
+    "Window size does not separate attenuation from defect.",
+    "Tc-99m agents do not need 24-hour imaging.",
+    "A coarser matrix loses resolution."
+   ],
+   "ref": [
+    "Dorbala S, et al. SPECT myocardial perfusion imaging guidelines: Instrumentation, acquisition, processing, and interpretation. J Nucl Cardiol. 2018;25:1784-1846"
+   ],
+   "vizp": null
+  },
+  {
+   "id": "nmsample8",
+   "exam": 1,
+   "seq": 8,
+   "code": "4.3",
+   "topic": "Melanoma lymphoscintigraphy",
+   "diff": "Medium",
+   "type": "mc",
+   "q": "Why is dynamic imaging often performed for melanoma lymphoscintigraphy of the trunk?",
+   "o": [
+    "It measures the blood flow to the tumor",
+    "Melanoma cannot be seen on delayed images",
+    "Dynamic imaging replaces the need for surgery",
+    "Drainage may go to several unpredictable basins",
+    "The tracer decays within a few minutes"
+   ],
+   "a": 3,
+   "ex": "Truncal melanoma can drain to the axillae, groins, neck or unusual sites, sometimes bilaterally. Dynamic and delayed imaging identify all draining nodes and in-transit nodes for the surgeon.",
+   "why": [
+    "Not the purpose.",
+    "Delayed images are also used.",
+    "It guides surgery.",
+    "Correct.",
+    "Tc-99m lasts hours."
+   ],
+   "ref": [
+    "Bluemel C, et al. EANM practice guidelines for lymphoscintigraphy and sentinel lymph node biopsy in melanoma. Eur J Nucl Med Mol Imaging. 2015;42:1750-1766",
+    "Mettler FA, Guiberteau MJ. Essentials of Nuclear Medicine and Molecular Imaging, 7th ed. Elsevier; 2019"
+   ],
+   "vizp": null
+  },
+  {
+   "id": "nmsample9",
+   "exam": 1,
+   "seq": 9,
+   "code": "4.4",
+   "topic": "Colonic transit geometric center",
+   "diff": "Hard",
+   "type": "mc",
+   "q": "In colonic transit scintigraphy, the 'geometric center' is used to:",
+   "o": [
+    "Find the center of the liver",
+    "Measure the patient's waist size",
+    "Measure gastric half-emptying time",
+    "Summarize where activity is along the colon",
+    "Locate the kidney for split function"
+   ],
+   "a": 3,
+   "ex": "The colon is divided into regions; the weighted average of counts across regions (geometric center) expresses how far activity has moved at each time point.",
+   "why": [
+    "Not related.",
+    "Not related.",
+    "Not related.",
+    "Correct.",
+    "Not related."
+   ],
+   "ref": [
+    "Maurer AH, et al. The SNMMI and EANM practice guideline for small-bowel and colon transit 1.0. J Nucl Med. 2013;54:2004-2013"
+   ],
+   "vizp": null
+  },
+  {
+   "id": "nmsample10",
+   "exam": 1,
+   "seq": 10,
+   "code": "4.5",
+   "topic": "Technegas",
+   "diff": "Medium",
+   "type": "mc",
+   "q": "Technegas consists of:",
+   "o": [
+    "Tc-99m bound to red blood cells",
+    "Radioactive xenon gas",
+    "Liquid droplets of Tc-99m DTPA",
+    "Tc-99m labeled carbon nanoparticles",
+    "Tc-99m bound to large albumin particles"
+   ],
+   "a": 3,
+   "ex": "Technegas is made by heating pertechnetate in a graphite crucible to form tiny carbon particles labeled with Tc-99m. They deposit in the alveoli like a gas and stay put, allowing multiple views or SPECT.",
+   "why": [
+    "That is RBC labeling.",
+    "That is Xe-133.",
+    "That is DTPA aerosol.",
+    "Correct.",
+    "That is MAA."
+   ],
+   "ref": [
+    "Prescribing information (package insert) for Technegas (technetium Tc 99m-labeled carbon inhalation aerosol)",
+    "Mettler FA, Guiberteau MJ. Essentials of Nuclear Medicine and Molecular Imaging, 7th ed. Elsevier; 2019"
+   ],
+   "vizp": null
+  }
+ ],
+ "notes": []
+}

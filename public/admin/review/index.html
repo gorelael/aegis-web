@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question Review | Aegis Health Physics</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#0B2A4A;--ink:#263746;--mut:#5C6B7A;--line:#D5DEE7;--bg:#F3F6F9;--gold:#E5AC00;--ok:#1d7a46;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 16px}
+header .in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:18px;letter-spacing:.02em}header b span{color:var(--gold)}header a{color:#fff}
+header button{background:none;border:1px solid #ffffff66;color:#fff;border-radius:6px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px}
+h1{margin:0 0 4px;color:var(--navy);font-size:24px}h2{margin:0 0 12px;color:var(--navy);font-size:18px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+form.si{display:flex;flex-direction:column;gap:10px;max-width:380px}
+label{font-weight:600;font-size:14px}
+input,select,textarea{min-height:42px;padding:0 10px;border:1px solid #C9D5E2;border-radius:8px;font:inherit;background:#fff}
+textarea{padding:8px 10px;width:100%;min-height:80px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:8px;min-height:44px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn2{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:8px;min-height:44px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}
+.msg{padding:10px 12px;border-radius:8px;background:var(--bg);font-size:15px}.msg.err{background:#FCEBEA;color:#8a1c15}.msg.ok{background:#E6F6EE;color:var(--ok)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.filters div{display:flex;flex-direction:column;gap:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right}
+.tw{overflow-x:auto}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px;margin-top:12px}
+.strip button{min-height:30px;border:1px solid var(--line);background:#fff;border-radius:5px;font:inherit;font-size:12px;cursor:pointer}
+.strip .all{background:#E6F6EE;border-color:var(--ok)}.strip .rep{border:2px solid var(--bad)}.strip .part{background:#FFF4D6;border-color:var(--gold)}.strip .cur{outline:3px solid var(--navy)}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mut);margin-bottom:10px}
+.qtext{font-size:18px;font-weight:600;color:var(--navy);white-space:pre-line;margin:0 0 14px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.opt.right{border:2px solid var(--ok);background:#E6F6EE}
+.opt small{display:block;color:var(--mut);margin-top:4px}
+.sol{background:var(--bg);border-radius:10px;padding:14px;white-space:pre-line;font-size:15px;margin-top:12px}
+.refs{font-size:14px;margin-top:10px}
+.checks{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}
+.checks label{display:flex;align-items:center;gap:8px;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.checks input{width:22px;height:22px;min-height:0}
+.checks label.on{border-color:var(--ok);background:#E6F6EE}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.pill.y{background:#E6F6EE;color:var(--ok)}.pill.n{background:#EEF1F4;color:var(--mut)}
+.bar{height:8px;background:#E9EEF3;border-radius:4px;min-width:80px}.bar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+</style>
+</head>
+<body>
+<header><div class="in"><b>AEGIS <span>·</span> Question Review</b><span><a href="/admin/">Owner dashboard</a> <span id="who"></span></span></div></header>
+<main id="root"><div class="panel"><p class="msg">Loading…</p></div></main>
+<script>
+const root=document.getElementById("root"),who=document.getElementById("who");let sb,session,items=[],view=[],cur=-1;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L="abcde";
+const SUBS={"1.1":"Types of Measurements","1.2":"Selection of Instruments","1.3":"Analytical Techniques for Sampling","1.4":"Measurement Methods","1.5":"Interpretation and Reporting of Results","1.6":"Quality Control and Data Quality Objectives","1.7":"Instrument Calibration, Maintenance, and Performance Testing","2.1":"Maintenance of Licenses, Permits and Regulations","2.2":"History and Development","2.3":"Use and Application","2.4":"Types of Regulations","2.5":"Interpretation and Knowledge","3.1":"Hazard Identification","3.2":"Evaluate and Assess Significance/Consequence","3.3":"Devise and Implement Controls","3.4":"Types of Engineered Controls","3.5":"Designs and Specifications","3.6":"Selection and Evaluations","3.7":"Use and Operations","3.8":"Document and Communicate","4.1":"Standard Operating Practices and Procedures","4.2":"Emergency Response","4.3":"Basis for Operations and Program","4.4":"Program Types","4.5":"Records","5.1":"Skills of the Trade","5.2":"Types"};
+const F={exam:"",q:"",a:"",r:"",s:"",rep:""};
+async function init(){
+  try{const c=await (await fetch("/api/config")).json();sb=supabase.createClient(c.supabaseUrl,c.supabaseAnonKey)}
+  catch(e){root.innerHTML='<div class="panel"><p class="msg err">Could not reach the site settings. Try again shortly.</p></div>';return}
+  session=(await sb.auth.getSession()).data.session;
+  sb.auth.onAuthStateChange((ev,s)=>{const was=session&&session.user&&session.user.id,now=s&&s.user&&s.user.id;session=s;if(ev==="SIGNED_IN"&&was===now)return;if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")route()});
+  route()}
+function route(){who.innerHTML="";if(!session)return signIn();const b=document.createElement("button");b.textContent="Sign out";b.onclick=()=>sb.auth.signOut();who.append(" ",b);load()}
+function signIn(){
+  root.innerHTML=`<div class="panel"><h1>Owner sign-in</h1><p class="sub">Use your administrator account.</p>
+  <form class="si" id="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required><button class="btn" type="submit">Sign in</button></form><div id="out" style="margin-top:12px"></div></div>`;
+  document.getElementById("f").onsubmit=async e=>{e.preventDefault();const r=await sb.auth.signInWithPassword({email:em.value.trim(),password:pw.value});if(r.error)out.innerHTML=`<p class="msg err">${esc(r.error.message)}</p>`}}
+async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Request failed");return j}
+async function load(){root.innerHTML='<div class="panel"><p class="msg">Loading questions…</p></div>';
+  try{items=(await api("/api/vet")).items}catch(e){root.innerHTML=`<div class="panel"><p class="msg err">${esc(e.message)}</p></div>`;return}
+  try{Object.assign(F,JSON.parse(sessionStorage.getItem("vetF")||"{}"))}catch(e){}
+  drawList()}
+const done=x=>x.q_ok&&x.a_ok&&x.ref_ok,some=x=>x.q_ok||x.a_ok||x.ref_ok;
+function match(x){if(F.exam&&String(x.exam)!==F.exam)return false;
+  for(const [k,f] of [["q","q_ok"],["a","a_ok"],["r","ref_ok"]]){if(F[k]==="y"&&!x[f])return false;if(F[k]==="n"&&x[f])return false}
+  if(F.rep==="y"&&!x.reports)return false;
+  if(F.s){const t=F.s.toLowerCase();if(!(`${x.topic} ${x.code} ${x.note||""} E${x.exam}-${x.seq}`).toLowerCase().includes(t))return false}return true}
+function summary(){const ex=[...new Set(items.map(x=>x.exam))].sort((a,b)=>a-b);
+  const row=(lab,list)=>{const n=list.length,q=list.filter(x=>x.q_ok).length,a=list.filter(x=>x.a_ok).length,r=list.filter(x=>x.ref_ok).length,d=list.filter(done).length,rp=list.reduce((t,x)=>t+(x.reports||0),0);
+    return `<tr><td>${lab}</td><td class="num">${n}</td><td class="num">${q}</td><td class="num">${a}</td><td class="num">${r}</td><td class="num"><b>${d}</b></td><td class="num">${rp?`<b style="color:var(--bad)">${rp}</b>`:"0"}</td><td><div class="bar"><i style="width:${n?Math.round(100*d/n):0}%"></i></div></td></tr>`};
+  return `<div class="tw"><table><tr><th>Exam</th><th class="num">Questions</th><th class="num">Question checked</th><th class="num">Answer checked</th><th class="num">Reference checked</th><th class="num">All three</th><th class="num">Open reports</th><th>Progress</th></tr>${ex.map(e=>row("Exam "+e,items.filter(x=>x.exam===e))).join("")}${row("<b>All exams</b>",items)}</table></div>`}
+function sel(id,lab,opts){return `<div><label for="${id}">${lab}</label><select id="${id}">${opts.map(([v,t])=>`<option value="${v}"${F[id.slice(1)]===v?" selected":""}>${t}</option>`).join("")}</select></div>`}
+function drawList(){view=items.filter(match);sessionStorage.setItem("vetF",JSON.stringify(F));
+  const ex=[...new Set(items.map(x=>x.exam))].sort((a,b)=>a-b);const yn=[["","Any"],["n","Not checked"],["y","Checked"]];
+  root.innerHTML=`<div class="panel"><h1>CHP question review</h1><p class="sub">Mark each question's wording, answer and reference as checked. Learners don't see these marks.</p>${summary()}<div class="row"><button class="btn2" id="notesBtn">Edit concept notes</button></div></div>
+  <div class="panel"><h2>Find questions</h2><div class="filters">${sel("fexam","Exam",[["","All exams"],...ex.map(e=>[String(e),"Exam "+e])])}${sel("fq","Question",yn)}${sel("fa","Answer",yn)}${sel("fr","Reference",yn)}${sel("frep","Problem reports",[["","Any"],["y","Has open reports"]])}<div><label for="fs">Search topic, code or note</label><input id="fs" value="${esc(F.s)}" placeholder="e.g. shielding, 3.2, E4-17"></div></div>
+  <div class="row"><b>${view.length} questions match.</b>${view.length?'<button class="btn" id="go">Start reviewing</button>':''}</div>
+  <div class="strip" id="strip">${view.map((x,i)=>`<button type="button" data-i="${i}" class="${done(x)?"all":some(x)?"part":""}${x.reports?" rep":""}" title="Exam ${x.exam} #${x.seq}${x.reports?" · "+x.reports+" open report(s)":""}">${x.seq}</button>`).join("")}</div>
+  <p class="sub" style="margin-top:10px">Green: all three checked. Yellow: some checked. White: none. Red border: open problem reports from learners.</p></div>`;
+  ["fexam","fq","fa","fr","frep"].forEach(id=>document.getElementById(id).onchange=e=>{F[id.slice(1)]=e.target.value;drawList()});
+  const fs=document.getElementById("fs");fs.oninput=()=>{F.s=fs.value;clearTimeout(fs.t);fs.t=setTimeout(()=>{drawList();const n=document.getElementById("fs");n.focus();n.setSelectionRange(n.value.length,n.value.length)},400)};
+  const go=document.getElementById("go");if(go)go.onclick=()=>openQ(0);document.getElementById("notesBtn").onclick=openNotes;
+  document.getElementById("strip").onclick=e=>{const b=e.target.closest("button");if(b)openQ(+b.dataset.i)}}
+async function openQ(i){cur=i;const x=view[i];root.innerHTML='<div class="panel"><p class="msg">Loading…</p></div>';
+  let d;try{d=await api("/api/vet?id="+encodeURIComponent(x.id))}catch(e){root.innerHTML=`<div class="panel"><p class="msg err">${esc(e.message)}</p></div>`;return}
+  const q=d.q,v=d.v||x,reps=d.reports||[];
+  root.innerHTML=`<div class="panel"><button class="btn2" id="back">← Back to list</button>
+  <div class="meta" style="margin-top:14px"><span>Exam ${q.exam} · Question ${q.seq} · ${i+1} of ${view.length} in this list</span><span>${esc(q.code)} · ${esc(q.topic)} · ${esc(q.diff)} · ${esc(q.type)}</span></div>
+  <p class="qtext">${esc(q.q)}</p>
+  ${q.o.map((t,k)=>`<div class="opt${k===q.a?" right":""}"><b>${L[k]})</b> ${esc(t)}${k===q.a?' <span class="pill y">Keyed answer</span>':''}<small>${esc(q.why[k]||"")}</small></div>`).join("")}
+  <div class="sol"><b>Worked solution</b>\n${esc(q.ex)}</div>
+  ${q.vizp?'<p class="sub" style="margin-top:8px">This question also shows a visual in the study app.</p>':''}
+  <div class="refs"><b>References</b><ul>${(q.ref||[]).map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>
+  ${reps.length?`<div class="sol" style="background:#FCEBEA"><b>Problem reports from learners</b>${reps.map(r=>`<div style="margin-top:8px"><span class="pill ${r.resolved?"y":"n"}">${r.resolved?"Resolved":"Open"}</span> ${new Date(r.created_at).toLocaleDateString()}: ${esc(r.message)} <button class="btn2" style="min-height:30px;padding:0 10px" data-rid="${r.id}" data-res="${r.resolved?0:1}">${r.resolved?"Reopen":"Mark resolved"}</button></div>`).join("")}</div>`:""}
+  <div class="checks">${[["q_ok","Question checked"],["a_ok","Answer checked"],["ref_ok","Reference checked"]].map(([k,t])=>`<label class="${v[k]?"on":""}"><input type="checkbox" id="${k}"${v[k]?" checked":""}> ${t}</label>`).join("")}</div>
+  <label for="note">Notes (corrections needed, source checked, page numbers)</label><textarea id="note">${esc(v.note||"")}</textarea>
+  <div class="row"><button class="btn2" id="prev"${i===0?" disabled":""}>Previous</button><button class="btn" id="save">Save</button><button class="btn" id="saveNext"${i===view.length-1?" disabled":""}>Save and next</button><span id="sv"></span></div>
+  ${v.updated_at?`<p class="sub" style="margin-top:10px">Last saved ${new Date(v.updated_at).toLocaleString()}${v.updated_by?" by "+esc(v.updated_by):""}</p>`:""}
+  <div class="strip">${view.map((y,k)=>`<button type="button" data-i="${k}" class="${done(y)?"all":some(y)?"part":""}${y.reports?" rep":""}${k===i?" cur":""}">${y.seq}</button>`).join("")}</div></div>`;
+  document.querySelectorAll(".checks input").forEach(c=>c.onchange=()=>c.parentElement.classList.toggle("on",c.checked));
+  document.querySelectorAll("[data-rid]").forEach(b=>b.onclick=async()=>{try{await api("/api/vet",{method:"POST",body:JSON.stringify({action:"resolve",report_id:b.dataset.rid,resolved:b.dataset.res==="1"})});x.reports=Math.max(0,(x.reports||0)+(b.dataset.res==="1"?-1:1));openQ(i)}catch(e){alert(e.message)}});
+  document.getElementById("back").onclick=drawList;
+  document.getElementById("prev").onclick=()=>openQ(i-1);
+  document.querySelector(".strip").onclick=e=>{const b=e.target.closest("button");if(b)openQ(+b.dataset.i)};
+  const save=async next=>{const body={id:q.id,q_ok:q_ok.checked,a_ok:a_ok.checked,ref_ok:ref_ok.checked,note:note.value.trim()};
+    try{await api("/api/vet",{method:"POST",body:JSON.stringify(body)});Object.assign(x,{q_ok:body.q_ok,a_ok:body.a_ok,ref_ok:body.ref_ok,note:body.note,updated_at:new Date().toISOString()});
+      if(next)openQ(i+1);else{sv.innerHTML='<span class="pill y">Saved</span>'}}catch(e){sv.innerHTML=`<span class="msg err">${esc(e.message)}</span>`}};
+  document.getElementById("save").onclick=()=>save(false);document.getElementById("saveNext").onclick=()=>save(true);
+  window.scrollTo({top:0})}
+let NT=null;
+async function openNotes(){root.innerHTML='<div class="panel"><p class="msg">Loading topics…</p></div>';
+  try{NT=await api("/api/vet?notes=1")}catch(e){root.innerHTML=`<div class="panel"><p class="msg err">${esc(e.message)}</p><button class="btn2" onclick="drawList()">Back</button></div>`;return}
+  const nm=new Map(NT.notes.map(n=>[n.topic,n]));
+  root.innerHTML=`<div class="panel"><button class="btn2" id="back">← Back to questions</button><h1 style="margin-top:14px">Concept notes</h1><p class="sub">One note per ABHP sub-area. Learners see it after answering any question in that sub-area, and in their weak-area list. ${NT.notes.length} of ${NT.topics.length} sub-areas have a note.</p>
+  <div class="tw"><table><tr><th>Code</th><th>Sub-area</th><th class="num">Questions</th><th>Note</th></tr>${NT.topics.map((t,i)=>`<tr style="cursor:pointer" data-t="${i}"><td>${esc(t.code)}</td><td>${esc(SUBS[t.code]||"")}</td><td class="num">${t.n}</td><td>${nm.has(t.topic)?'<span class="pill y">Written</span>':'<span class="pill n">None</span>'}</td></tr>`).join("")}</table></div></div>`;
+  document.getElementById("back").onclick=drawList;
+  document.querySelectorAll("[data-t]").forEach(r=>r.onclick=()=>editNote(NT.topics[+r.dataset.t],nm.get(NT.topics[+r.dataset.t].topic)))}
+function editNote(t,n){root.innerHTML=`<div class="panel"><button class="btn2" id="back">← All topics</button><h1 style="margin-top:14px">${esc(t.code)} ${esc(SUBS[t.code]||"")}</h1><p class="sub">${t.n} questions in the bank</p>
+  <label for="nb">Note (plain text; blank lines start new paragraphs)</label><textarea id="nb" style="min-height:240px">${esc(n?n.body:"")}</textarea>
+  <label for="nr" style="display:block;margin-top:12px">References, one per line</label><textarea id="nr">${esc(n?(n.refs||[]).join("\n"):"")}</textarea>
+  <div class="row"><button class="btn" id="ns">Save note</button><span id="nsv"></span></div><p class="sub">Saving an empty note removes it.</p></div>`;
+  document.getElementById("back").onclick=openNotes;
+  document.getElementById("ns").onclick=async()=>{try{await api("/api/vet",{method:"POST",body:JSON.stringify({action:"note",topic:t.topic,body:nb.value,refs:nr.value.split("\n").map(x=>x.trim()).filter(Boolean)})});nsv.innerHTML='<span class="pill y">Saved</span>'}catch(e){nsv.innerHTML=`<span class="msg err">${esc(e.message)}</span>`}}}
+init();
+</script>
+</body>
+</html>
