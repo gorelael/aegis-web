@@ -9,13 +9,13 @@
 <link rel="stylesheet" href="/assets/site.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-main.cs{max-width:960px;margin:0 auto;padding:32px 24px 48px;min-height:60vh}
+main.cs{max-width:1148px;margin:0 auto;padding:48px 24px 56px;min-height:40vh}
 .cs-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
 .cs-hero h1{color:#0B2A4A;margin:6px 0 10px;font-size:clamp(28px,4vw,40px);line-height:1.1}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a6400}
+
 .cs-hero p{font-size:17px;color:#263746}
 .cs-list{margin:14px 0 0;padding-left:20px;color:#263746}.cs-list li{margin:6px 0}
-.panel{border:1px solid #D5DEE7;border-radius:12px;padding:24px;background:#fff}
+.panel{border:1px solid #D5DEE7;border-radius:10px;padding:24px;background:#F3F6F9}
 .panel h2{margin:0 0 6px;color:#0B2A4A;font-size:22px}
 .price{font-size:34px;font-weight:800;color:#0B2A4A;margin:4px 0}
 .price small{font-size:15px;font-weight:600;color:#5C6B7A}
@@ -30,6 +30,9 @@ button.link{background:none;border:0;color:#163d66;font:inherit;text-decoration:
 .fine{font-size:13px;color:#5C6B7A;margin-top:12px}
 .who{font-size:14px;color:#5C6B7A;margin-bottom:6px}
 @media(max-width:760px){.cs-hero{grid-template-columns:minmax(0,1fr)}}
+
+main.cs h2{margin:28px 0 6px;font-size:22px;color:#0B2A4A}main.cs h2.inc{margin-top:0}
+.cs-list{margin-top:8px}
 </style>
 </head>
 <body>
@@ -37,12 +40,17 @@ button.link{background:none;border:0;color:#163d66;font:inherit;text-decoration:
   <a href="/"><img src="/assets/logo.webp" alt="Aegis Health Physics home"></a>
   <nav aria-label="Main"><a href="/consulting/">Consulting</a><a href="/education/" aria-current="page">Education</a><a href="/contact/">Contact</a></nav>
 </header>
+<section class="hero short">
+  <div class="wrap">
+    <p class="eyebrow">10 CFR Parts 19, 20, 30 and 35</p>
+    <h1>The Medical RSO: Running a Radiation Safety Program</h1>
+    <p class="lead">Professional development for Radiation Safety Officers, associate RSOs and supervisors at medical use licensees. Sixteen modules walk through what NRC expects an RSO to run, each tied to the rule behind it, with on-the-job scenarios and sample documents.</p>
+  </div>
+</section>
 <main class="cs">
   <div class="cs-hero">
     <div>
-      <span class="eyebrow">10 CFR Parts 19, 20, 30 and 35</span>
-      <h1>The Medical RSO: Running a Radiation Safety Program</h1>
-      <p>Professional development for Radiation Safety Officers, associate RSOs and supervisors at medical use licensees. Sixteen modules walk through what NRC expects an RSO to run, each tied to the rule behind it, with on-the-job scenarios and sample documents.</p>
+      <h2 class="inc">What's included</h2>
       <ul class="cs-list">
         <li>RSO authority and duties letter, management approvals, the Radiation Safety Committee and license changes</li>
         <li>Supervision, ALARA, dose limits and monitoring, instruments, dosage measurement, generator eluate testing and surveys</li>
