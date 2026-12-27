@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Built by scripts/build-isotopes.mjs. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Y-90 Calculator: Decay and Half-life | Aegis</title>
+<meta name="description" content="Yttrium-90 (Y-90) half-life is 2.668 days. Free decay calculator, decay table and handling notes.">
+<meta property="og:title" content="Y-90 Calculator: Decay and Half-life | Aegis">
+<meta property="og:description" content="Yttrium-90 (Y-90) half-life is 2.668 days. Free decay calculator, decay table and handling notes.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://aegishealthphysics.com/calculators/y-90/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/calculators/calc.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://aegishealthphysics.com/calculators/"},{"@type":"ListItem","position":2,"name":"Y-90","item":"https://aegishealthphysics.com/calculators/y-90/"}]}</script>
+</head>
+<body data-iso="Y-90">
+<header class="site">
+  <a href="/"><img src="/assets/logo.webp" alt="Aegis Health Physics home"></a>
+  <nav aria-label="Main"><a href="/consulting/">Consulting</a><a href="/education/">Education</a><a href="/calculators/">Calculators</a><a href="/contact/">Contact</a></nav>
+</header>
+
+<section class="hero short">
+  <div class="wrap">
+    <p class="crumb"><a href="/calculators/">Calculators</a></p>
+    <h1>Yttrium-90 (Y-90) calculator</h1>
+    <p class="lead">Half-life: 2.668 days. Correct for decay and see how fast it goes.</p>
+  </div>
+</section>
+<main><div class="wrap">
+<section class="calc" id="decay">
+  <h2>Y-90 Decay</h2>
+  <div class="box"><form id="dForm"><div class="f"><label for="dA">Starting activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="7"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
+  <p class="note">Physical decay only. Assay every dose in your dose calibrator before you give it. Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
+</section>
+<section class="calc" id="about">
+  <h2>About Y-90</h2>
+  <div class="about"><p>Y-90 is used in microspheres for liver tumors and in some labeled therapies.</p><p>It is a high-energy beta emitter with almost no gammas, so it has no useful gamma constant. Shield it with plastic first and lead outside that, because betas stopping in lead make more bremsstrahlung x-rays.</p></div>
+  <dl class="facts"><div><dt>Half-life</dt><dd>2.668 days</dd></div><div><dt>Ten half-lives</dt><dd>26.7 days</dd></div><div><dt>Main use</dt><dd>Therapy</dd></div><div><dt>Decay</dt><dd>To Zr-90 by beta decay</dd></div></dl>
+</section>
+<section class="calc data" id="tables">
+  <h2>Y-90 Tables</h2>
+  <div class="two">
+  <div><h3>Activity remaining</h3><table><thead><tr><th scope="col">Time (days)</th><th scope="col">Percent left</th><th scope="col">From 10 mCi</th></tr></thead><tbody><tr><th scope="row">1</th><td>77.1%</td><td>7.71 mCi</td></tr><tr><th scope="row">2</th><td>59.5%</td><td>5.95 mCi</td></tr><tr><th scope="row">3</th><td>45.9%</td><td>4.59 mCi</td></tr><tr><th scope="row">5</th><td>27.3%</td><td>2.73 mCi</td></tr><tr><th scope="row">7</th><td>16.2%</td><td>1.62 mCi</td></tr><tr><th scope="row">10</th><td>7.44%</td><td>0.744 mCi</td></tr><tr><th scope="row">14</th><td>2.63%</td><td>0.263 mCi</td></tr></tbody></table></div>
+  
+  </div>
+  <p class="note">Sources: half-life, photon and decay data from ICRP Publication 107 and DDEP or NPL evaluations. See <a href="/calculators/#sources">data and sources</a>. Verify results against your own measurements and procedures.</p>
+</section>
+<section class="calc" id="more">
+  <h2>Other Isotopes</h2>
+  <p class="isolinks"><a href="/calculators/i-131/">I-131</a><a href="/calculators/lu-177/">Lu-177</a><a href="/calculators/ra-223/">Ra-223</a><a href="/calculators/ac-225/">Ac-225</a><a href="/calculators/pb-212/">Pb-212</a><a href="/calculators/at-211/">At-211</a><a href="/calculators/#isotopes">All isotopes</a></p>
+  <div class="cta-band"><p>Studying for the CHP or nuclear medicine boards?</p><a class="btn" href="/education/#chp-prep">Try free practice questions</a></div>
+</section>
+</div></main>
+<script src="/calculators/calc.js"></script>
+<script src="/calculators/isotope.js"></script>
+<footer class="site" id="contact">
+  <div class="wrap">
+    <span>Aegis Health Physics · Tennessee · Veteran-owned</span>
+    <span><a href="tel:+18653143893">(865) 314-3893</a> · <a href="mailto:info@aegishealthphysics.com">info@aegishealthphysics.com</a></span>
+  </div>
+  <div class="wrap" style="margin-top:10px;font-size:12px;color:#C9D5E2">Exam prep is independent and is not affiliated with or endorsed by the American Board of Health Physics, the ARRT or the NMTCB.</div>
+</footer>
+</body>
+</html>

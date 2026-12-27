@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Built by scripts/build-isotopes.mjs. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I-131 Calculator: Decay, Dose Rate and Lead Shielding | Aegis</title>
+<meta name="description" content="Iodine-131 (I-131) half-life is 8.02 days. Free decay calculator, gamma constant, dose rate and lead half-value layers.">
+<meta property="og:title" content="I-131 Calculator: Decay, Dose Rate and Lead Shielding | Aegis">
+<meta property="og:description" content="Iodine-131 (I-131) half-life is 8.02 days. Free decay calculator, gamma constant, dose rate and lead half-value layers.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://aegishealthphysics.com/calculators/i-131/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/calculators/calc.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://aegishealthphysics.com/calculators/"},{"@type":"ListItem","position":2,"name":"I-131","item":"https://aegishealthphysics.com/calculators/i-131/"}]}</script>
+</head>
+<body data-iso="I-131">
+<header class="site">
+  <a href="/"><img src="/assets/logo.webp" alt="Aegis Health Physics home"></a>
+  <nav aria-label="Main"><a href="/consulting/">Consulting</a><a href="/education/">Education</a><a href="/calculators/">Calculators</a><a href="/contact/">Contact</a></nav>
+</header>
+
+<section class="hero short">
+  <div class="wrap">
+    <p class="crumb"><a href="/calculators/">Calculators</a></p>
+    <h1>Iodine-131 (I-131) calculator</h1>
+    <p class="lead">Half-life: 8.02 days. Correct for decay, estimate dose rate and find lead thickness.</p>
+  </div>
+</section>
+<main><div class="wrap">
+<section class="calc" id="decay">
+  <h2>I-131 Decay</h2>
+  <div class="box"><form id="dForm"><div class="f"><label for="dA">Starting activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="7"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
+  <p class="note">Physical decay only. Assay every dose in your dose calibrator before you give it. Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
+</section>
+<section class="calc" id="dose-rate">
+  <h2>I-131 Dose Rate and Lead</h2>
+  <div class="box"><form id="rForm"><div class="f"><label for="rA">Activity</label><div class="pair"><input id="rA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="rU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="rD">Distance</label><div class="pair"><input id="rD" type="number" inputmode="decimal" min="0" step="any" value="1"><select id="rDU" aria-label="Distance unit"><option>cm</option><option selected>m</option><option>ft</option><option>in</option></select></div></div><div class="f"><label for="rX">Lead thickness (0 for none)</label><div class="pair"><input id="rX" type="number" inputmode="decimal" min="0" step="any" value="0"><select id="rXU" aria-label="Thickness unit"><option selected>mm</option><option>cm</option><option>in</option></select></div></div></form><div class="res" id="rOut" role="status"></div></div>
+  <p class="note">Treats the source as a bare point. A vial, syringe or patient absorbs some low-energy photons, so readings are usually lower. Beta dose is not included. This is a bench estimate, not a shielding design.</p>
+</section>
+<section class="calc" id="about">
+  <h2>About I-131</h2>
+  <div class="about"><p>I-131 treats overactive thyroid and thyroid cancer.</p><p>The 364 keV gamma makes a treated patient an external source, and iodine in saliva, sweat and urine makes contamination control just as important. Volatile iodine is the reason for thyroid bioassays.</p></div>
+  <dl class="facts"><div><dt>Half-life</dt><dd>8.02 days</dd></div><div><dt>Ten half-lives</dt><dd>80.2 days</dd></div><div><dt>Main use</dt><dd>Therapy</dd></div><div><dt>Decay</dt><dd>To Xe-131 (98.8%, beta decay) and Xe-131m (1.18%, beta decay)</dd></div><div><dt>Main photons</dt><dd>364 keV (81.7%), 637 keV (7.4%), 284 keV (6.1%), 29.7 keV (4%)</dd></div><div><dt>Gamma constant</dt><dd>2.2 R·cm²/mCi·h</dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.22 mR/h</dd></div></dl>
+</section>
+<section class="calc data" id="tables">
+  <h2>I-131 Tables</h2>
+  <div class="two">
+  <div><h3>Activity remaining</h3><table><thead><tr><th scope="col">Time (days)</th><th scope="col">Percent left</th><th scope="col">From 10 mCi</th></tr></thead><tbody><tr><th scope="row">1</th><td>91.7%</td><td>9.17 mCi</td></tr><tr><th scope="row">2</th><td>84.1%</td><td>8.41 mCi</td></tr><tr><th scope="row">3</th><td>77.2%</td><td>7.72 mCi</td></tr><tr><th scope="row">5</th><td>64.9%</td><td>6.49 mCi</td></tr><tr><th scope="row">7</th><td>54.6%</td><td>5.46 mCi</td></tr><tr><th scope="row">10</th><td>42.1%</td><td>4.21 mCi</td></tr><tr><th scope="row">14</th><td>29.8%</td><td>2.98 mCi</td></tr><tr><th scope="row">21</th><td>16.3%</td><td>1.63 mCi</td></tr><tr><th scope="row">30</th><td>7.48%</td><td>0.748 mCi</td></tr><tr><th scope="row">45</th><td>2.05%</td><td>0.205 mCi</td></tr></tbody></table></div>
+  <div><h3>Lead thickness</h3><table><thead><tr><th scope="col">Layer</th><th scope="col">Lead (mm)</th></tr></thead><tbody><tr><th scope="row">Half-value layer</th><td>2.74</td></tr><tr><th scope="row">Quarter-value layer</th><td>5.59</td></tr><tr><th scope="row">Tenth-value layer</th><td>9.93</td></tr><tr><th scope="row">1% transmission</th><td>25.9</td></tr><tr><th scope="row">0.1% transmission</th><td>45.3</td></tr></tbody></table><p class="note">Total thickness from bare. Deeper layers can be much thicker than the first when an isotope emits a mix of energies.</p></div>
+  </div>
+  <p class="note">Sources: half-life, photon and decay data from ICRP Publication 107 and DDEP or NPL evaluations. Gamma constants and lead layers from Smith and Stabin, Health Physics 102(3):271-291, 2012. See <a href="/calculators/#sources">data and sources</a>. Verify results against your own measurements and procedures.</p>
+</section>
+<section class="calc" id="more">
+  <h2>Other Isotopes</h2>
+  <p class="isolinks"><a href="/calculators/lu-177/">Lu-177</a><a href="/calculators/y-90/">Y-90</a><a href="/calculators/ra-223/">Ra-223</a><a href="/calculators/ac-225/">Ac-225</a><a href="/calculators/pb-212/">Pb-212</a><a href="/calculators/at-211/">At-211</a><a href="/calculators/#isotopes">All isotopes</a></p>
+  <div class="cta-band"><p>Studying for the CHP or nuclear medicine boards?</p><a class="btn" href="/education/#chp-prep">Try free practice questions</a></div>
+</section>
+</div></main>
+<script src="/calculators/calc.js"></script>
+<script src="/calculators/isotope.js"></script>
+<footer class="site" id="contact">
+  <div class="wrap">
+    <span>Aegis Health Physics · Tennessee · Veteran-owned</span>
+    <span><a href="tel:+18653143893">(865) 314-3893</a> · <a href="mailto:info@aegishealthphysics.com">info@aegishealthphysics.com</a></span>
+  </div>
+  <div class="wrap" style="margin-top:10px;font-size:12px;color:#C9D5E2">Exam prep is independent and is not affiliated with or endorsed by the American Board of Health Physics, the ARRT or the NMTCB.</div>
+</footer>
+</body>
+</html>

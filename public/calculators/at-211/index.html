@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Built by scripts/build-isotopes.mjs. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At-211 Calculator: Decay, Dose Rate and Lead Shielding | Aegis</title>
+<meta name="description" content="Astatine-211 (At-211) half-life is 7.214 hours. Free decay calculator, gamma constant, dose rate and lead half-value layers.">
+<meta property="og:title" content="At-211 Calculator: Decay, Dose Rate and Lead Shielding | Aegis">
+<meta property="og:description" content="Astatine-211 (At-211) half-life is 7.214 hours. Free decay calculator, gamma constant, dose rate and lead half-value layers.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://aegishealthphysics.com/calculators/at-211/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/calculators/calc.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://aegishealthphysics.com/calculators/"},{"@type":"ListItem","position":2,"name":"At-211","item":"https://aegishealthphysics.com/calculators/at-211/"}]}</script>
+</head>
+<body data-iso="At-211">
+<header class="site">
+  <a href="/"><img src="/assets/logo.webp" alt="Aegis Health Physics home"></a>
+  <nav aria-label="Main"><a href="/consulting/">Consulting</a><a href="/education/">Education</a><a href="/calculators/">Calculators</a><a href="/contact/">Contact</a></nav>
+</header>
+
+<section class="hero short">
+  <div class="wrap">
+    <p class="crumb"><a href="/calculators/">Calculators</a></p>
+    <h1>Astatine-211 (At-211) calculator</h1>
+    <p class="lead">Half-life: 7.214 hours. Correct for decay, estimate dose rate and find lead thickness.</p>
+  </div>
+</section>
+<main><div class="wrap">
+<section class="calc" id="decay">
+  <h2>At-211 Decay</h2>
+  <div class="box"><form id="dForm"><div class="f"><label for="dA">Starting activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="6"><select id="dTU" aria-label="Time unit"><option>minutes</option><option selected>hours</option><option>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
+  <p class="note">Physical decay only. Assay every dose in your dose calibrator before you give it. Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
+</section>
+<section class="calc" id="dose-rate">
+  <h2>At-211 Dose Rate and Lead</h2>
+  <div class="box"><form id="rForm"><div class="f"><label for="rA">Activity</label><div class="pair"><input id="rA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="rU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="rD">Distance</label><div class="pair"><input id="rD" type="number" inputmode="decimal" min="0" step="any" value="1"><select id="rDU" aria-label="Distance unit"><option>cm</option><option selected>m</option><option>ft</option><option>in</option></select></div></div><div class="f"><label for="rX">Lead thickness (0 for none)</label><div class="pair"><input id="rX" type="number" inputmode="decimal" min="0" step="any" value="0"><select id="rXU" aria-label="Thickness unit"><option selected>mm</option><option>cm</option><option>in</option></select></div></div></form><div class="res" id="rOut" role="status"></div></div>
+  <p class="note">Treats the source as a bare point. A vial, syringe or patient absorbs some low-energy photons, so readings are usually lower. Beta dose is not included. Includes Po-211 in equilibrium. This is a bench estimate, not a shielding design.</p>
+</section>
+<section class="calc" id="about">
+  <h2>About At-211</h2>
+  <div class="about"><p>At-211 is a cyclotron-made alpha emitter that gives one alpha per decay, with no long chain of alpha-emitting daughters.</p><p>Its polonium x-rays near 80 keV make it easy to survey and image. Astatine can be volatile, so handle it with radioiodine-style airborne controls.</p></div>
+  <dl class="facts"><div><dt>Half-life</dt><dd>7.214 hours</dd></div><div><dt>Ten half-lives</dt><dd>3.01 days</dd></div><div><dt>Main use</dt><dd>Therapy</dd></div><div><dt>Decay</dt><dd>To Po-211 (58.2%, electron capture) and Bi-207 (41.8%, alpha decay)</dd></div><div><dt>Main photons</dt><dd>78.7 keV (31.1%), 90.6 keV (8.5%), 15.9 keV (1.5%)</dd></div><div><dt>Gamma constant</dt><dd>0.214 R·cm²/mCi·h alone, 0.24 with decay products</dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.024 mR/h with decay products</dd></div></dl>
+</section>
+<section class="calc data" id="tables">
+  <h2>At-211 Tables</h2>
+  <div class="two">
+  <div><h3>Activity remaining</h3><table><thead><tr><th scope="col">Time (hours)</th><th scope="col">Percent left</th><th scope="col">From 10 mCi</th></tr></thead><tbody><tr><th scope="row">1</th><td>90.8%</td><td>9.08 mCi</td></tr><tr><th scope="row">2</th><td>82.5%</td><td>8.25 mCi</td></tr><tr><th scope="row">3</th><td>75%</td><td>7.5 mCi</td></tr><tr><th scope="row">4</th><td>68.1%</td><td>6.81 mCi</td></tr><tr><th scope="row">6</th><td>56.2%</td><td>5.62 mCi</td></tr><tr><th scope="row">12</th><td>31.6%</td><td>3.16 mCi</td></tr><tr><th scope="row">18</th><td>17.7%</td><td>1.77 mCi</td></tr><tr><th scope="row">24</th><td>9.97%</td><td>0.997 mCi</td></tr><tr><th scope="row">36</th><td>3.15%</td><td>0.315 mCi</td></tr><tr><th scope="row">48</th><td>0.993%</td><td>0.0993 mCi</td></tr></tbody></table></div>
+  <div><h3>Lead thickness, with decay products</h3><table><thead><tr><th scope="col">Layer</th><th scope="col">Lead (mm)</th></tr></thead><tbody><tr><th scope="row">Half-value layer</th><td>0.227</td></tr><tr><th scope="row">Quarter-value layer</th><td>0.691</td></tr><tr><th scope="row">Tenth-value layer</th><td>6.83</td></tr><tr><th scope="row">1% transmission</th><td>30.9</td></tr><tr><th scope="row">0.1% transmission</th><td>82.5</td></tr></tbody></table><p class="note">Total thickness from bare. Deeper layers can be much thicker than the first when an isotope emits a mix of energies.</p></div>
+  </div>
+  <p class="note">Sources: half-life, photon and decay data from ICRP Publication 107 and DDEP or NPL evaluations. Gamma constants and lead layers from Smith and Stabin, Health Physics 102(3):271-291, 2012. See <a href="/calculators/#sources">data and sources</a>. Verify results against your own measurements and procedures.</p>
+</section>
+<section class="calc" id="more">
+  <h2>Other Isotopes</h2>
+  <p class="isolinks"><a href="/calculators/i-131/">I-131</a><a href="/calculators/lu-177/">Lu-177</a><a href="/calculators/y-90/">Y-90</a><a href="/calculators/ra-223/">Ra-223</a><a href="/calculators/ac-225/">Ac-225</a><a href="/calculators/pb-212/">Pb-212</a><a href="/calculators/#isotopes">All isotopes</a></p>
+  <div class="cta-band"><p>Studying for the CHP or nuclear medicine boards?</p><a class="btn" href="/education/#chp-prep">Try free practice questions</a></div>
+</section>
+</div></main>
+<script src="/calculators/calc.js"></script>
+<script src="/calculators/isotope.js"></script>
+<footer class="site" id="contact">
+  <div class="wrap">
+    <span>Aegis Health Physics · Tennessee · Veteran-owned</span>
+    <span><a href="tel:+18653143893">(865) 314-3893</a> · <a href="mailto:info@aegishealthphysics.com">info@aegishealthphysics.com</a></span>
+  </div>
+  <div class="wrap" style="margin-top:10px;font-size:12px;color:#C9D5E2">Exam prep is independent and is not affiliated with or endorsed by the American Board of Health Physics, the ARRT or the NMTCB.</div>
+</footer>
+</body>
+</html>

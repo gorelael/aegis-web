@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Built by scripts/build-isotopes.mjs. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pd-103 Calculator: Decay, Dose Rate and Lead Shielding | Aegis</title>
+<meta name="description" content="Palladium-103 (Pd-103) half-life is 16.99 days. Free decay calculator, gamma constant, dose rate and lead half-value layers.">
+<meta property="og:title" content="Pd-103 Calculator: Decay, Dose Rate and Lead Shielding | Aegis">
+<meta property="og:description" content="Palladium-103 (Pd-103) half-life is 16.99 days. Free decay calculator, gamma constant, dose rate and lead half-value layers.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://aegishealthphysics.com/calculators/pd-103/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/calculators/calc.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://aegishealthphysics.com/calculators/"},{"@type":"ListItem","position":2,"name":"Pd-103","item":"https://aegishealthphysics.com/calculators/pd-103/"}]}</script>
+</head>
+<body data-iso="Pd-103">
+<header class="site">
+  <a href="/"><img src="/assets/logo.webp" alt="Aegis Health Physics home"></a>
+  <nav aria-label="Main"><a href="/consulting/">Consulting</a><a href="/education/">Education</a><a href="/calculators/">Calculators</a><a href="/contact/">Contact</a></nav>
+</header>
+
+<section class="hero short">
+  <div class="wrap">
+    <p class="crumb"><a href="/calculators/">Calculators</a></p>
+    <h1>Palladium-103 (Pd-103) calculator</h1>
+    <p class="lead">Half-life: 16.99 days. Correct for decay, estimate dose rate and find lead thickness.</p>
+  </div>
+</section>
+<main><div class="wrap">
+<section class="calc" id="decay">
+  <h2>Pd-103 Decay</h2>
+  <div class="box"><form id="dForm"><div class="f"><label for="dA">Starting activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
+  <p class="note">Physical decay only. Assay every dose in your dose calibrator before you give it. Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
+</section>
+<section class="calc" id="dose-rate">
+  <h2>Pd-103 Dose Rate and Lead</h2>
+  <div class="box"><form id="rForm"><div class="f"><label for="rA">Activity</label><div class="pair"><input id="rA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="rU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="rD">Distance</label><div class="pair"><input id="rD" type="number" inputmode="decimal" min="0" step="any" value="1"><select id="rDU" aria-label="Distance unit"><option>cm</option><option selected>m</option><option>ft</option><option>in</option></select></div></div><div class="f"><label for="rX">Lead thickness (0 for none)</label><div class="pair"><input id="rX" type="number" inputmode="decimal" min="0" step="any" value="0"><select id="rXU" aria-label="Thickness unit"><option selected>mm</option><option>cm</option><option>in</option></select></div></div></form><div class="res" id="rOut" role="status"></div></div>
+  <p class="note">Treats the source as a bare point. A vial, syringe or patient absorbs some low-energy photons, so readings are usually lower. Beta dose is not included. This is a bench estimate, not a shielding design.</p>
+</section>
+<section class="calc" id="about">
+  <h2>About Pd-103</h2>
+  <div class="about"><p>Pd-103 is used in permanent seed implants, mostly for prostate cancer.</p><p>Its photons are only about 20 to 23 keV, so tissue and very thin metal absorb much of the dose. The values here are for a bare source, and a sealed seed will read lower.</p></div>
+  <dl class="facts"><div><dt>Half-life</dt><dd>16.99 days</dd></div><div><dt>Ten half-lives</dt><dd>170 days</dd></div><div><dt>Main use</dt><dd>Brachytherapy</dd></div><div><dt>Decay</dt><dd>To Rh-103m by electron capture</dd></div><div><dt>Main photons</dt><dd>20.1 keV (57.9%), 22.8 keV (11.4%)</dd></div><div><dt>Gamma constant</dt><dd>1.56 R·cm²/mCi·h</dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.156 mR/h</dd></div></dl>
+</section>
+<section class="calc data" id="tables">
+  <h2>Pd-103 Tables</h2>
+  <div class="two">
+  <div><h3>Activity remaining</h3><table><thead><tr><th scope="col">Time (days)</th><th scope="col">Percent left</th><th scope="col">From 10 mCi</th></tr></thead><tbody><tr><th scope="row">1</th><td>96%</td><td>9.6 mCi</td></tr><tr><th scope="row">2</th><td>92.2%</td><td>9.22 mCi</td></tr><tr><th scope="row">3</th><td>88.5%</td><td>8.85 mCi</td></tr><tr><th scope="row">7</th><td>75.2%</td><td>7.52 mCi</td></tr><tr><th scope="row">10</th><td>66.5%</td><td>6.65 mCi</td></tr><tr><th scope="row">14</th><td>56.5%</td><td>5.65 mCi</td></tr><tr><th scope="row">21</th><td>42.5%</td><td>4.25 mCi</td></tr><tr><th scope="row">45</th><td>15.9%</td><td>1.59 mCi</td></tr><tr><th scope="row">60</th><td>8.65%</td><td>0.865 mCi</td></tr><tr><th scope="row">90</th><td>2.54%</td><td>0.254 mCi</td></tr></tbody></table></div>
+  <div><h3>Lead thickness</h3><table><thead><tr><th scope="col">Layer</th><th scope="col">Lead (mm)</th></tr></thead><tbody><tr><th scope="row">Half-value layer</th><td>0.00811</td></tr><tr><th scope="row">Quarter-value layer</th><td>0.0161</td></tr><tr><th scope="row">Tenth-value layer</th><td>0.0267</td></tr><tr><th scope="row">1% transmission</th><td>0.054</td></tr><tr><th scope="row">0.1% transmission</th><td>0.0865</td></tr></tbody></table><p class="note">Total thickness from bare. Deeper layers can be much thicker than the first when an isotope emits a mix of energies.</p></div>
+  </div>
+  <p class="note">Sources: half-life, photon and decay data from ICRP Publication 107 and DDEP or NPL evaluations. Gamma constants and lead layers from Smith and Stabin, Health Physics 102(3):271-291, 2012. See <a href="/calculators/#sources">data and sources</a>. Verify results against your own measurements and procedures.</p>
+</section>
+<section class="calc" id="more">
+  <h2>Other Isotopes</h2>
+  <p class="isolinks"><a href="/calculators/f-18/">F-18</a><a href="/calculators/ga-68/">Ga-68</a><a href="/calculators/cu-64/">Cu-64</a><a href="/calculators/zr-89/">Zr-89</a><a href="/calculators/rb-82/">Rb-82</a><a href="/calculators/n-13/">N-13</a><a href="/calculators/#isotopes">All isotopes</a></p>
+  <div class="cta-band"><p>Studying for the CHP or nuclear medicine boards?</p><a class="btn" href="/education/#chp-prep">Try free practice questions</a></div>
+</section>
+</div></main>
+<script src="/calculators/calc.js"></script>
+<script src="/calculators/isotope.js"></script>
+<footer class="site" id="contact">
+  <div class="wrap">
+    <span>Aegis Health Physics · Tennessee · Veteran-owned</span>
+    <span><a href="tel:+18653143893">(865) 314-3893</a> · <a href="mailto:info@aegishealthphysics.com">info@aegishealthphysics.com</a></span>
+  </div>
+  <div class="wrap" style="margin-top:10px;font-size:12px;color:#C9D5E2">Exam prep is independent and is not affiliated with or endorsed by the American Board of Health Physics, the ARRT or the NMTCB.</div>
+</footer>
+</body>
+</html>
