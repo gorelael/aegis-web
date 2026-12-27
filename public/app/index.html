@@ -189,7 +189,7 @@ const subName=c=>c+" "+(SUBS[c]||"");
 const root=document.getElementById("app");
 let sb=null,session=null,state={};
 // The free sample page sets window.AEGIS_DEMO with 10 questions and a browser-only data store; the app is otherwise identical.
-const DEMO=window.AEGIS_DEMO||null,MIN_READY=DEMO?5:25,FKEY=DEMO?BANK.key+"SampleF":BANK.key+"F",examLabel=e=>DEMO?"Sample":BANK.examWord+" "+e;
+const DEMO=window.AEGIS_DEMO||null,MIN_READY=DEMO?5:25,MIN_DOM=DEMO?0:25,MIN_WEAK=DEMO?1:5,FKEY=DEMO?BANK.key+"SampleF":BANK.key+"F",examLabel=e=>DEMO?"Sample":BANK.examWord+" "+e;
 const h=(tag,cls,txt)=>el(tag,cls,txt);
 function clear(){root.innerHTML="";window.scrollTo({top:0})}
 function msg(text,err){const m=h("p","msg"+(err?" err":""),text);return m}
@@ -260,7 +260,7 @@ function reportBlock(q){if(DEMO)return document.createComment("");const w=h("div
 function analytics(){const M=state.meta,wrap=h("div","an");
   const ans=M.filter(q=>state.last.has(q.id)),n=ans.length;
   // daily goal and streak
-  let goal=20;try{goal=+(localStorage.getItem(BANK.key+"Goal")||20)}catch(e){}
+  let goal=DEMO?10:20;try{goal=+(localStorage.getItem(BANK.key+"Goal")||goal)}catch(e){}
   const today=dayKey(Date.now()),days=new Set(state.attempts.map(a=>dayKey(a.created_at)));
   const todayN=new Set(state.attempts.filter(a=>dayKey(a.created_at)===today).map(a=>a.question_id)).size;
   let streak=0;const d=new Date();if(!days.has(today))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){streak++;d.setDate(d.getDate()-1)}
@@ -271,14 +271,14 @@ function analytics(){const M=state.meta,wrap=h("div","an");
   if(n<MIN_READY){rd.append(h("p","big",n+" / "+MIN_READY),h("p","fine",`Answer ${MIN_READY-n} more question${MIN_READY-n===1?"":"s"} to see your readiness and domain scores.`))}
   else{let sw=0,sa=0;Object.keys(WEIGHT).forEach(k=>{if(byDom[k]){sw+=WEIGHT[k];sa+=WEIGHT[k]*byDom[k].c/byDom[k].n}});const r=sw?Math.round(sa/sw*100):0;
     const C=2*Math.PI*52;rd.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 128 128" width="140" height="140" role="img" aria-label="Readiness ${r} percent"><circle cx="64" cy="64" r="52" fill="none" stroke="#E9EEF3" stroke-width="12"/><circle cx="64" cy="64" r="52" fill="none" stroke="${r>=75?"#1d7a46":r>=60?"#E5AC00":"#b3261e"}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*r/100} ${C}" transform="rotate(-90 64 64)"/><text x="64" y="70" text-anchor="middle" font-size="28" font-weight="700" fill="#0B2A4A">${r}%</text></svg>`);
-    rd.append(h("p","fine",`Accuracy weighted by ${BANK.blueprint}, across the ${n} questions you've answered (your latest answer to each). An estimate of how prepared you are, not a prediction of passing.`))}
+    rd.append(h("p","fine",`Accuracy weighted by ${BANK.blueprint}, across the ${n} questions you've answered (your latest answer to each). ${DEMO?"Ten questions only give a rough preview.":"An estimate of how prepared you are, not a prediction of passing."}`))}
   // goal and streak
   const gs=h("div","an-card");top.append(gs);gs.append(h("h3",null,"Today"));
   gs.append(h("p","big",`${todayN} / ${goal}`),h("p","fine","questions answered today"));
   const gp=h("div","prog");const gi=h("i");gi.style.width=Math.min(100,Math.round(100*todayN/goal))+"%";gp.append(gi);gs.append(gp);
   gs.append(h("p","big2",`${streak} day${streak===1?"":"s"}`),h("p","fine","study streak"));
   const gl=h("label","fine","Daily goal ");const gsel=h("select");[10,20,30,50].forEach(v=>{const o=h("option",null,String(v));o.value=v;if(v===goal)o.selected=true;gsel.append(o)});gsel.onchange=()=>{try{localStorage.setItem(BANK.key+"Goal",gsel.value)}catch(e){}showDashboard()};gl.append(gsel);gs.append(gl);
-  if(n>=25){
+  if(n>=MIN_DOM){
     // domain bars
     const dm=h("div","an-card");wrap.append(dm);dm.append(h("h3",null,"Domain performance"));
     Object.keys(WEIGHT).forEach(k=>{const o=byDom[k];const pct=o?Math.round(100*o.c/o.n):null;const row=h("button","an-bar");row.type="button";
@@ -287,9 +287,9 @@ function analytics(){const M=state.meta,wrap=h("div","an");
     dm.append(h("p","fine","Tap a domain to filter the bank to it."));
     // weak topics
     const tp={};ans.forEach(q=>{const o=tp[q.code]||(tp[q.code]={n:0,c:0,dom:q.code.split(".")[0]});o.n++;if(stat(q.id)==="ok")o.c++});
-    const weak=Object.entries(tp).filter(([,o])=>o.n>=5).map(([t,o])=>[t,o,o.c/o.n]).filter(x=>x[2]<0.8).sort((a,b)=>a[2]-b[2]||b[1].n-a[1].n).slice(0,5);
+    const weak=Object.entries(tp).filter(([,o])=>o.n>=MIN_WEAK).map(([t,o])=>[t,o,o.c/o.n]).filter(x=>x[2]<0.8).sort((a,b)=>a[2]-b[2]||b[1].n-a[1].n).slice(0,5);
     const wk=h("div","an-card");wrap.append(wk);wk.append(h("h3",null,"Weak areas, by "+BANK.subWord));
-    if(!weak.length)wk.append(h("p","fine",`No weak areas yet: every ${BANK.subWord} with at least 5 answers is at 80% or better.`));
+    if(!weak.length)wk.append(h("p","fine",DEMO?(n?`No misses so far. The full bank ranks each ${BANK.subWord} once you have 5 answers in it.`:`Answer a question and any ${BANK.subWord} you miss shows up here, with a button to study it.`):`No weak areas yet: every ${BANK.subWord} with at least 5 answers is at 80% or better.`));
     weak.forEach(([t,o])=>{const r=h("div","an-weak");r.append(h("span",null,`${subName(t)} · ${Math.round(100*o.c/o.n)}% (${o.c} of ${o.n})`));
       const s=h("button","b2","Study this sub-area");s.onclick=()=>{Object.assign(state.F,{exam:"",dom:o.dom,sub:t,q:"",diff:"",status:""});try{localStorage.setItem(FKEY,JSON.stringify(state.F))}catch(e){}startCards(filtered(),0).then?.(()=>window.scrollTo(0,0));window.scrollTo(0,0)};r.append(s);
       if(state.notes&&state.notes.has(t)){const nb=noteBlock(t);r.append(nb)}wk.append(r)});
@@ -300,8 +300,15 @@ function analytics(){const M=state.meta,wrap=h("div","an");
       const W=600,H=160,P=28,xs=i=>P+(W-2*P)*i/(keys.length-1),ys=v=>H-P-(H-2*P)*v;
       const pts=keys.map((k,i)=>[xs(i),ys(per[k].c/per[k].n)]);
       tr.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Accuracy trend"><line x1="${P}" x2="${W-P}" y1="${ys(.75)}" y2="${ys(.75)}" stroke="#D5DEE7" stroke-dasharray="4 4"/><text x="${W-P}" y="${ys(.75)-4}" text-anchor="end" font-size="11" fill="#5C6B7A">75%</text><polyline fill="none" stroke="#163d66" stroke-width="2.5" points="${pts.map(p=>p.join(",")).join(" ")}"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#163d66"><title>${keys[i]}: ${Math.round(100*per[keys[i]].c/per[keys[i]].n)}% of ${per[keys[i]].n}</title></circle>`).join("")}<text x="${P}" y="${H-6}" font-size="11" fill="#5C6B7A">${keys[0]}</text><text x="${W-P}" y="${H-6}" text-anchor="end" font-size="11" fill="#5C6B7A">${keys[keys.length-1]}</text></svg>`);
-      tr.append(h("p","fine",`Last ${keys.length} study days, all practice and timed answers.`))}}
+      tr.append(h("p","fine",`Last ${keys.length} study days, all practice and timed answers.`))}
+    else if(DEMO){const tr=h("div","an-card");wrap.append(tr);tr.append(h("h3",null,"Accuracy by study day"),h("p","fine","Your trend line starts on your second day of studying."))}}
   return wrap}
+// Free sample only: the same progress screen as the full app, shown as a finish line after the last flashcard.
+function showResults(){clearInterval(state.tick);state.run=null;clear();root.append(topBar());
+  const M=state.meta,seen=M.filter(q=>state.last.has(q.id)),ok=seen.filter(q=>stat(q.id)==="ok").length;
+  root.append(h("h1",null,"Your sample results"),h("p",null,seen.length?`${ok} of ${seen.length} correct (${Math.round(100*ok/seen.length)}%)${seen.length<M.length?` · ${M.length-seen.length} not answered yet`:""}`:"You haven't answered any questions yet."));
+  root.append(analytics());const lo=leadOffer();if(lo)root.append(lo);
+  const a=h("div","acts"),buy=h("a","btn",BANK.buy);buy.href=BANK.page||"/chp/";const b=h("button","b2","Back to question bank");b.onclick=()=>showDashboard();a.append(buy,b);root.append(a)}
 
 // ---- Question bank: filters, flashcards, timed exams ----
 async function pageAll(mk){const out=[];for(let f=0;;f+=1000){const {data,error}=await mk().range(f,f+999);if(error)throw error;out.push(...data);if(data.length<1000)break}return out}
@@ -423,6 +430,7 @@ async function showQ(k){
   const prev=h("button","b2","Previous");prev.disabled=k===0;prev.onclick=()=>showQ(k-1);left.append(prev);
   if(state.flagsOk){const fl=h("button","b2",state.flags.has(q.id)?"Unflag":"Flag");fl.style.marginLeft="8px";fl.onclick=async()=>{await toggleFlag(q.id);fl.textContent=state.flags.has(q.id)?"Unflag":"Flag";paintGrid()};left.append(fl)}
   if(k<R.qs.length-1){const nx=h("button","b1","Next");nx.onclick=()=>showQ(k+1);right.append(nx)}
+  else if(DEMO&&R.mode==="practice"){const rs=h("button","b1","See your results");rs.onclick=showResults;right.append(rs)}
   if(R.mode==="exam"){const sub=h("button","b1","Submit exam");sub.style.marginLeft="8px";sub.onclick=()=>submitExam(false);right.append(sub)}
   nav.append(left,right);root.append(nav);
   const g=h("div","grid150");root.append(g);R.grid=g;paintGrid()}
@@ -440,7 +448,7 @@ async function submitExam(timeUp){
   const ok=rows.filter(r=>r.correct).length;root.append(h("p",null,`${ok} of ${R.qs.length} correct (${Math.round(100*ok/R.qs.length)}%) · ${mins} minutes`));
   const t=h("table","dom");t.innerHTML="<tr><th>Domain</th><th>Correct</th><th>%</th></tr>";
   Object.keys(DOMAINS).forEach(d=>{const qi=R.qs.map((mq,i)=>[state.full.get(mq.id),i]).filter(([q])=>q.code.split(".")[0]===d);if(!qi.length)return;const c=qi.filter(([q,i])=>R.ans[i]===q.a).length;
-    const tr=h("tr");tr.append(h("td",null,DOMAINS[d]),h("td",null,`${c}/${qi.length}`),h("td",null,Math.round(100*c/qi.length)+"%"));t.append(tr)});root.append(t);{const lo=leadOffer();if(lo)root.append(lo)}
+    const tr=h("tr");tr.append(h("td",null,DOMAINS[d]),h("td",null,`${c}/${qi.length}`),h("td",null,Math.round(100*c/qi.length)+"%"));t.append(tr)});root.append(t);if(DEMO)root.append(h("h2",null,"Your progress"),analytics());{const lo=leadOffer();if(lo)root.append(lo)}
   const rv=h("button","b1","Review answers");rv.style.cssText="min-height:46px;padding:0 18px;border-radius:8px;font-weight:700";rv.onclick=()=>showReview(0);
   const d=h("button","b2","Back to question bank");d.style.cssText="min-height:46px;padding:0 18px;border-radius:8px;font-weight:700;margin-left:8px";d.onclick=()=>{state.run=null;showDashboard()};root.append(rv,d)}
 function showReview(k){const R=state.run,q=state.full.get(R.qs[k].id);R.cur=k;clear();
