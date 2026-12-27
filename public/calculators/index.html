@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radiation Safety Calculators | Aegis Health Physics</title>
+<meta name="description" content="Free radiation safety calculators: decay correction, half-life, dose rate from gamma constants, inverse square, lead shielding and half-value layers, and unit conversion.">
+<meta property="og:title" content="Radiation Safety Calculators | Aegis Health Physics">
+<meta property="og:description" content="Free radiation safety calculators: decay correction, half-life, dose rate from gamma constants, inverse square, lead shielding and half-value layers, and unit conversion.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+[hidden]{display:none!important}
+.jump{padding:20px 24px;border-bottom:1px solid #D5DEE7}
+.jump .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;font-weight:600}
+.jump a{padding:6px 0}
+main{padding:0 24px}
+.calc{padding-top:48px;scroll-margin-top:8px}
+.calc h2{margin:0 0 8px;font-size:28px}
+.calc .intro{margin:0 0 18px;max-width:720px;font-size:17px}
+.box{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border:1px solid #D5DEE7;border-radius:10px;overflow:hidden}
+.box form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 20px;padding:24px;background:#F3F6F9;align-content:start}
+.f{min-width:0}
+.f label{display:block;margin-bottom:6px;font-size:14px;font-weight:700;color:#0B2A4A}
+.f input,.f select{width:100%;min-width:0;min-height:46px;border:1px solid #8796A5;border-radius:8px;background:#fff;color:#263746;font:inherit;font-size:16px;padding:0 10px}
+.f input:focus-visible,.f select:focus-visible{outline:3px solid #E5AC00;outline-offset:1px}
+.f input[aria-invalid=true]{border-color:#B3261E}
+.pair{display:flex;gap:8px;align-items:center}
+.pair input{flex:1 1 0}.pair select{flex:0 0 104px}
+.unit{flex:0 0 auto;font-weight:600}
+.res{padding:24px;background:#0B2A4A;color:#D5DEE7;min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.res p{margin:0 0 6px;font-size:15px}
+.res .big{margin:0 0 8px;font-size:32px;line-height:1.15;font-weight:700;color:#fff;overflow-wrap:anywhere}
+.res .need{font-size:16px;color:#fff}
+.res dl{margin:0;font-variant-numeric:tabular-nums}
+.res dl div{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+.res dt{color:#D5DEE7}.res dd{margin:0;color:#fff;font-weight:700;text-align:right}
+.note{margin:12px 0 0;max-width:820px;font-size:14px;color:#5C6B7A}
+.tbl{overflow-x:auto}
+.data table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;min-width:600px}
+.data th,.data td{text-align:right;padding:7px 18px 7px 0;border-bottom:1px solid #D5DEE7}
+.data th:first-child{text-align:left}
+.data summary{cursor:pointer;font-weight:700;color:#0B2A4A;padding:8px 0}
+.data li{margin:6px 0;font-size:15px}
+@media (max-width:760px){.box{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a href="/"><img src="/assets/logo.webp" alt="Aegis Health Physics home"></a>
+  <nav aria-label="Main"><a href="/consulting/">Consulting</a><a href="/education/">Education</a><a href="/calculators/" aria-current="page">Calculators</a><a href="/contact/">Contact</a></nav>
+</header>
+
+<section class="hero short">
+  <div class="wrap">
+    <p class="eyebrow">Calculators</p>
+    <h1>Radiation safety calculators.</h1>
+    <p class="lead">Free tools for the hot lab, the RSO office and exam study. No sign-in, and nothing you enter leaves your device.</p>
+  </div>
+</section>
+<nav class="jump" aria-label="Calculators"><div class="wrap"><a href="#decay-correction">Decay correction</a><a href="#half-life">Half-life</a><a href="#dose-rate">Dose rate</a><a href="#inverse-square">Inverse square</a><a href="#shielding">Shielding</a><a href="#units">Units</a></div></nav>
+<main><div class="wrap">
+<noscript><p>These calculators need JavaScript turned on.</p></noscript>
+<section class="calc" id="decay-correction">
+  <h2>Decay Correction</h2>
+  <p class="intro">Correct a dose from its calibration time to the time you need it, or work out how much to draw up now for later.</p>
+  <div class="box"><form id="dcForm"><div class="f"><label for="dcMode">Find</label><select id="dcMode"><option value="fwd">Activity at a later time</option><option value="back">How much to draw up now</option></select></div><div class="f"><label for="dcIso">Isotope</label><select id="dcIso"></select></div><div class="f"><label for="dcA" id="dcALab">Activity at the first time</label><div class="pair"><input id="dcA" type="number" inputmode="decimal" min="0" step="any" value="25"><select id="dcU" aria-label="Activity unit"></select></div></div><div class="f"><label for="dcT0" id="dcT0Lab">First time</label><input id="dcT0" type="datetime-local"></div><div class="f"><label for="dcT1" id="dcT1Lab">Second time</label><input id="dcT1" type="datetime-local"></div></form><div class="res" id="dcOut" role="status"></div></div>
+  <p class="note">Physical decay only. Assay every dose in your dose calibrator before you give it.</p>
+</section>
+<section class="calc" id="half-life">
+  <h2>Half-life and Decay</h2>
+  <p class="intro">See how much activity is left after a given time, or how long it takes to reach a target.</p>
+  <div class="box"><form id="hlForm"><div class="f"><label for="hlMode">Find</label><select id="hlMode"><option value="left">Activity remaining</option><option value="time">Time to reach an activity</option></select></div><div class="f"><label for="hlIso">Isotope</label><select id="hlIso"></select></div><div class="f" id="hlCustom"><label for="hlC">Half-life</label><div class="pair"><input id="hlC" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="hlCU" aria-label="Half-life unit"></select></div></div><div class="f"><label for="hlA">Starting activity</label><div class="pair"><input id="hlA" type="number" inputmode="decimal" min="0" step="any" value="100"><select id="hlAU" aria-label="Activity unit"></select></div></div><div class="f" id="hlTRow"><label for="hlT">Time elapsed</label><div class="pair"><input id="hlT" type="number" inputmode="decimal" min="0" step="any" value="30"><select id="hlTU" aria-label="Time unit"></select></div></div><div class="f" id="hlBRow"><label for="hlB">Target activity</label><div class="pair"><input id="hlB" type="number" inputmode="decimal" min="0" step="any" value="1"><span class="unit" id="hlBU"></span></div></div></form><div class="res" id="hlOut" role="status"></div></div>
+  <p class="note">For waste held for decay, follow your license conditions and survey before disposal.</p>
+</section>
+<section class="calc" id="dose-rate">
+  <h2>Dose Rate From a Source</h2>
+  <p class="intro">Estimate the exposure rate from an unshielded source at a distance.</p>
+  <div class="box"><form id="drForm"><div class="f"><label for="drIso">Isotope</label><select id="drIso"></select></div><div class="f"><label for="drA">Activity</label><div class="pair"><input id="drA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="drU" aria-label="Activity unit"></select></div></div><div class="f"><label for="drD">Distance</label><div class="pair"><input id="drD" type="number" inputmode="decimal" min="0" step="any" value="1"><select id="drDU" aria-label="Distance unit"></select></div></div></form><div class="res" id="drOut" role="status"></div></div>
+  <p class="note">Treats the source as a bare point. A vial, syringe or patient absorbs some of the lower-energy photons, so measured rates are usually lower. Beta dose is not included, and it can dominate close to the source.</p>
+</section>
+<section class="calc" id="inverse-square">
+  <h2>Inverse Square</h2>
+  <p class="intro">Take a reading at one distance and find the rate at another, or the distance where it drops to your target.</p>
+  <div class="box"><form id="isForm"><div class="f"><label for="isMode">Find</label><select id="isMode"><option value="rate">Rate at a new distance</option><option value="dist">Distance for a target rate</option></select></div><div class="f"><label for="isR">Measured rate</label><div class="pair"><input id="isR" type="number" inputmode="decimal" min="0" step="any" value="50"><select id="isU" aria-label="Rate unit"></select></div></div><div class="f"><label for="isD1">Measured at</label><div class="pair"><input id="isD1" type="number" inputmode="decimal" min="0" step="any" value="30"><select id="isD1U" aria-label="Distance unit"></select></div></div><div class="f" id="isD2Row"><label for="isD2">New distance</label><div class="pair"><input id="isD2" type="number" inputmode="decimal" min="0" step="any" value="2"><select id="isD2U" aria-label="Distance unit"></select></div></div><div class="f" id="isR2Row"><label for="isR2">Target rate</label><div class="pair"><input id="isR2" type="number" inputmode="decimal" min="0" step="any" value="2"><span class="unit" id="isR2U"></span></div></div></form><div class="res" id="isOut" role="status"></div></div>
+  <p class="note">Works when the source is small compared with the distance. As a rule of thumb, stay at least three times the source size away.</p>
+</section>
+<section class="calc" id="shielding">
+  <h2>Shielding and Half-value Layers</h2>
+  <p class="intro">Find the rate behind a shield, or the thickness needed to reach a target rate.</p>
+  <div class="box"><form id="shForm"><div class="f"><label for="shMode">Find</label><select id="shMode"><option value="rate">Rate behind a shield</option><option value="thick">Thickness for a target rate</option></select></div><div class="f"><label for="shIso">Isotope</label><select id="shIso"></select></div><div class="f" id="shMatRow"><label for="shMat">Material</label><select id="shMat"></select></div><div class="f" id="shHRow"><label for="shH">Half-value layer</label><div class="pair"><input id="shH" type="number" inputmode="decimal" min="0" step="any" value="5"><select id="shHU" aria-label="Half-value layer unit"></select></div></div><div class="f"><label for="shR">Unshielded rate</label><div class="pair"><input id="shR" type="number" inputmode="decimal" min="0" step="any" value="100"><select id="shU" aria-label="Rate unit"></select></div></div><div class="f" id="shXRow"><label for="shX">Shield thickness</label><div class="pair"><input id="shX" type="number" inputmode="decimal" min="0" step="any" value="1"><select id="shXU" aria-label="Thickness unit"></select></div></div><div class="f" id="shTRow"><label for="shT">Target rate</label><div class="pair"><input id="shT" type="number" inputmode="decimal" min="0" step="any" value="2"><span class="unit" id="shTU"></span></div></div></form><div class="res" id="shOut" role="status"></div></div>
+  <p class="note">Many isotopes emit a mix of energies, so each added layer of lead stops less than the first. This calculator follows published layers down to 0.1% transmission. If you enter your own half-value layer, it halves the rate for every layer, which can overstate the shielding for mixed energies. This is a bench estimate, not a shielding design. <a href="/consulting/">Room and barrier design needs a qualified expert</a>.</p>
+</section>
+<section class="calc" id="units">
+  <h2>Unit Converter</h2>
+  <p class="intro">Convert between conventional and SI units.</p>
+  <div class="box"><form id="ucForm"><div class="f"><label for="ucG">Quantity</label><select id="ucG"></select></div><div class="f"><label for="ucV">Value</label><div class="pair"><input id="ucV" type="number" inputmode="decimal" min="0" step="any" value="1"><select id="ucU" aria-label="Unit"></select></div></div></form><div class="res" id="ucOut" role="status"></div></div>
+  <p class="note">1 Ci = 3.7 × 10¹⁰ Bq · 1 rem = 0.01 Sv · 1 rad = 0.01 Gy · 1 R = 2.58 × 10⁻⁴ C/kg</p>
+</section>
+
+<section class="calc data" id="sources">
+  <h2>Data and Sources</h2>
+  <p class="intro">These are estimates for planning and study. Verify any result against your own measurements and procedures before you rely on it.</p>
+  <ul>
+    <li>Gamma constants and lead layers: Smith DS, Stabin MG. Exposure rate constants and lead shielding values for over 1,100 radionuclides. Health Physics 102(3):271-291, 2012. Broad beam, photons above 15 keV.</li>
+    <li>Concrete and steel layers for Cs-137 and Co-60: <a href="https://www.osha.gov/ionizing-radiation/introduction/shielding-layer-examples">OSHA shielding layer examples</a>.</li>
+    <li>Half-lives: evaluated nuclear data, rounded.</li>
+    <li>Ac-225 and Ra-223 are left out of the dose rate and shielding calculators because the published values don't include their decay products. Mo-99 and Y-90 are included for decay only.</li>
+  </ul>
+  <details><summary>See the values for every isotope</summary><div class="tbl"><table><thead><tr><th scope="col">Isotope</th><th scope="col">Half-life</th><th scope="col">Gamma constant (R·cm²/mCi·h)</th><th scope="col">Lead HVL (mm)</th><th scope="col">Lead TVL (mm)</th></tr></thead><tbody id="isoRows"></tbody></table></div></details>
+  <div class="cta-band"><p>Studying for the CHP or nuclear medicine boards?</p><a class="btn" href="/education/#chp-prep">See exam prep</a></div>
+</section>
+</div></main>
+<script src="/calculators/calc.js"></script>
+<script src="/calculators/page.js"></script>
+<footer class="site" id="contact">
+  <div class="wrap">
+    <span>Aegis Health Physics · Tennessee · Veteran-owned</span>
+    <span><a href="tel:+18653143893">(865) 314-3893</a> · <a href="mailto:info@aegishealthphysics.com">info@aegishealthphysics.com</a></span>
+  </div>
+  <div class="wrap" style="margin-top:10px;font-size:12px;color:#C9D5E2">Exam prep is independent and is not affiliated with or endorsed by the American Board of Health Physics, the ARRT or the NMTCB.</div>
+</footer>
+</body>
+</html>

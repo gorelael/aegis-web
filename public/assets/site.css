@@ -47,3 +47,5 @@ h2{margin:0 0 24px;font-size:32px;color:#0B2A4A}
 footer.site{background:#0B2A4A;color:#D5DEE7;padding:32px 24px;font-size:14px;margin-top:72px}
 footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer.site a{color:#fff}
+
+@media (max-width:480px){header.site nav{gap:0 16px;font-size:14px}}
