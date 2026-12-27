@@ -44,3 +44,4 @@ main{padding:0 24px}
 .isolinks a{padding:8px 0}
 .data th{white-space:nowrap}.data thead th{white-space:normal;vertical-align:bottom}
 @media (max-width:560px){.facts div{grid-template-columns:1fr}}
+.data h3{margin:22px 0 4px;font-size:18px;color:#0B2A4A}

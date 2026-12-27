@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radiation Safety Calculators | Aegis Health Physics</title>
-<meta name="description" content="Free radiation safety calculators: decay correction, half-life, dose rate from gamma constants, inverse square, lead shielding and half-value layers, and unit conversion.">
+<meta name="description" content="Free radiation safety calculators: decay correction, half-life, dose rate from gamma constants, inverse square, lead shielding and half-value layers, patient dose from diagnostic scans, and unit conversion.">
 <meta property="og:title" content="Radiation Safety Calculators | Aegis Health Physics">
-<meta property="og:description" content="Free radiation safety calculators: decay correction, half-life, dose rate from gamma constants, inverse square, lead shielding and half-value layers, and unit conversion.">
+<meta property="og:description" content="Free radiation safety calculators: decay correction, half-life, dose rate from gamma constants, inverse square, lead shielding and half-value layers, patient dose from diagnostic scans, and unit conversion.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -27,7 +27,7 @@
     <p class="lead">Free tools for the hot lab, the RSO office and exam study. No sign-in, and nothing you enter leaves your device.</p>
   </div>
 </section>
-<nav class="jump" aria-label="Calculators"><div class="wrap"><a href="#decay-correction">Decay correction</a><a href="#half-life">Half-life</a><a href="#dose-rate">Dose rate</a><a href="#inverse-square">Inverse square</a><a href="#shielding">Shielding</a><a href="#units">Units</a><a href="#isotopes">Isotope pages</a></div></nav>
+<nav class="jump" aria-label="Calculators"><div class="wrap"><a href="#decay-correction">Decay correction</a><a href="#half-life">Half-life</a><a href="#dose-rate">Dose rate</a><a href="#inverse-square">Inverse square</a><a href="#shielding">Shielding</a><a href="#patient-dose">Patient dose</a><a href="#units">Units</a><a href="#isotopes">Isotope pages</a></div></nav>
 <main><div class="wrap">
 <datalist id="isoAll"></datalist>
 <noscript><p>These calculators need JavaScript turned on.</p></noscript>
@@ -61,6 +61,12 @@
   <div class="box"><form id="shForm"><div class="f"><label for="shMode">Find</label><select id="shMode"><option value="rate">Rate behind a shield</option><option value="thick">Thickness for a target rate</option></select></div><div class="f"><label for="shIso">Isotope</label><select id="shIso"></select></div><div class="f" id="shMatRow"><label for="shMat">Material</label><select id="shMat"></select></div><div class="f" id="shHRow"><label for="shH">Half-value layer</label><div class="pair"><input id="shH" type="number" inputmode="decimal" min="0" step="any" value="5"><select id="shHU" aria-label="Half-value layer unit"></select></div></div><div class="f"><label for="shR">Unshielded rate</label><div class="pair"><input id="shR" type="number" inputmode="decimal" min="0" step="any" value="100"><select id="shU" aria-label="Rate unit"></select></div></div><div class="f" id="shXRow"><label for="shX">Shield thickness</label><div class="pair"><input id="shX" type="number" inputmode="decimal" min="0" step="any" value="1"><select id="shXU" aria-label="Thickness unit"></select></div></div><div class="f" id="shTRow"><label for="shT">Target rate</label><div class="pair"><input id="shT" type="number" inputmode="decimal" min="0" step="any" value="2"><span class="unit" id="shTU"></span></div></div></form><div class="res" id="shOut" role="status"></div></div>
   <p class="note">Many isotopes emit a mix of energies, so each added layer of lead stops less than the first. This calculator follows published layers down to 0.1% transmission. If you enter your own half-value layer, it halves the rate for every layer, which can overstate the shielding for mixed energies. This is a bench estimate, not a shielding design. <a href="/consulting/">Room and barrier design needs a qualified expert</a>.</p>
 </section>
+<section class="calc" id="patient-dose">
+  <h2>Patient Dose From a Scan</h2>
+  <p class="intro">Look up the effective dose and the highest organ dose from a diagnostic radiopharmaceutical.</p>
+  <div class="box"><form id="pdForm"><div class="f"><label for="pdDrug">Radiopharmaceutical</label><select id="pdDrug"></select></div><div class="f"><label for="pdA">Activity given</label><div class="pair"><input id="pdA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="pdU" aria-label="Activity unit"></select></div></div></form><div class="res" id="pdOut" role="status"></div></div>
+  <p class="note">For education only. Do not use it for therapy, treatment planning, pregnancy or children. These are published averages for a standard adult, not a dose for one patient. CT dose from a PET/CT or SPECT/CT scan is not included.</p>
+</section>
 <section class="calc" id="units">
   <h2>Unit Converter</h2>
   <p class="intro">Convert between conventional and SI units.</p>
@@ -87,11 +93,19 @@
     <li>Half-lives: <span class="isoCount"></span> isotopes, mostly from ICRP Publication 107. Common medical isotopes use DDEP and NPL evaluations.</li>
     <li>Isotopes with little or no gamma emission, such as Y-90 and P-32, are in the decay calculators only. So is Th-227, because its longer-lived daughter Ra-223 keeps building up.</li>
   </ul>
+  <h3>Patient dose sources</h3>
+  <ul>
+    <li>Doses per unit activity come from ICRP Publications 80, 106 and 128 and from FDA drug labels. The table below names the source for each agent. Most ICRP 128 values were read from drug labels and society guidelines that reprint them.</li>
+    <li>Older references can differ. ICRP 128 lists the bladder wall as the highest organ dose for bone agents. Earlier ICRP tables list bone surfaces.</li>
+    <li>Background comparison: 3.1 mSv (310 mrem) a year, the US average from natural sources in NCRP Report 160.</li>
+  </ul>
+  <details><summary>See every patient dose value</summary><div class="tbl"><table><thead><tr><th scope="col">Radiopharmaceutical</th><th scope="col">Effective dose (mSv/MBq)</th><th scope="col">Highest organ</th><th scope="col">Organ dose (mGy/MBq)</th><th scope="col">Source</th></tr></thead><tbody id="pdRows"></tbody></table></div></details>
   <details><summary>See every gamma constant and lead layer</summary><div class="tbl"><table><thead><tr><th scope="col">Isotope</th><th scope="col">Half-life</th><th scope="col">Gamma constant (R·cm²/mCi·h)</th><th scope="col">With decay products</th><th scope="col">Lead HVL (mm)</th><th scope="col">QVL</th><th scope="col">TVL</th><th scope="col">1% layer</th><th scope="col">0.1% layer</th></tr></thead><tbody id="isoRows"></tbody></table></div></details>
   <div class="cta-band"><p>Studying for the CHP or nuclear medicine boards?</p><a class="btn" href="/education/#chp-prep">See exam prep</a></div>
 </section>
 </div></main>
 <script src="/calculators/calc.js"></script>
+<script src="/calculators/dose.js"></script>
 <script src="/calculators/page.js"></script>
 <footer class="site" id="contact">
   <div class="wrap">

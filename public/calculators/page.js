@@ -102,6 +102,16 @@
     out("shOut",fmt(r*T,3)+" "+u,"behind the shield. "+fmt(100*T,3)+"% gets through.");
   });
 
+  // Patient dose
+  const D=window.DOSE;opt($("pdDrug"),D.DRUGS.map(x=>[x.id,x.name]),"f-fdg");opt($("pdU"),ACT,"mCi");
+  const span=y=>y*365.25<1.5?"about a day":y*12<1?"about "+Math.round(y*365.25)+" days":y<2?"about "+fmt(y*12,2)+(fmt(y*12,2)==="1"?" month":" months"):"about "+fmt(y,2)+" years";
+  bind("pdForm",()=>{
+    const a=pos("pdA");if(isNaN(a))return need("pdOut","Enter an activity greater than zero.");
+    const x=D.dose($("pdDrug").value,a*C.UNITS.activity.u[$("pdU").value]/1e6),r=x.drug,two=v=>+(v*(1+1e-9)).toPrecision(2),eff=two(x.eff),org=two(x.organ);
+    out("pdOut",fmt(eff,2)+" mSv","effective dose, or "+fmt(eff*100,2)+" mrem","Highest organ dose: "+r.o.toLowerCase()+", "+fmt(org,2)+" mGy ("+fmt(org/10,2)+" rad)","Similar to "+span(x.years)+" of average US natural background","Source: "+r.src+", standard adult");
+  });
+  D.DRUGS.forEach(r=>{const tr=document.createElement("tr");[r.name,r.e,r.o,r.d,r.src].forEach((t,n)=>{const c=document.createElement(n?"td":"th");if(!n)c.scope="row";c.textContent=t;tr.append(c)});$("pdRows").append(tr)});
+
   // Units
   const G=C.UNITS;opt($("ucG"),Object.keys(G).map(k=>[k,G[k].label]),"activity");let g=null;
   bind("ucForm",()=>{
