@@ -44,7 +44,7 @@ export default async (req) => {
       mode: "payment",
       customer_email: user.email,
       client_reference_id: user.id,
-      line_items: [{ quantity: seats, price_data: { currency: "usd", unit_amount: unitPrice(c, seats), product_data: { name: c.name + (seats > 1 ? " (group seat)" : ""), description: c.kind === "qbank" ? "Online question bank: 1,000 questions in 5 full-length practice exams, " + Math.round(c.days / 30.4) + " months of access." : (seats > 1 ? "One seat per learner. You will get a seat code for each person. " : "") + "Self-paced online course, " + Math.round(c.days / 30.4) + " months of access, with certificate and training record." } } }],
+      line_items: [{ quantity: seats, price_data: { currency: "usd", unit_amount: unitPrice(c, seats), product_data: { name: c.name + (seats > 1 ? " (group seat)" : ""), description: c.kind === "qbank" ? "Online question bank: 1,171 questions in 5 full-length practice exams, " + Math.round(c.days / 30.4) + " months of access." : (seats > 1 ? "One seat per learner. You will get a seat code for each person. " : "") + "Self-paced online course, " + Math.round(c.days / 30.4) + " months of access, with certificate and training record." } } }],
       allow_promotion_codes: seats === 1,
       metadata: { course_id: body.course, supabase_user_id: user.id, seats: String(seats) },
       payment_intent_data: { metadata: { course_id: body.course, supabase_user_id: user.id, seats: String(seats) } },
