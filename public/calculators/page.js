@@ -12,48 +12,62 @@
   const show=(id,on)=>{$(id).hidden=!on};
   const bind=(form,fn)=>{const f=$(form);f.addEventListener("input",fn);f.addEventListener("change",fn);f.addEventListener("submit",e=>e.preventDefault());fn()};
 
-  const names=Object.keys(C.ISO).sort();
-  const withHL=names.map(n=>[n,n+" ("+C.ISO[n].t+" "+C.ISO[n].u+")"]);
+  // Isotope lists: medical first, then other common ones; "find" opens a search box over every isotope.
+  const byName=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
+  const label=n=>n+" ("+C.ISO[n].t.toLocaleString("en-US",{maximumSignificantDigits:4})+" "+C.ISO[n].u+")";
+  const plus=n=>n+(C.WITH[n]?" + decay products":"");
+  function isoList(sel,list,txt,v,last){sel.innerHTML="";
+    const group=(t,l)=>{const g=document.createElement("optgroup");g.label=t;l.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=txt(n);g.append(o)});sel.append(g)};
+    if(last){const o=document.createElement("option");[o.value,o.textContent]=last;sel.append(o)}
+    group("Medical",list.filter(n=>C.MED.includes(n)).sort(byName));group("Other common isotopes",list.filter(n=>!C.MED.includes(n)).sort(byName));sel.value=v}
+  const decayList=[...new Set([...C.MED,...C.MORE,...C.RATE])];
+  const all=Object.keys(C.ISO).filter(n=>C.ISO[n].t).sort(byName);
+  const dl=$("isoAll");all.forEach(n=>{const o=document.createElement("option");o.value=n;dl.append(o)});
+  document.querySelectorAll(".isoCount").forEach(e=>e.textContent=all.length.toLocaleString("en-US"));
+  // The isotope chosen in a decay tool, or null if the search box holds no known isotope
+  function chosen(sel,row,box,out){const f=$(sel).value==="find";show(row,f);if(!f)return $(sel).value;
+    const k=C.find($(box).value);$(box).setAttribute("aria-invalid",k||!$(box).value?"false":"true");if(!k)need(out,$(box).value.trim()?"That isotope isn't in the list. Try a form like Lu-177.":"Type an isotope, such as Lu-177.");return k}
   const ACT=["mCi","µCi","Ci","MBq","GBq","kBq","Bq"],RATE=["mR/h","mrem/h","µSv/h","mSv/h","R/h"],LEN=["cm","m","in","ft"];
 
   // Decay correction
-  opt($("dcIso"),withHL,"Tc-99m");opt($("dcU"),ACT,"mCi");
+  isoList($("dcIso"),decayList,label,"Tc-99m",["find","Find any isotope…"]);opt($("dcU"),ACT,"mCi");
   const p2=n=>String(n).padStart(2,"0"),n=new Date(),day=n.getFullYear()+"-"+p2(n.getMonth()+1)+"-"+p2(n.getDate());
   $("dcT0").value=day+"T07:00";$("dcT1").value=day+"T09:30";
   bind("dcForm",()=>{
-    const want=$("dcMode").value==="back";
+    const iso=chosen("dcIso","dcFindRow","dcFind","dcOut");const want=$("dcMode").value==="back";
     $("dcALab").textContent=want?"Activity needed at the second time":"Activity at the first time";
     $("dcT0Lab").textContent=want?"First time (when you draw it up)":"First time (calibration or assay)";
     $("dcT1Lab").textContent=want?"Second time (when you give it)":"Second time (when you want the activity)";
-    const a=pos("dcA"),t0=new Date($("dcT0").value),t1=new Date($("dcT1").value),dt=(t1-t0)/1000;
+    if(!iso)return;const a=pos("dcA"),t0=new Date($("dcT0").value),t1=new Date($("dcT1").value),dt=(t1-t0)/1000;
     if(isNaN(a)||isNaN(dt))return need("dcOut","Enter an activity and both times.");
     if(want&&dt<0)return need("dcOut","The second time is before the first time. Check the dates.");
-    const th=C.halfLifeSec($("dcIso").value),f=C.decay(1,dt,th),u=$("dcU").value,r=want?a/f:a*f;
+    const th=C.halfLifeSec(iso),f=C.decay(1,dt,th),u=$("dcU").value,r=want?a/f:a*f;
     if(!isFinite(r)||r===0)return need("dcOut","Those times are too many half-lives apart to give a useful answer. Check the dates.");
-    out("dcOut",fmt(r)+" "+u,want?"needed at the first time":"at the second time",
+    out("dcOut",fmt(r)+" "+u,want?iso+" needed at the first time":iso+" at the second time",
       "Time between: "+dur(dt)+(dt<0?", counting back to before calibration":"")+" ("+fmt(Math.abs(dt)/th,3)+" half-lives)","Decay factor: "+fmt(f));
   });
 
   // Half-life
-  opt($("hlIso"),withHL.concat([["custom","Enter my own half-life"]]),"I-131");opt($("hlAU"),ACT,"mCi");
+  isoList($("hlIso"),decayList,label,"I-131",["find","Find any isotope…"]);{const o=document.createElement("option");o.value="custom";o.textContent="Enter my own half-life";$("hlIso").prepend(o)};opt($("hlAU"),ACT,"mCi");
   opt($("hlTU"),[["min","minutes"],["h","hours"],["d","days"],["y","years"]],"d");opt($("hlCU"),[["s","seconds"],["min","minutes"],["h","hours"],["d","days"],["y","years"]],"d");
   bind("hlForm",()=>{
     const cu=$("hlIso").value==="custom",back=$("hlMode").value==="time";show("hlCustom",cu);show("hlTRow",!back);show("hlBRow",back);
+    const iso=cu?null:chosen("hlIso","hlFindRow","hlFind","hlOut");if(cu)show("hlFindRow",false);else if(!iso)return;
     const u=$("hlAU").value;$("hlBU").textContent=u;
-    const th=cu?pos("hlC")*C.TIME[$("hlCU").value]:C.halfLifeSec($("hlIso").value),a=pos("hlA");
+    const th=cu?pos("hlC")*C.TIME[$("hlCU").value]:C.halfLifeSec(iso),a=pos("hlA");
     if(back){const b=pos("hlB");if(isNaN(th+a+b))return need("hlOut");
       if(b>=a)return need("hlOut","The target needs to be lower than the starting activity.");
       const t=C.timeTo(a,b,th);return out("hlOut",dur(t),"to go from "+fmt(a)+" to "+fmt(b)+" "+u,"That is "+fmt(t/th,3)+" half-lives.")}
     const t=nonneg("hlT")*C.TIME[$("hlTU").value];if(isNaN(th+a+t))return need("hlOut");
-    const r=C.decay(a,t,th);out("hlOut",fmt(r)+" "+u,"remaining, "+fmt(100*r/a,3)+"% of the start",fmt(t/th,3)+" half-lives have passed. Ten half-lives is "+dur(10*th)+".");
+    const r=C.decay(a,t,th);out("hlOut",fmt(r)+" "+u,"remaining, "+fmt(100*r/a,3)+"% of the start",fmt(t/th,3)+" half-lives have passed. Ten half-lives is "+dur(10*th)+"."+(iso?" "+iso+" half-life: "+C.ISO[iso].t.toLocaleString("en-US",{maximumSignificantDigits:4})+" "+C.ISO[iso].u+".":""));
   });
 
   // Dose rate
-  opt($("drIso"),names.filter(k=>C.ISO[k].g),"F-18");opt($("drU"),ACT,"mCi");opt($("drDU"),LEN,"m");
+  isoList($("drIso"),C.RATE,plus,"F-18");opt($("drU"),ACT,"mCi");opt($("drDU"),LEN,"m");
   bind("drForm",()=>{
     const a=pos("drA"),d=pos("drD");if(isNaN(a+d))return need("drOut");
     const k=$("drIso").value,mci=a*C.UNITS.activity.u[$("drU").value]/3.7e7,r=C.exposureRate(k,mci,d*C.LEN[$("drDU").value]);
-    out("drOut",fmt(r,3)+" mR/h","About "+fmt(r,3)+" mrem/h or "+fmt(r*10,3)+" µSv/h, taking 1 R as 1 rem","Gamma constant for "+k+": "+C.ISO[k].g+" R·cm²/mCi·h");
+    out("drOut",fmt(r,3)+" mR/h","About "+fmt(r,3)+" mrem/h or "+fmt(r*10,3)+" µSv/h, taking 1 R as 1 rem","Gamma constant for "+k+": "+fmt(C.gamma(k),3)+" R·cm²/mCi·h",C.WITH[k]&&"Includes "+Object.keys(C.WITH[k]).join(", ")+" in equilibrium. Freshly purified "+k+" reads lower until they grow in.");
   });
 
   // Inverse square
@@ -68,7 +82,7 @@
   });
 
   // Shielding
-  opt($("shIso"),names.filter(k=>C.ISO[k].pb).concat([["custom","Enter my own half-value layer"]]),"Tc-99m");opt($("shU"),RATE,"mR/h");
+  isoList($("shIso"),C.RATE,plus,"Tc-99m",["custom","Enter my own half-value layer"]);opt($("shU"),RATE,"mR/h");
   opt($("shXU"),["mm","cm","in"],"mm");opt($("shHU"),["mm","cm","in"],"mm");
   const cap=s=>s[0].toUpperCase()+s.slice(1);let last=null;
   bind("shForm",()=>{
@@ -97,5 +111,5 @@
   });
 
   // Data table
-  names.forEach(k=>{const i=C.ISO[k],tr=document.createElement("tr");[k,i.t+" "+i.u,i.g??"–",i.pb?i.pb[0]:"–",i.pb?i.pb[2]:"–"].forEach((t,n)=>{const c=document.createElement(n?"td":"th");if(!n)c.scope="row";c.textContent=t;tr.append(c)});$("isoRows").append(tr)});
+  C.RATE.slice().sort(byName).forEach(k=>{const i=C.ISO[k],tr=document.createElement("tr");[k,i.t.toLocaleString("en-US",{maximumSignificantDigits:4})+" "+i.u,i.g,C.WITH[k]?fmt(C.gamma(k),3):"–",...i.pb].forEach((t,n)=>{const c=document.createElement(n?"td":"th");if(!n)c.scope="row";c.textContent=t;tr.append(c)});$("isoRows").append(tr)});
 })();
