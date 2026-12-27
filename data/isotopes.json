@@ -1,0 +1,901 @@
+{
+ "F-18": {
+  "name": "Fluorine-18",
+  "use": "PET imaging",
+  "a": "F-18 is the workhorse of PET, best known as FDG. Each positron ends in two 511 keV photons, so dose drawing, uptake rooms and transport need much thicker shielding than technetium work.",
+  "b": "It leaves the cyclotron calibrated for later in the day, so decay correction is part of nearly every F-18 dose.",
+  "photons": [
+   [
+    511.0,
+    193.5
+   ]
+  ],
+  "to": [
+   [
+    "O-18",
+    100.0,
+    "β+ & EC"
+   ]
+  ]
+ },
+ "Ga-68": {
+  "name": "Gallium-68",
+  "use": "PET imaging",
+  "a": "Ga-68 labels PET tracers for neuroendocrine tumors and prostate cancer. It comes from a Ge-68 generator or a cyclotron.",
+  "b": "At 68 minutes, a dose can lose about half its activity during one patient's uptake time, so check the clock before you inject.",
+  "photons": [
+   [
+    511.0,
+    177.8
+   ],
+   [
+    1077.0,
+    3.2
+   ]
+  ],
+  "to": [
+   [
+    "Zn-68",
+    100.0,
+    "β+ & EC"
+   ]
+  ]
+ },
+ "Cu-64": {
+  "name": "Copper-64",
+  "use": "PET imaging",
+  "a": "Cu-64 emits a positron in only a small share of decays, so its 511 keV yield is far lower than that of F-18. That also makes its gamma constant about a fifth as large.",
+  "b": "A half-life near half a day lets sites receive it by courier and image patients hours after injection.",
+  "photons": [
+   [
+    511.0,
+    34.8
+   ]
+  ],
+  "to": [
+   [
+    "Ni-64",
+    61.0,
+    "β+ & EC"
+   ],
+   [
+    "Zn-64",
+    39.0,
+    "β-"
+   ]
+  ]
+ },
+ "Zr-89": {
+  "name": "Zirconium-89",
+  "use": "PET imaging",
+  "a": "Zr-89 is used to label antibodies for PET, because its half-life of about three days suits their slow uptake.",
+  "b": "Nearly every decay ends in a 909 keV gamma. That photon gets through shielding built for 511 keV, so check hot lab and uptake room shielding before you bring in Zr-89.",
+  "photons": [
+   [
+    909.0,
+    99.0
+   ],
+   [
+    511.0,
+    45.5
+   ],
+   [
+    16.7,
+    7.1
+   ],
+   [
+    1717.0,
+    0.9
+   ]
+  ],
+  "to": [
+   [
+    "Y-89",
+    100.0,
+    "β+ & EC"
+   ]
+  ]
+ },
+ "Rb-82": {
+  "name": "Rubidium-82",
+  "use": "PET imaging",
+  "a": "Rb-82 is made at the bedside from a Sr-82 generator for cardiac perfusion PET.",
+  "b": "It drops to about a thousandth of its activity in 13 minutes. The longer-lived concern is strontium breakthrough, which is why the eluate is tested.",
+  "photons": [
+   [
+    511.0,
+    190.8
+   ],
+   [
+    777.0,
+    15.1
+   ],
+   [
+    1395.0,
+    0.5
+   ]
+  ],
+  "to": [
+   [
+    "Kr-82",
+    100.0,
+    "β+ & EC"
+   ]
+  ]
+ },
+ "N-13": {
+  "name": "Nitrogen-13",
+  "use": "PET imaging",
+  "a": "N-13 ammonia is a cardiac perfusion PET tracer.",
+  "b": "With a half-life under 10 minutes, it has to be made at or next to the scanner. Its photons are 511 keV, so the shielding matches other PET work.",
+  "photons": [
+   [
+    511.0,
+    199.6
+   ]
+  ],
+  "to": [
+   [
+    "C-13",
+    100.0,
+    "β+ & EC"
+   ]
+  ]
+ },
+ "C-11": {
+  "name": "Carbon-11",
+  "use": "PET imaging",
+  "a": "C-11 lets chemists label a drug without changing its structure, so it is common in PET research and used in some clinical tracers.",
+  "b": "A 20-minute half-life ties it to sites with their own cyclotron.",
+  "photons": [
+   [
+    511.0,
+    199.5
+   ]
+  ],
+  "to": [
+   [
+    "B-11",
+    100.0,
+    "β+ & EC"
+   ]
+  ]
+ },
+ "Tc-99m": {
+  "name": "Technetium-99m",
+  "use": "Nuclear medicine imaging",
+  "a": "Tc-99m is the most widely used isotope in diagnostic nuclear medicine: bone, heart, kidney, lung and thyroid scans, among others.",
+  "b": "Its 140 keV photon images well and stops in thin lead, but thin is not zero. Decay correction to injection time is routine, because a morning dose has lost about half its activity by early afternoon.",
+  "photons": [
+   [
+    141.0,
+    89.1
+   ],
+   [
+    18.3,
+    6.2
+   ],
+   [
+    20.6,
+    1.2
+   ]
+  ],
+  "to": [
+   [
+    "Tc-99",
+    100.0,
+    "IT"
+   ],
+   [
+    "Ru-99",
+    0.0,
+    "β-"
+   ]
+  ]
+ },
+ "Mo-99": {
+  "name": "Molybdenum-99",
+  "use": "Generator parent",
+  "a": "Mo-99 is the parent in every technetium generator. It decays to Tc-99m, so a generator holds both.",
+  "b": "Its 740 and 778 keV photons are why generator shields are so heavy. For patient doses, 10 CFR 35.204 limits Mo-99 to 0.15 µCi per mCi of Tc-99m, and that ratio climbs after elution because Tc-99m decays faster.",
+  "photons": [
+   [
+    740.0,
+    12.1
+   ],
+   [
+    181.0,
+    6.0
+   ],
+   [
+    141.0,
+    4.5
+   ],
+   [
+    778.0,
+    4.3
+   ],
+   [
+    18.3,
+    3.1
+   ]
+  ],
+  "to": [
+   [
+    "Tc-99m",
+    87.73,
+    "β-"
+   ],
+   [
+    "Tc-99",
+    12.27,
+    "β-"
+   ]
+  ]
+ },
+ "In-111": {
+  "name": "Indium-111",
+  "use": "Nuclear medicine imaging",
+  "a": "In-111 is used for white blood cell scans, cerebrospinal fluid studies and labeled peptides or antibodies.",
+  "b": "Both of its main gammas come off in over 90% of decays. The 23 to 26 keV x-rays stop almost at once in lead, while the 245 keV gamma sets the thickness you need.",
+  "photons": [
+   [
+    245.0,
+    94.1
+   ],
+   [
+    171.0,
+    90.6
+   ],
+   [
+    23.1,
+    69.0
+   ],
+   [
+    26.2,
+    14.1
+   ]
+  ],
+  "to": [
+   [
+    "Cd-111",
+    100.0,
+    "EC"
+   ],
+   [
+    "Cd-111m",
+    0.0,
+    "EC"
+   ]
+  ]
+ },
+ "I-123": {
+  "name": "Iodine-123",
+  "use": "Nuclear medicine imaging",
+  "a": "I-123 is used for thyroid uptake and scans and for brain and cardiac imaging.",
+  "b": "Most of its photons are 159 keV, but a weak group near 530 keV goes through lead easily. That is why its first half-value layer is thin and its deeper layers are not.",
+  "photons": [
+   [
+    159.0,
+    83.3
+   ],
+   [
+    27.4,
+    71.5
+   ],
+   [
+    31.1,
+    15.5
+   ],
+   [
+    531.0,
+    1.8
+   ]
+  ],
+  "to": [
+   [
+    "Te-123",
+    100.0,
+    "EC"
+   ],
+   [
+    "Te-123m",
+    0.0,
+    "EC"
+   ]
+  ]
+ },
+ "I-124": {
+  "name": "Iodine-124",
+  "use": "PET imaging",
+  "a": "I-124 is a positron emitter used in thyroid cancer PET and to plan iodine therapy.",
+  "b": "It also emits 603 and 1,691 keV gammas, so it needs more lead than F-18. Like all radioiodine, it can become airborne and collect in the thyroid.",
+  "photons": [
+   [
+    603.0,
+    63.0
+   ],
+   [
+    27.4,
+    47.7
+   ],
+   [
+    511.0,
+    46.0
+   ],
+   [
+    1690.0,
+    11.5
+   ],
+   [
+    723.0,
+    10.6
+   ]
+  ],
+  "to": [
+   [
+    "Te-124",
+    100.0,
+    "β+ & EC"
+   ]
+  ]
+ },
+ "I-125": {
+  "name": "Iodine-125",
+  "use": "Brachytherapy and lab use",
+  "a": "I-125 is used in sealed brachytherapy seeds and in laboratory assays.",
+  "b": "Its photons are only 27 to 35 keV, so a very thin sheet of lead stops them. Unsealed I-125 can be volatile, and a thin-window sodium iodide probe finds it far better than a pancake GM.",
+  "photons": [
+   [
+    27.4,
+    116.0
+   ],
+   [
+    31.1,
+    25.1
+   ],
+   [
+    35.5,
+    6.7
+   ]
+  ],
+  "to": [
+   [
+    "Te-125",
+    100.0,
+    "EC"
+   ]
+  ]
+ },
+ "I-131": {
+  "name": "Iodine-131",
+  "use": "Therapy",
+  "a": "I-131 treats overactive thyroid and thyroid cancer.",
+  "b": "The 364 keV gamma makes a treated patient an external source, and iodine in saliva, sweat and urine makes contamination control just as important. Volatile iodine is the reason for thyroid bioassays.",
+  "photons": [
+   [
+    364.0,
+    81.7
+   ],
+   [
+    637.0,
+    7.4
+   ],
+   [
+    284.0,
+    6.1
+   ],
+   [
+    29.7,
+    4.0
+   ],
+   [
+    80.2,
+    2.6
+   ]
+  ],
+  "to": [
+   [
+    "Xe-131",
+    98.82,
+    "β-"
+   ],
+   [
+    "Xe-131m",
+    1.18,
+    "β-"
+   ]
+  ]
+ },
+ "Ga-67": {
+  "name": "Gallium-67",
+  "use": "Nuclear medicine imaging",
+  "a": "Ga-67 has long been used to image infection, inflammation and lymphoma.",
+  "b": "It emits gammas from 93 to 394 keV. The low-energy ones stop early, and the higher-energy ones decide how much lead you need.",
+  "photons": [
+   [
+    93.2,
+    42.4
+   ],
+   [
+    185.0,
+    21.2
+   ],
+   [
+    300.0,
+    16.8
+   ],
+   [
+    394.0,
+    4.7
+   ],
+   [
+    209.0,
+    2.4
+   ]
+  ],
+  "to": [
+   [
+    "Zn-67",
+    100.0,
+    "EC"
+   ]
+  ]
+ },
+ "Tl-201": {
+  "name": "Thallium-201",
+  "use": "Nuclear medicine imaging",
+  "a": "Tl-201 is a cardiac perfusion tracer.",
+  "b": "Most of what a camera sees is mercury x-rays between about 69 and 82 keV, not gammas. It stays in the body for days, which matters for patients who meet radiation alarms.",
+  "photons": [
+   [
+    70.3,
+    73.7
+   ],
+   [
+    80.9,
+    19.8
+   ],
+   [
+    167.0,
+    10.2
+   ],
+   [
+    135.0,
+    2.6
+   ]
+  ],
+  "to": [
+   [
+    "Hg-201",
+    100.0,
+    "EC"
+   ]
+  ]
+ },
+ "Xe-133": {
+  "name": "Xenon-133",
+  "use": "Nuclear medicine imaging",
+  "a": "Xe-133 gas is used for lung ventilation studies.",
+  "b": "External dose is low, so the main concern is a gas release. Rooms rely on negative pressure, exhaust or a charcoal trap, and a posted clearance time.",
+  "photons": [
+   [
+    30.9,
+    41.0
+   ],
+   [
+    81.0,
+    38.3
+   ],
+   [
+    35.1,
+    9.2
+   ]
+  ],
+  "to": [
+   [
+    "Cs-133",
+    100.0,
+    "β-"
+   ]
+  ]
+ },
+ "Co-57": {
+  "name": "Cobalt-57",
+  "use": "Quality control sources",
+  "a": "Co-57 is found in nuclear medicine as sheet sources for camera uniformity and as dose calibrator check sources.",
+  "b": "Its 122 keV gamma sits close to technetium's 140 keV. New sheet sources can contain traces of Co-56 and Co-58, whose higher-energy photons can affect early uniformity images.",
+  "photons": [
+   [
+    122.0,
+    85.6
+   ],
+   [
+    136.0,
+    10.7
+   ]
+  ],
+  "to": [
+   [
+    "Fe-57",
+    100.0,
+    "EC"
+   ]
+  ]
+ },
+ "Lu-177": {
+  "name": "Lutetium-177",
+  "use": "Therapy",
+  "a": "Lu-177 delivers beta therapy for neuroendocrine tumors and prostate cancer, and its 113 and 208 keV gammas let you image where it went.",
+  "b": "The external dose rate is modest, so urine and contamination control get most of the attention after treatment. Some Lu-177 contains traces of Lu-177m, with a half-life of about 160 days, which can complicate decay-in-storage.",
+  "photons": [
+   [
+    208.0,
+    11.0
+   ],
+   [
+    113.0,
+    6.4
+   ],
+   [
+    55.5,
+    4.5
+   ],
+   [
+    63.7,
+    1.2
+   ]
+  ],
+  "to": [
+   [
+    "Hf-177",
+    100.0,
+    "β-"
+   ]
+  ]
+ },
+ "Y-90": {
+  "name": "Yttrium-90",
+  "use": "Therapy",
+  "a": "Y-90 is used in microspheres for liver tumors and in some labeled therapies.",
+  "b": "It is a high-energy beta emitter with almost no gammas, so it has no useful gamma constant. Shield it with plastic first and lead outside that, because betas stopping in lead make more bremsstrahlung x-rays.",
+  "photons": [],
+  "to": [
+   [
+    "Zr-90",
+    100.0,
+    "β-"
+   ]
+  ]
+ },
+ "Ra-223": {
+  "name": "Radium-223",
+  "use": "Therapy",
+  "a": "Ra-223 is an alpha emitter that treats prostate cancer that has spread to bone.",
+  "b": "A short chain of daughters follows it, giving four alphas in all. Most of the external dose rate comes from those daughters, so this page gives the gamma constant with and without them.",
+  "photons": [
+   [
+    84.1,
+    25.9
+   ],
+   [
+    81.4,
+    15.7
+   ],
+   [
+    269.0,
+    13.9
+   ],
+   [
+    95.8,
+    11.6
+   ],
+   [
+    334.0,
+    8.3
+   ]
+  ],
+  "to": [
+   [
+    "Rn-219",
+    100.0,
+    "α"
+   ]
+  ]
+ },
+ "Ac-225": {
+  "name": "Actinium-225",
+  "use": "Therapy",
+  "a": "Ac-225 releases four alpha particles through its decay chain, which makes it a leading isotope for targeted alpha therapy.",
+  "b": "It gives off few photons of its own. Surveys rely on its daughters Fr-221 (218 keV) and Bi-213 (440 keV), so a freshly separated sample reads low until they grow in over the next few hours.",
+  "photons": [
+   [
+    99.2,
+    2.7
+   ],
+   [
+    86.6,
+    2.1
+   ],
+   [
+    17.5,
+    2.0
+   ],
+   [
+    153.0,
+    1.4
+   ],
+   [
+    83.4,
+    1.3
+   ]
+  ],
+  "to": [
+   [
+    "Fr-221",
+    100.0,
+    "α"
+   ]
+  ]
+ },
+ "Pb-212": {
+  "name": "Lead-212",
+  "use": "Therapy",
+  "a": "Pb-212 is used in targeted alpha therapy. The alphas come from its daughters Bi-212 and Po-212.",
+  "b": "Shielding is driven by another daughter, Tl-208, and its 2,615 keV gamma. Lead that is plenty for Pb-212 alone is not enough once the daughters grow in.",
+  "photons": [
+   [
+    239.0,
+    43.3
+   ],
+   [
+    77.4,
+    17.7
+   ],
+   [
+    75.1,
+    10.6
+   ],
+   [
+    88.1,
+    7.7
+   ],
+   [
+    300.0,
+    3.3
+   ]
+  ],
+  "to": [
+   [
+    "Bi-212",
+    100.0,
+    "β-"
+   ]
+  ]
+ },
+ "At-211": {
+  "name": "Astatine-211",
+  "use": "Therapy",
+  "a": "At-211 is a cyclotron-made alpha emitter that gives one alpha per decay, with no long chain of alpha-emitting daughters.",
+  "b": "Its polonium x-rays near 80 keV make it easy to survey and image. Astatine can be volatile, so handle it with radioiodine-style airborne controls.",
+  "photons": [
+   [
+    78.7,
+    31.1
+   ],
+   [
+    90.6,
+    8.5
+   ],
+   [
+    15.9,
+    1.5
+   ]
+  ],
+  "to": [
+   [
+    "Po-211",
+    58.2,
+    "EC"
+   ],
+   [
+    "Bi-207",
+    41.8,
+    "α"
+   ]
+  ]
+ },
+ "Tb-161": {
+  "name": "Terbium-161",
+  "use": "Therapy",
+  "a": "Tb-161 behaves much like Lu-177 but adds many short-range electrons, which is why it is being studied for small clusters of tumor cells.",
+  "b": "Most of its photons are below 75 keV, so thin lead removes most of the dose rate.",
+  "photons": [
+   [
+    25.7,
+    23.2
+   ],
+   [
+    45.8,
+    18.3
+   ],
+   [
+    48.9,
+    17.0
+   ],
+   [
+    74.6,
+    10.2
+   ],
+   [
+    52.5,
+    4.6
+   ]
+  ],
+  "to": [
+   [
+    "Dy-161",
+    100.0,
+    "β-"
+   ]
+  ]
+ },
+ "Sm-153": {
+  "name": "Samarium-153",
+  "use": "Therapy",
+  "a": "Sm-153 has been used to relieve pain from cancer that has spread to bone.",
+  "b": "Its 103 keV gamma allows imaging after treatment. Weak higher-energy gammas are why its deepest lead layer is so much thicker than the others.",
+  "photons": [
+   [
+    41.4,
+    50.1
+   ],
+   [
+    103.0,
+    29.8
+   ],
+   [
+    47.3,
+    12.2
+   ],
+   [
+    69.7,
+    4.8
+   ],
+   [
+    97.4,
+    0.9
+   ]
+  ],
+  "to": [
+   [
+    "Eu-153",
+    100.0,
+    "β-"
+   ]
+  ]
+ },
+ "Ir-192": {
+  "name": "Iridium-192",
+  "use": "Brachytherapy and radiography",
+  "a": "Ir-192 is the usual source in high dose rate brachytherapy and is common in industrial radiography.",
+  "b": "It loses a little under 1% a day. Treatment times need a daily decay correction, and clinical sources are typically replaced about every three months.",
+  "photons": [
+   [
+    314.0,
+    112.4
+   ],
+   [
+    468.0,
+    47.8
+   ],
+   [
+    296.0,
+    28.7
+   ],
+   [
+    603.0,
+    18.1
+   ],
+   [
+    66.4,
+    7.3
+   ]
+  ],
+  "to": [
+   [
+    "Pt-192",
+    95.13,
+    "β-"
+   ],
+   [
+    "Os-192",
+    4.87,
+    "EC"
+   ]
+  ]
+ },
+ "Pd-103": {
+  "name": "Palladium-103",
+  "use": "Brachytherapy",
+  "a": "Pd-103 is used in permanent seed implants, mostly for prostate cancer.",
+  "b": "Its photons are only about 20 to 23 keV, so tissue and very thin metal absorb much of the dose. The values here are for a bare source, and a sealed seed will read lower.",
+  "photons": [
+   [
+    20.1,
+    57.9
+   ],
+   [
+    22.8,
+    11.4
+   ]
+  ],
+  "to": [
+   [
+    "Rh-103m",
+    99.88,
+    "EC"
+   ],
+   [
+    "Rh-103",
+    0.13,
+    "EC"
+   ]
+  ]
+ },
+ "Cs-137": {
+  "name": "Cesium-137",
+  "use": "Calibration and check sources",
+  "a": "Cs-137 is the standard source for calibrating survey meters and a common long-lived check source.",
+  "b": "The 662 keV gamma comes from its daughter Ba-137m. With a half-life of about 30 years, a source loses roughly 2.3% a year, which is enough to need correcting on an old certificate.",
+  "photons": [
+   [
+    662.0,
+    89.7
+   ],
+   [
+    32.1,
+    6.1
+   ],
+   [
+    36.5,
+    1.4
+   ]
+  ],
+  "to": [
+   [
+    "Ba-137m",
+    94.4,
+    "β-"
+   ],
+   [
+    "Ba-137",
+    5.6,
+    "β-"
+   ]
+  ]
+ },
+ "Co-60": {
+  "name": "Cobalt-60",
+  "use": "Therapy and irradiators",
+  "a": "Co-60 is used in teletherapy, stereotactic radiosurgery units and industrial irradiators.",
+  "b": "Each decay gives two gammas above 1 MeV, so it needs more lead per half-value layer than most other isotopes here. A source loses about 12% of its activity a year.",
+  "photons": [
+   [
+    1332.0,
+    100.0
+   ],
+   [
+    1173.0,
+    99.9
+   ]
+  ],
+  "to": [
+   [
+    "Ni-60",
+    100.0,
+    "β-"
+   ]
+  ]
+ }
+}
