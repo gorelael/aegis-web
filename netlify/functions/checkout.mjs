@@ -1,8 +1,6 @@
 // Starts a Stripe Checkout for the one-time purchase.
 import { stripe, admin, siteUrl, json, userFrom, env, isAdminEmail, isTesterEmail } from "./_shared.mjs";
 import { COURSES, MAX_SEATS, unitPrice } from "./_courses.mjs";
-// Shown next to the Pay button on every Stripe Checkout page.
-const agree = () => ({ submit: { message: `By paying, you agree to the [Terms of Service](${siteUrl()}/terms/).` } });
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
   const user = await userFrom(req);
@@ -23,7 +21,6 @@ export default async (req) => {
       if (facility.length < 3) return json({ error: "Enter the facility name for the license." }, 400);
       const meta = { course_id: body.course, supabase_user_id: user.id, license: "1", facility };
       const session = await s.checkout.sessions.create({
-    custom_text: agree(),
         mode: "payment",
         customer_email: user.email,
         client_reference_id: user.id,
@@ -44,7 +41,6 @@ export default async (req) => {
       if (owned && owned.length) return json({ error: c.kind === "qbank" ? "You already have access. Refresh this page to start studying." : "You already have this course. To buy for others, choose 2 or more seats." }, 409);
     }
     const session = await s.checkout.sessions.create({
-    custom_text: agree(),
       mode: "payment",
       customer_email: user.email,
       client_reference_id: user.id,
@@ -67,7 +63,6 @@ export default async (req) => {
     await db.from("subscriptions").upsert({ user_id: user.id, stripe_customer_id: customer, status: "none" });
   }
   const session = await s.checkout.sessions.create({
-    custom_text: agree(),
     mode: "payment",
     customer,
     client_reference_id: user.id,
