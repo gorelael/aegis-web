@@ -55,3 +55,13 @@ main{padding:0 24px}
 .drop summary:focus-visible{outline:3px solid #E5AC00;outline-offset:1px;border-radius:8px}
 .drop .isolinks{display:block;max-height:320px;overflow-y:auto;border-top:1px solid #D5DEE7;padding:6px 0}
 .drop .isolinks a{display:block;padding:10px 14px;text-decoration:none}.drop .isolinks a:hover,.drop .isolinks a:focus-visible{background:#F3F6F9}
+.rules{width:100%}.data .rules th,.data .rules td{text-align:left;vertical-align:top;white-space:normal;padding:9px 18px 9px 0}.data .rules tbody th{width:24%}
+.sr{position:absolute;left:-9999px}
+@media (max-width:640px){.data .rules{min-width:0}.rules thead{position:absolute;left:-9999px}.rules tr,.data .rules th,.data .rules td{display:block;width:auto}.data .rules tbody th{width:auto;border:0;padding:12px 0 2px}.data .rules td{border:0;padding:2px 0}.rules tbody tr{border-bottom:1px solid #D5DEE7;padding-bottom:10px}
+.rules td:nth-child(2)::before{content:"Now: ";font-weight:700}.rules td:nth-child(3)::before{content:"Proposed: ";font-weight:700}
+#prCmp td:nth-child(2)::before{content:"Dose at 1 meter: "}#prCmp td:nth-child(3)::before{content:"Limit: "}#prCmp td:nth-child(4)::before{content:"Result: ";font-weight:700}}
+.swap{min-height:46px;padding:0 18px;border:1px solid #0B2A4A;border-radius:8px;background:#fff;color:#0B2A4A;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.swap:hover{background:#E8EEF4}.swap:focus-visible{outline:3px solid #E5AC00;outline-offset:1px}
+#prCmp{margin-top:14px}
+.teach{margin-top:14px;padding:16px 20px;border-left:4px solid #E5AC00;background:#FFF9E8;border-radius:0 8px 8px 0;color:#263746}
+.teach h3{margin:0 0 6px;font-size:17px;color:#0B2A4A}.teach p{margin:0 0 8px;font-size:15px;line-height:1.5}.teach p:last-child{margin-bottom:0}
+@media (min-width:1240px){.wrap{max-width:1400px}.row{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:stretch}.row .teach{margin-top:0}}

@@ -103,12 +103,57 @@
   });
 
   // Units
-  const G=C.UNITS;opt($("ucG"),Object.keys(G).map(k=>[k,G[k].label]),"activity");let g=null;
-  bind("ucForm",()=>{
-    const k=$("ucG").value;if(k!==g){opt($("ucU"),Object.keys(G[k].u),{activity:"mCi",equiv:"mrem",absorbed:"rad",exposure:"mR"}[k]);g=k}
-    const v=nonneg("ucV"),u=$("ucU").value,o=$("ucOut");if(isNaN(v))return need("ucOut","Enter a number.");
-    o.innerHTML="";const dl=document.createElement("dl");Object.keys(G[k].u).filter(x=>x!==u).forEach(x=>{const r=document.createElement("div"),a=document.createElement("dt"),b=document.createElement("dd");a.textContent=x;b.textContent=fmt(v*G[k].u[u]/G[k].u[x]);r.append(a,b);dl.append(r)});o.append(dl);
+  // Patient release
+  isoList($("prIso"),Object.keys(C.DRAFT).sort(byName),label,"Lu-177");opt($("prU"),["mCi","µCi","MBq","GBq"],"mCi");
+  bind("prForm",()=>{
+    const k=$("prIso").value,io=k==="I-131",model=io?$("prModel").value:"basic";show("prModelRow",io);show("prTRow",model==="basic");
+    const a=pos("prA"),n=pos("prN"),e=$("prT"),blank=!e.value.trim(),Tp=C.halfLifeSec(k)/86400,te=blank||model!=="basic"?0:+e.value;
+    const bad=te!==0&&!(te>0&&te<=Tp*1.0001)||(!blank&&model==="basic"&&!(te>0)),whole=Number.isInteger(n);
+    e.setAttribute("aria-invalid",bad);if(!isNaN(n))$("prN").setAttribute("aria-invalid",!whole);
+    const tb=$("prRows");tb.innerHTML="";
+    if(bad)return need("prOut","Effective half-life has to be more than zero and no longer than the physical half-life, "+fmt(Tp,3)+" days.");
+    if(isNaN(a+n)||!whole)return need("prOut","Enter an activity, and a whole number of doses.");
+    const r=C.release(k,a*C.UNITS.activity.u[$("prU").value]/3.7e7,n,model,te),rem=v=>v<1?fmt(v*1e3,3)+" mrem":fmt(v,3)+" rem";
+    const big=r.now>.5?"Over the limit by this estimate":r.now>.1?"Can meet the rule, with instructions":"Meets the rule by this estimate";
+    out("prOut",big,"Current rule: about "+rem(r.now)+" ("+fmt(r.now*10,3)+" mSv) to someone else, from one dose.",r.now>.5?"Release needs a patient-specific calculation or a measured dose rate that meets the rule.":r.now>.1?"Above 100 mrem, the rule requires instructions on limiting dose to others.":"At or below 100 mrem, this estimate doesn't trigger the instruction requirement.");
+    [["Current rule, other people",r.now,"500 mrem",r.now>.5?"Over the limit":r.now>.1?"Can meet it, with instructions":"Meets it"],
+     ["Proposed, other people",r.other,"500 mrem",r.other>.5?"Over the limit":r.other>.1?"Can meet it, with instructions":"Meets it"],
+     ["Proposed, caregiver",r.care,"5 rem",r.care>5?"Over the limit":r.care>.5?"Can meet it, with consent and instructions":r.care>.1?"Can meet it, with instructions":"Meets it"]
+    ].forEach(x=>{const tr=document.createElement("tr");[x[0],rem(x[1]),x[2],x[3]].forEach((t,j)=>{const c=document.createElement(j?"td":"th");if(!j)c.scope="row";c.textContent=t;tr.append(c)});tb.append(tr)});
   });
+  const G=C.UNITS;opt($("ucG"),Object.keys(G).map(k=>[k,G[k].label]),"activity");let g=null;
+  const TEACH={
+    activity:"Activity counts decays, not dose. One curie is 37 billion decays per second, and one becquerel is just one. A handy anchor: 1 mCi is 37 MBq.",
+    equiv:"Dose equivalent weighs absorbed dose by how harmful the radiation is, so it describes risk to people. Anchor: 100 mrem is 1 mSv, the yearly public limit.",
+    equivRate:"A rate only becomes a dose once you add time. Two mrem an hour for half an hour is 1 mrem. Anchor: 1 mrem/h is 10 µSv/h.",
+    absorbed:"Absorbed dose is energy left in each kilogram of material. One gray is one joule per kilogram, and equals 100 rad.",
+    absorbedRate:"Absorbed dose rate is energy deposited per kilogram, over time. Fluoroscopy and radiation therapy output are given this way.",
+    exposure:"Exposure measures the charge that photons free in air, so it applies only to x-rays and gammas in air. In tissue, 1 R of gammas is often rounded to 1 rad and 1 rem.",
+    exposureRate:"Most survey meters with an ion chamber read exposure rate. Watch the time unit: 1 R/min is 60 R/h.",
+    surface:"Wipe tests are usually reported for 100 cm² of surface. Convert counts to dpm first by dividing net counts per minute by the counter's efficiency.",
+    volume:"Air and water limits in 10 CFR 20 Appendix B are in µCi/mL. Radon is usually given in pCi/L or Bq/m³. Anchor: 4 pCi/L is 148 Bq/m³.",
+    specific:"Activity per mass is how soil, waste and food results are reported. A pure isotope has a fixed specific activity, and shorter half-lives make it higher.",
+    energy:"One electronvolt is the energy an electron gains crossing 1 volt. It is tiny in joules, so photon energies are given in keV or MeV.",
+    length:"Distance is squared in dose rate math, so a small unit slip becomes a big error. Mixing up feet and meters changes the answer by nearly 11 times.",
+    area:"Area scales with the square of length, so 1 m² is 10,000 cm², not 100.",
+    space:"One milliliter is one cubic centimeter. Use volume with concentration to find total activity.",
+    mass:"Absorbed dose is per kilogram, so mass matters: the same energy in a smaller organ gives a higher dose.",
+    flow:"Air flow and room volume together tell you how fast a release clears. Air changes per hour is flow divided by room volume.",
+    pressure:"Vented ion chambers read low when air is thin. Correct the reading for temperature and pressure.",
+    temperature:"Vented ion chamber corrections need absolute temperature, so convert to kelvin first.",
+    time:"Match your time unit to the half-life before you do decay math. Mixing hours and days is a classic exam mistake."
+  };
+  const convert=()=>{
+    const k=$("ucG").value,U=Object.keys(G[k].u);if(k!==g){opt($("ucU"),U,G[k].to[0]);opt($("ucT"),U,G[k].to[1]);$("ucTeach").textContent=TEACH[k];g=k}
+    const e=$("ucV"),v=k==="temperature"?(e.value.trim()===""?NaN:+e.value):nonneg("ucV"),u=$("ucU").value,t=$("ucT").value,o=$("ucOut");
+    if(k==="temperature"){const low=C.convert(k,v,u,"K")<-1e-9;e.setAttribute("aria-invalid",isNaN(v)||low);if(low)return need("ucOut","That is below absolute zero.")}
+    if(isNaN(v))return need("ucOut","Enter a number.");
+    const f=x=>k==="temperature"?(+C.convert(k,v,u,x).toFixed(2)).toLocaleString("en-US"):fmt(C.convert(k,v,u,x),5);
+    out("ucOut",f(t)+" "+t,"from "+v.toLocaleString("en-US",{maximumFractionDigits:10})+" "+u);
+    const dl=document.createElement("dl");U.filter(x=>x!==u&&x!==t).forEach(x=>{const r=document.createElement("div"),a=document.createElement("dt"),b=document.createElement("dd");a.textContent=x;b.textContent=f(x);r.append(a,b);dl.append(r)});o.append(dl);
+  };
+  bind("ucForm",convert);
+  $("ucSwap").addEventListener("click",()=>{const a=$("ucU").value;$("ucU").value=$("ucT").value;$("ucT").value=a;convert()});
 
   // Data table
   C.RATE.slice().sort(byName).forEach(k=>{const i=C.ISO[k],tr=document.createElement("tr");[k,i.t.toLocaleString("en-US",{maximumSignificantDigits:4})+" "+i.u,i.g,C.WITH[k]?fmt(C.gamma(k),3):"–",...i.pb].forEach((t,n)=>{const c=document.createElement(n?"td":"th");if(!n)c.scope="row";c.textContent=t;tr.append(c)});$("isoRows").append(tr)});

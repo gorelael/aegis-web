@@ -26,12 +26,29 @@
   const find=s=>{const t=String(s).replace(/[\s-]/g,"").toLowerCase(),m=t.match(/^(\d+m?n?)([a-z]{1,2})$/)||null,q=m?m[2]+m[1]:t;return Object.keys(ISO).find(n=>ISO[n].t&&n.replace("-","").toLowerCase()===q)||null};
   const LEN={cm:1,m:100,mm:0.1,in:2.54,ft:30.48};
   // each group is expressed in one base unit
+  // Each unit's size in the group's base unit. Conversion factors: NIST SP 811, Appendix B. One year is 365.25 days.
   const UNITS={
-    activity:{label:"Activity",u:{"Ci":3.7e10,"mCi":3.7e7,"µCi":3.7e4,"nCi":37,"TBq":1e12,"GBq":1e9,"MBq":1e6,"kBq":1e3,"Bq":1,"dpm":1/60}},
-    equiv:{label:"Dose equivalent",u:{"rem":0.01,"mrem":1e-5,"µrem":1e-8,"Sv":1,"mSv":1e-3,"µSv":1e-6}},
-    absorbed:{label:"Absorbed dose",u:{"rad":0.01,"mrad":1e-5,"Gy":1,"cGy":0.01,"mGy":1e-3,"µGy":1e-6}},
-    exposure:{label:"Exposure",u:{"R":2.58e-4,"mR":2.58e-7,"µR":2.58e-10,"C/kg":1}}
+    activity:{label:"Activity",to:["mCi","MBq"],u:{"Ci":3.7e10,"mCi":3.7e7,"µCi":3.7e4,"nCi":37,"pCi":.037,"TBq":1e12,"GBq":1e9,"MBq":1e6,"kBq":1e3,"Bq":1,"dps":1,"dpm":1/60}},
+    equiv:{label:"Dose equivalent",to:["mrem","mSv"],u:{"rem":0.01,"mrem":1e-5,"µrem":1e-8,"Sv":1,"mSv":1e-3,"µSv":1e-6}},
+    equivRate:{label:"Dose equivalent rate",to:["mrem/h","µSv/h"],u:{"rem/h":.01,"mrem/h":1e-5,"µrem/h":1e-8,"mrem/year":1e-5/8766,"Sv/h":1,"mSv/h":1e-3,"µSv/h":1e-6,"mSv/year":1e-3/8766}},
+    absorbed:{label:"Absorbed dose",to:["rad","Gy"],u:{"rad":0.01,"mrad":1e-5,"Gy":1,"cGy":0.01,"mGy":1e-3,"µGy":1e-6}},
+    absorbedRate:{label:"Absorbed dose rate",to:["rad/h","mGy/h"],u:{"rad/h":.01,"mrad/h":1e-5,"rad/min":.6,"Gy/h":1,"Gy/min":60,"cGy/min":.6,"mGy/h":1e-3,"mGy/min":.06,"µGy/h":1e-6}},
+    exposure:{label:"Exposure",to:["mR","C/kg"],u:{"R":2.58e-4,"mR":2.58e-7,"µR":2.58e-10,"C/kg":1,"mC/kg":1e-3,"µC/kg":1e-6}},
+    exposureRate:{label:"Exposure rate",to:["mR/h","R/min"],u:{"R/h":1,"mR/h":1e-3,"µR/h":1e-6,"R/min":60,"mR/min":.06,"mR/s":3.6}},
+    surface:{label:"Surface contamination",to:["dpm/100 cm²","Bq/cm²"],u:{"dpm/100 cm²":1/6000,"dpm/cm²":1/60,"Bq/100 cm²":.01,"Bq/cm²":1,"kBq/m²":.1,"Bq/m²":1e-4,"µCi/cm²":3.7e4,"µCi/100 cm²":370,"pCi/100 cm²":3.7e-4}},
+    volume:{label:"Activity in air or liquid",to:["µCi/mL","Bq/m³"],u:{"µCi/mL":3.7e10,"mCi/mL":3.7e13,"pCi/L":37,"Bq/m³":1,"Bq/L":1e3,"kBq/L":1e6,"Bq/mL":1e6,"MBq/mL":1e12,"dpm/L":1000/60}},
+    specific:{label:"Activity per mass",to:["pCi/g","Bq/kg"],u:{"Ci/g":3.7e13,"µCi/g":3.7e7,"pCi/g":37,"pCi/kg":.037,"TBq/g":1e15,"Bq/g":1e3,"Bq/kg":1,"dpm/g":1000/60}},
+    energy:{label:"Energy",to:["keV","J"],u:{"eV":1.602176634e-19,"keV":1.602176634e-16,"MeV":1.602176634e-13,"J":1,"erg":1e-7}},
+    length:{label:"Length",to:["in","cm"],u:{"µm":1e-6,"mm":1e-3,"cm":.01,"m":1,"km":1e3,"in":.0254,"ft":.3048,"yd":.9144,"mi":1609.344}},
+    area:{label:"Area",to:["ft²","m²"],u:{"cm²":1e-4,"m²":1,"in²":6.4516e-4,"ft²":.09290304}},
+    space:{label:"Volume",to:["gal (US)","L"],u:{"µL":1e-9,"mL":1e-6,"L":1e-3,"m³":1,"in³":1.6387064e-5,"ft³":.028316846592,"fl oz (US)":2.95735295625e-5,"gal (US)":.003785411784}},
+    mass:{label:"Mass",to:["lb","kg"],u:{"µg":1e-9,"mg":1e-6,"g":1e-3,"kg":1,"oz":.028349523125,"lb":.45359237}},
+    flow:{label:"Air flow",to:["ft³/min","m³/h"],u:{"ft³/min":4.719474432e-4,"L/min":1/6e4,"m³/h":1/3600,"m³/s":1}},
+    pressure:{label:"Pressure",to:["mmHg","kPa"],u:{"kPa":1e3,"hPa":100,"mbar":100,"atm":101325,"mmHg":133.322387415,"inHg":3386.389,"psi":6894.757293168}},
+    temperature:{label:"Temperature",to:["°F","°C"],u:{"°C":[1,273.15],"°F":[5/9,459.67*5/9],"K":[1,0]}},
+    time:{label:"Time",to:["days","hours"],u:{"seconds":1,"minutes":60,"hours":3600,"days":86400,"weeks":604800,"years":31557600}}
   };
+  function convert(g,v,from,to){const u=UNITS[g].u,a=u[from],b=u[to];return Array.isArray(a)?(v*a[0]+a[1]-b[1])/b[0]:v*a/b}
   const halfLifeSec=k=>ISO[k].t*TIME[ISO[k].u];
   const decay=(a0,t,th)=>a0*Math.pow(2,-t/th);
   const timeTo=(a0,a,th)=>th*Math.log2(a0/a);
@@ -78,5 +95,17 @@
     return null;
   }
   const materials=k=>["lead","concrete","steel"].filter(m=>m==="lead"?ISO[k].pb:ISO[k][m]);
-  root.CALC={ISO,TIME,LEN,UNITS,MED,MORE,RATE,WITH,gamma,find,halfLifeSec,decay,timeTo,rateAt,distFor,exposureRate,transmission,thickness,materials};
+  // Patient release. DRAFT holds DG-8070 (August 2026) Tables 1 and 3 release thresholds in mCi: [other people, 5 mSv], [caregiver, 50 mSv].
+  const DRAFT={"Cu-64":[1000,2600],"F-18":[1400,3500],"Ga-67":[230,570],"Ga-68":[2400,5900],"I-123":[720,1800],"I-124":[22,54],"I-125":[8,20],"I-131":[34,86],"In-111":[68,170],"Lu-177":[440,1100],"Ra-223":[29,73],"Sm-153":[720,1800],"Tc-99m":[3200,8100],"Tl-201":[130,320],"Zr-89":[23,57]};
+  // Regulatory Guide 8.39 Rev. 1, Table B-1: uptake fractions and effective half-lives (days)
+  const THY={hyper:[.2,.32,.8,5.2],cancer:[.95,.32,.05,7.3]};
+  // Doses in rem. mci: activity per dose. n: doses in the regimen. teff: effective half-life in days (0 = physical).
+  function release(iso,mci,n,model,teff){
+    const Tp=halfLifeSec(iso)/86400,k=34.6*gamma(iso)*mci/1e4;let now,fb=1;
+    if(THY[model]){const [a,b,c,d]=THY[model],e=Math.exp(-Math.LN2*.33/Tp);
+      now=k*(.75*Tp*.8*(1-e)+e*.25*(a*b+c*d));fb=(.8*Tp*(1-e)+e*(a*b+c*d))/Tp;
+    }else{const T=teff||Tp;fb=T/Tp;now=k*T*(Tp>1?.25:1)}
+    return {Tp,now,other:.5*n*mci*fb/DRAFT[iso][0],care:5*n*mci*fb/DRAFT[iso][1]};
+  }
+  root.CALC={ISO,TIME,LEN,UNITS,MED,MORE,RATE,WITH,gamma,find,halfLifeSec,decay,timeTo,rateAt,distFor,exposureRate,transmission,thickness,materials,release,DRAFT,convert};
 })(typeof window!=="undefined"?window:globalThis);
