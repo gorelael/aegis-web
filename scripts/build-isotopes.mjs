@@ -1,5 +1,6 @@
 // Builds one page per medical isotope (public/calculators/<isotope>/), the isotope links on the
 // calculators page, and public/sitemap.xml. Text and photon data: data/isotopes.json (ICRP Publication 107).
+// [key] marks in the text and cite("key") calls point to data/isotope-refs.json; each page numbers its own list.
 // Half-lives, gamma constants and lead layers: public/calculators/calc.js.
 // Run after adding a page or changing any of those:  node scripts/build-isotopes.mjs
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
@@ -7,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "n
 const C = globalThis.CALC, SITE = "https://aegishealthphysics.com";
 const data = JSON.parse(readFileSync("data/isotopes.json", "utf8")), keys = Object.keys(data);
 const main = readFileSync("public/calculators/index.html", "utf8");
+const REFS = JSON.parse(readFileSync("data/isotope-refs.json", "utf8"));
 const header = main.slice(main.indexOf('<header class="site">'), main.indexOf("</header>") + 9).replace(' aria-current="page"', "");
 const footer = main.slice(main.indexOf('<footer class="site"'));
 const n = (v, d = 3) => { if (v === 0) return "0"; if (Math.abs(v) < 1e-4) { const [m, e] = v.toExponential(d - 1).split("e"); return +m + " × 10<sup>" + +e + "</sup>"; } return (+v.toPrecision(d)).toLocaleString("en-US", { maximumFractionDigits: 10 }); };
@@ -24,6 +26,9 @@ const sel = (id, lab, l, v) => `<select id="${id}" aria-label="${lab}">${l.map((
 for (const k of keys) {
   const x = data[k], i = C.ISO[k], g = i.g, kids = Object.keys(C.WITH[k] || {}), hl = `${n(i.t, 4)} ${UN[i.u]}`;
   const mass = k.split("-")[1], sym = k.split("-")[0];
+  const used = [];
+  const cite = (list) => list.split(",").map((r) => { if (!REFS[r]) throw new Error(`${k}: unknown reference ${r}`); if (!used.includes(r)) used.push(r); const j = used.indexOf(r) + 1; return `<a href="#ref-${j}" aria-label="Reference ${j}">${j}</a>`; }).join(",").replace(/^(.*)$/, '<sup class="ref">$1</sup>');
+  const refd = (t) => t.replace(/\[([a-z0-9,]+)\]/g, (_, l) => cite(l));
   const title = `${x.name} (${k}) Information: Half-life${g ? ", Dose Rate, Shielding" : " and Decay"} | Aegis`;
   const desc = `${x.name} (${k}) half-life is ${hl}. Free decay calculator${g ? ", gamma constant, dose rate and lead half-value layers" : ", decay table and handling notes"}.`;
   const facts = [["Half-life", hl], ["Ten half-lives", (() => { let t = i.t * 10, u = i.u; if (u === "min" && t >= 120) { t /= 60; u = "h"; } if (u === "h" && t >= 72) { t /= 24; u = "d"; } if (u === "d" && t >= 730) { t /= 365.25; u = "y"; } return `${n(t)} ${UN[u]}`; })()], ["Main use", x.use], ["Decay", sentence(k).replace("Decays to", "To")]];
@@ -34,6 +39,10 @@ for (const k of keys) {
   const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Calculators", item: SITE + "/calculators/" }, { "@type": "ListItem", position: 2, name: k, item: SITE + url(k) }] };
   const near = keys.filter((o) => o !== k && data[o].use === x.use).concat(keys.filter((o) => o !== k && data[o].use !== x.use)).slice(0, 6);
   const tU = i.u === "y" ? "years" : UN[i.u], tDef = rows(k)[Math.min(4, rows(k).length - 1)][0];
+  const nDecay = cite("icrp"), nAssay = cite("3563"), nRate = g ? cite("smith") : "";
+  const pA = refd(x.a), pB = refd(x.b);
+  const src = { "Half-life": "icrp", "Main use": x.ur, "Decay": "icrp", "Main photons": "icrp", "Gamma constant": "smith", "Unshielded rate, 1 mCi at 1 m": "smith" };
+  const factRows = facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}${src[a] ? cite(src[a]) : ""}</dd></div>`).join("");
   const html = `<!doctype html>
 <!-- Built by scripts/build-isotopes.mjs. Do not edit by hand. -->
 <html lang="en">
@@ -66,25 +75,29 @@ ${header}
 <section class="calc" id="decay">
   <h2>${k} Decay</h2>
   <div class="box"><form id="dForm">${f("dA", "Starting activity", 10, sel("dU", "Activity unit", ["mCi", "µCi", "Ci", "MBq", "GBq"], "mCi"))}${f("dT", "Time elapsed", tDef, sel("dTU", "Time unit", ["minutes", "hours", "days", "years"], tU))}</form><div class="res" id="dOut" role="status"></div></div>
-  <p class="note">Physical decay only. Assay every dose in your dose calibrator before you give it. Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
+  <p class="note">Physical decay only.${nDecay} Assay every dose in your dose calibrator before you give it.${nAssay} Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
 </section>
 ${g ? `<section class="calc" id="dose-rate">
   <h2>${k} Dose Rate and Lead</h2>
   <div class="box"><form id="rForm">${f("rA", "Activity", 10, sel("rU", "Activity unit", ["mCi", "µCi", "Ci", "MBq", "GBq"], "mCi"))}${f("rD", "Distance", 1, sel("rDU", "Distance unit", ["cm", "m", "ft", "in"], "m"))}${f("rX", "Lead thickness (0 for none)", 0, sel("rXU", "Thickness unit", ["mm", "cm", "in"], "mm"))}</form><div class="res" id="rOut" role="status"></div></div>
-  <p class="note">Treats the source as a bare point. A vial, syringe or patient absorbs some low-energy photons, so readings are usually lower. Beta dose is not included.${kids.length ? ` Includes ${kids.join(", ")} in equilibrium.` : ""} This is a bench estimate, not a shielding design.</p>
+  <p class="note">Treats the source as a bare point.${nRate} A vial, syringe or patient absorbs some low-energy photons, so readings are usually lower. Beta dose is not included.${kids.length ? ` Includes ${kids.join(", ")} in equilibrium.` : ""} This is a bench estimate, not a shielding design.</p>
 </section>
 ` : ""}<section class="calc" id="about">
   <h2>About ${k}</h2>
-  <div class="about"><p>${x.a}</p><p>${x.b}</p></div>
-  <dl class="facts">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+  <div class="about"><p>${pA}</p><p>${pB}</p></div>
+  <dl class="facts">${factRows}</dl>
 </section>
 <section class="calc data" id="tables">
   <h2>${k} Tables</h2>
   <div class="two">
-  <div><h3>Activity remaining</h3><table><thead><tr><th scope="col">Time (${UN[i.u]})</th><th scope="col">Percent left</th><th scope="col">From 10 mCi</th></tr></thead><tbody>${rows(k).map(([t, r]) => `<tr><th scope="row">${n(t, 4)}</th><td>${n(r * 100)}%</td><td>${n(r * 10)} mCi</td></tr>`).join("")}</tbody></table></div>
-  ${g ? `<div><h3>Lead thickness${kids.length ? ", with decay products" : ""}</h3><table><thead><tr><th scope="col">Layer</th><th scope="col">Lead (mm)</th></tr></thead><tbody>${layers.map(([l, t]) => `<tr><th scope="row">${l}</th><td>${n(t)}</td></tr>`).join("")}</tbody></table><p class="note">Total thickness from bare. Deeper layers can be much thicker than the first when an isotope emits a mix of energies.</p></div>` : ""}
+  <div><h3>Activity remaining${cite("icrp")}</h3><table><thead><tr><th scope="col">Time (${UN[i.u]})</th><th scope="col">Percent left</th><th scope="col">From 10 mCi</th></tr></thead><tbody>${rows(k).map(([t, r]) => `<tr><th scope="row">${n(t, 4)}</th><td>${n(r * 100)}%</td><td>${n(r * 10)} mCi</td></tr>`).join("")}</tbody></table></div>
+  ${g ? `<div><h3>Lead thickness${kids.length ? ", with decay products" : ""}${cite("smith")}</h3><table><thead><tr><th scope="col">Layer</th><th scope="col">Lead (mm)</th></tr></thead><tbody>${layers.map(([l, t]) => `<tr><th scope="row">${l}</th><td>${n(t)}</td></tr>`).join("")}</tbody></table><p class="note">Total thickness from bare. Deeper layers can be much thicker than the first when an isotope emits a mix of energies.${["In-111", "Sm-153"].includes(k) ? ` Where a published layer was thinner than narrow-beam attenuation allows, we use the thicker value, calculated from NIST coefficients.${cite("nist")}` : ""}</p></div>` : ""}
   </div>
-  <p class="note">Sources: half-life, photon and decay data from ICRP Publication 107 (2008).${g ? " Gamma constants and lead layers from Smith and Stabin, Health Physics 102(3):271-291, 2012." : ""} See the <a href="/calculators/#references">full reference list</a>. Verify results against your own measurements and procedures.</p>
+  <p class="note">The activity table is calculated from the half-life. The dose rate and lead tools use the gamma constant and lead layers from the reference shown. For the methods, see the <a href="/calculators/#references">calculator references</a>. Verify results against your own measurements and procedures.</p>
+</section>
+<section class="calc data" id="references">
+  <h2>References</h2>
+  <ol class="refs">${used.map((r, j) => `<li id="ref-${j + 1}">${REFS[r]}</li>`).join("")}</ol>
 </section>
 <section class="calc" id="more">
   <h2>Other Isotopes</h2>
