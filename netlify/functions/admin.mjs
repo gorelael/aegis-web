@@ -5,7 +5,7 @@ import { COURSES } from "./_courses.mjs";
 import { sendAccessEmail } from "./_email.mjs";
 
 // Choices for free and reviewer access: the CHP bank (subscriptions table) plus every course and bank in COURSES.
-const ACCESS_OPTIONS = [{ id: "chp", name: "CHP Part I exam prep (study app)" }, ...Object.entries(COURSES).map(([id, c]) => ({ id, name: c.name }))];
+const ACCESS_OPTIONS = [{ id: "chp", name: "ABHP CHP Part I Exam Prep (study app)" }, ...Object.entries(COURSES).map(([id, c]) => ({ id, name: c.name }))];
 
 const admins = () =>
   (process.env.ADMIN_EMAILS || "info@aegishealthphysics.com")
@@ -62,7 +62,7 @@ export default async (req) => {
       }
       let note = "";
       if (email !== (user.email || "").toLowerCase() && body.notify !== false) {
-        const items = ids.map((id) => ({ name: id === "chp" ? "CHP Part I exam prep" : COURSES[id].name, path: id === "chp" ? "/app/" : COURSES[id].path }));
+        const items = ids.map((id) => ({ name: id === "chp" ? "ABHP CHP Part I Exam Prep" : COURSES[id].name, path: id === "chp" ? "/app/" : COURSES[id].path }));
         let setUrl = null;
         if (created) {
           const site = process.env.SITE_URL || process.env.URL || "https://aegishealthphysics.com";
@@ -108,7 +108,7 @@ export default async (req) => {
     { name: "X-ray: Kentucky Dental", url: "/courses/xr-ky-dent/?preview=1", note: "Pending board confirmation" },
     { name: "X-ray: Tennessee", url: "/courses/xr-tn/?preview=1", note: "Pending board approval" },
     { name: "X-ray: Mississippi", url: "/courses/xr-ms/?preview=1", note: "Pending board approval" },
-    { name: "CHP Part I study app", url: "/app/", note: "If locked, use Give free access below" },
+    { name: "ABHP CHP Part I Exam Prep study app", url: "/app/", note: "If locked, use Give free access below" },
     { name: "CHP free sample (10 questions)", url: "/chp/sample/", note: "Public" },
   ];
 

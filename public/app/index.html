@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CHP Part I Study App | Aegis Health Physics</title>
+<title>ABHP CHP Part I Exam Prep Study App | Aegis Health Physics</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -175,13 +175,13 @@ VIZ.g=(host,p)=>{
 
 // Which question bank this page serves. CHP Part I by default; other banks set window.AEGIS_BANK before this script
 // (see scripts/build-nmt.mjs). Everything bank-specific lives here so one app serves every bank.
-const BANK=Object.assign({key:"chp",name:"CHP Part I",app:"/app/",sample:"/chp/sample/",
+const BANK=Object.assign({key:"chp",name:"ABHP CHP Part I Exam Prep",app:"/app/",sample:"/chp/sample/",
   T:{questions:"questions",attempts:"attempts",flags:"flags",reports:"question_reports",notes:"topic_notes"},
   rpc:"is_subscriber",untilRpc:null,checkout:null,examWord:"Exam",examFilter:"Original exam",
   blueprint:"the ABHP Part I domain shares",subWord:"ABHP sub-area",search:"e.g. bioassay, GM, shielding",
   examN:150,perQ:1.2,timedNote:"The real exam allows 3 hours for 150 questions, about 1.2 minutes each.",
   sampleNote:"Free sample: 10 of the 1,200 questions. Your answers stay in this browser.",buy:"Get the full bank, $299",
-  pitch:`<h1>Unlock the full CHP Part I bank</h1><p>1,200 original questions in 8 full-length, blueprint-weighted exams, with worked math, why each option is right or wrong, references and visuals.</p><p style="font-size:22px;margin:16px 0"><b>$299</b> · one payment, 12 months of access</p>`},window.AEGIS_BANK||{});
+  pitch:`<h1>Unlock the full ABHP CHP Part I Exam Prep bank</h1><p>1,200 original questions in 8 full-length, blueprint-weighted exams, with worked math, why each option is right or wrong, references and visuals.</p><p style="font-size:22px;margin:16px 0"><b>$299</b> · one payment, 12 months of access</p>`},window.AEGIS_BANK||{});
 const DOMAINS=BANK.domains||{"1":"Measurements and Instrumentation","2":"Standards and Requirements","3":"Hazards Analysis and Controls","4":"Operations and Procedures","5":"Fundamentals and Education"};
 const L="abcde";
 const SUBS=BANK.subs||{"1.1":"Types of Measurements","1.2":"Selection of Instruments","1.3":"Analytical Techniques for Sampling","1.4":"Measurement Methods","1.5":"Interpretation and Reporting of Results","1.6":"Quality Control and Data Quality Objectives","1.7":"Instrument Calibration, Maintenance, and Performance Testing","2.1":"Maintenance of Licenses, Permits and Regulations","2.2":"History and Development","2.3":"Use and Application","2.4":"Types of Regulations","2.5":"Interpretation and Knowledge","3.1":"Hazard Identification","3.2":"Evaluate and Assess Significance/Consequence","3.3":"Devise and Implement Controls","3.4":"Types of Engineered Controls","3.5":"Designs and Specifications","3.6":"Selection and Evaluations","3.7":"Use and Operations","3.8":"Document and Communicate","4.1":"Standard Operating Practices and Procedures","4.2":"Emergency Response","4.3":"Basis for Operations and Program","4.4":"Program Types","4.5":"Records","5.1":"Skills of the Trade","5.2":"Types"};

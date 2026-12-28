@@ -13,7 +13,7 @@ const day = (d) => new Date(d).toLocaleDateString("en-US", { year: "numeric", mo
 // order: { to, kind: "course"|"seats"|"license"|"download"|"chp"|"qbank", courseId, amount, quantity, sessionId, codes, facility, until }
 export function buildOrderEmail(o) {
   const c = COURSES[o.courseId] || {};
-  const name = o.kind === "chp" ? "CHP Part I Exam Prep (12 months)" : (c.name || "Your purchase") + (o.kind === "license" ? " (facility license)" : "");
+  const name = o.kind === "chp" ? "ABHP CHP Part I Exam Prep (12 months)" : (c.name || "Your purchase") + (o.kind === "license" ? " (facility license)" : "");
   const url = SITE() + (o.kind === "chp" ? "/app/" : c.path || "/");
   const ref = String(o.sessionId || "").slice(-10).toUpperCase();
   const rows = [
