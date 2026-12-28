@@ -84,7 +84,7 @@ ${g ? `<section class="calc" id="dose-rate">
   <div><h3>Activity remaining</h3><table><thead><tr><th scope="col">Time (${UN[i.u]})</th><th scope="col">Percent left</th><th scope="col">From 10 mCi</th></tr></thead><tbody>${rows(k).map(([t, r]) => `<tr><th scope="row">${n(t, 4)}</th><td>${n(r * 100)}%</td><td>${n(r * 10)} mCi</td></tr>`).join("")}</tbody></table></div>
   ${g ? `<div><h3>Lead thickness${kids.length ? ", with decay products" : ""}</h3><table><thead><tr><th scope="col">Layer</th><th scope="col">Lead (mm)</th></tr></thead><tbody>${layers.map(([l, t]) => `<tr><th scope="row">${l}</th><td>${n(t)}</td></tr>`).join("")}</tbody></table><p class="note">Total thickness from bare. Deeper layers can be much thicker than the first when an isotope emits a mix of energies.</p></div>` : ""}
   </div>
-  <p class="note">Sources: half-life, photon and decay data from ICRP Publication 107 and DDEP or NPL evaluations.${g ? " Gamma constants and lead layers from Smith and Stabin, Health Physics 102(3):271-291, 2012." : ""} See <a href="/calculators/#sources">data and sources</a>. Verify results against your own measurements and procedures.</p>
+  <p class="note">Sources: half-life, photon and decay data from ICRP Publication 107 (2008).${g ? " Gamma constants and lead layers from Smith and Stabin, Health Physics 102(3):271-291, 2012." : ""} See the <a href="/calculators/#references">full reference list</a>. Verify results against your own measurements and procedures.</p>
 </section>
 <section class="calc" id="more">
   <h2>Other Isotopes</h2>
@@ -105,7 +105,7 @@ const block = `<!-- isotopes:start (built by scripts/build-isotopes.mjs) -->
 <section class="calc" id="isotopes">
   <h2>Isotope Pages</h2>
   <p class="intro">Half-life, decay table, gamma constant and lead layers for one isotope at a time.</p>
-  <p class="isolinks">${[...keys].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((k) => `<a href="${url(k)}">${k}</a>`).join("")}</p>
+  <details class="drop"><summary>Choose an isotope</summary><p class="isolinks">${[...keys].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((k) => `<a href="${url(k)}">${data[k].name} (${k})</a>`).join("")}</p></details>
 </section>
 <!-- isotopes:end -->
 `;
