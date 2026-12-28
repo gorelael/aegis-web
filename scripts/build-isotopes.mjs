@@ -24,7 +24,7 @@ const sel = (id, lab, l, v) => `<select id="${id}" aria-label="${lab}">${l.map((
 for (const k of keys) {
   const x = data[k], i = C.ISO[k], g = i.g, kids = Object.keys(C.WITH[k] || {}), hl = `${n(i.t, 4)} ${UN[i.u]}`;
   const mass = k.split("-")[1], sym = k.split("-")[0];
-  const title = `${k} Calculator: Decay${g ? ", Dose Rate and Lead Shielding" : " and Half-life"} | Aegis`;
+  const title = `${x.name} (${k}) Information: Half-life${g ? ", Dose Rate, Shielding" : " and Decay"} | Aegis`;
   const desc = `${x.name} (${k}) half-life is ${hl}. Free decay calculator${g ? ", gamma constant, dose rate and lead half-value layers" : ", decay table and handling notes"}.`;
   const facts = [["Half-life", hl], ["Ten half-lives", (() => { let t = i.t * 10, u = i.u; if (u === "min" && t >= 120) { t /= 60; u = "h"; } if (u === "h" && t >= 72) { t /= 24; u = "d"; } if (u === "d" && t >= 730) { t /= 365.25; u = "y"; } return `${n(t)} ${UN[u]}`; })()], ["Main use", x.use], ["Decay", sentence(k).replace("Decays to", "To")]];
   if (x.photons.length) facts.push(["Main photons", x.photons.slice(0, 4).map(([e, y]) => `${n(e, 4)} keV (${n(y)}%)`).join(", ")]);
@@ -58,7 +58,7 @@ ${header}
 <section class="hero short">
   <div class="wrap">
     <p class="crumb"><a href="/calculators/">Calculators</a></p>
-    <h1>${x.name} (${k}) calculator</h1>
+    <h1>${x.name} (${k}) information</h1>
     <p class="lead">Half-life: ${hl}. ${g ? "Correct for decay, estimate dose rate and find lead thickness." : "Correct for decay and see how fast it goes."}</p>
   </div>
 </section>
