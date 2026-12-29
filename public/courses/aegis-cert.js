@@ -27,7 +27,7 @@
     ".ac-brand{position:absolute;right:56px;top:34px;display:flex;align-items:center;gap:10px;text-align:left}" +
     ".ac-brand svg{width:52px;height:52px}.ac-brand b{display:block;font-size:20px;font-weight:900;letter-spacing:.02em;line-height:1}.ac-brand span{font-size:11px;letter-spacing:.18em;color:#5a5361;font-weight:700}" +
     ".ac-title{font-family:Georgia,'Times New Roman',serif;font-size:46px;font-weight:400;text-align:center;margin:46px 0 4px;letter-spacing:.01em}" +
-    ".ac-sub{text-align:center;font-family:Georgia,serif;font-size:21px;margin:0}" +
+    ".ac-sheet p,.ac-sheet div{max-width:none}.ac-sub{text-align:center;font-family:Georgia,serif;font-size:21px;margin:0}" +
     ".ac-name{text-align:center;font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:42px;color:#8a1f7a;margin:4px 0 0}" +
     ".ac-course{text-align:center;font-size:21px;font-weight:700;margin:8px auto 0;max-width:820px;line-height:1.25}" +
     ".ac-track{text-align:center;font-size:16px;color:#8a1f7a;font-weight:700;margin-top:4px}" +
@@ -123,7 +123,9 @@
       }
       var id = newId(o.courseId), when = new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
       var btn = this; btn.disabled = true; msg.className = "ac-msg"; msg.textContent = "Recording your completion…";
+      var held = "";
       var done = function (sent) {
+        if (held) { btn.disabled = false; msg.className = "ac-msg bad"; msg.textContent = held; return; }
         try { localStorage.setItem("aegisCert-" + o.courseId, JSON.stringify({ f: f, id: id, when: when, sent: sent, score: o.score })); } catch (e) {}
         show(f, id, when, sent);
       };
@@ -132,7 +134,10 @@
         if (!tok) return false;
         return fetch("/api/complete", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok },
           body: JSON.stringify({ course_id: o.courseId, version: o.version || "", certificate_id: id, full_name: f.name, email: f.email, employer: f.employer, hazmat_function: f.role, track: o.detail || "", score: o.score, total: o.total, materials: o.materials || "" })
-        }).then(function (x) { return x.ok; });
+        }).then(function (x) {
+          if (x.status === 422) return x.json().then(function (j) { held = j.error || "This certificate can't be issued yet."; return false; });
+          return x.ok;
+        });
       }).catch(function () { return false; });
       if (!configured()) { toAegis.then(done); return; }
       var toForm = fetch(C.endpoint, {

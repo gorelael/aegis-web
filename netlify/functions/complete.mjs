@@ -6,6 +6,10 @@ import { COURSES } from "./_courses.mjs";
 import { sendCertificateEmail } from "./_email.mjs";
 const s = (v, n) => String(v == null ? "" : v).slice(0, n);
 // Certificate course IDs (AEGIS-DOT-RAM, AEGIS-XR-GA-MED) map to catalog IDs (dot-ram, xr-ga-med).
+// Georgia requires at least six hours of operator instruction (Ga. Comp. R. & Regs. 111-8-90-.04(2)(a)2).
+// The course logs active time per module in course_progress; the exam (10) and certificate (11) don't count.
+const SIX_HOURS = new Set(["xr-ga-med", "xr-ga-dent", "xr-ga-vet"]);
+const loggedSeconds = (data) => Object.entries(data?.secs || {}).reduce((a, [k, v]) => a + (k === "10" || k === "11" ? 0 : Math.max(0, +v || 0)), 0);
 const keyOf = (certCourse) => String(certCourse || "").replace(/^AEGIS-/, "").toLowerCase();
 
 export default async (req) => {
@@ -27,6 +31,12 @@ export default async (req) => {
       .eq("user_id", user.id).eq("course_id", key).eq("status", "active").gt("access_until", new Date().toISOString()).limit(1);
     if (error) return json({ error: "Could not check your enrollment. Please try again." }, 500);
     if (!data || !data.length) return json({ error: "This account is not enrolled in that course." }, 403);
+  }
+  if (SIX_HOURS.has(key) && !isAdminEmail(user.email) && !isTesterEmail(user.email)) {
+    const { data: p, error: pErr } = await db.from("course_progress").select("data").eq("user_id", user.id).eq("course_id", key).maybeSingle();
+    if (pErr) return json({ error: "Could not check your logged time. Please try again." }, 500);
+    const secs = loggedSeconds(p?.data);
+    if (secs < 6 * 3600) return json({ error: `Your account shows ${Math.floor(secs / 3600)} h ${Math.floor((secs % 3600) / 60)} min of instruction. Georgia requires six hours. If you just finished, wait a minute and try again.` }, 422);
   }
   const { data: had, error: hadErr } = await db.from("course_completions").select("user_id").eq("certificate_id", b.certificate_id).maybeSingle();
   if (hadErr) return json({ error: hadErr.message }, 500);
