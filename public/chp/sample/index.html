@@ -101,6 +101,10 @@ table.dom{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}table
 details.note{margin-top:14px;background:#FFF8E1;border:1px solid #E5AC00;border-radius:10px;padding:10px 14px}details.note summary{font-weight:700;cursor:pointer;color:#0B2A4A}details.note p{margin:8px 0;font-size:15px}
 .report{margin-top:12px}.report textarea{width:100%;font:inherit;border:1px solid #C9D5E2;border-radius:8px;padding:8px;margin:6px 0}.report label{display:block;font-size:14px}.report button.b2{min-height:40px;padding:0 14px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
 </style>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/math.css">
+<script src="/assets/katex/katex.min.js"></script>
+<script src="/assets/math.js"></script>
 </head>
 <body>
 <header class="site">
@@ -221,6 +225,7 @@ let sb=null,session=null,state={};
 // The free sample page sets window.AEGIS_DEMO with 10 questions and a browser-only data store; the app is otherwise identical.
 const DEMO=window.AEGIS_DEMO||null,MIN_READY=DEMO?5:25,MIN_DOM=DEMO?0:25,MIN_WEAK=DEMO?1:5,FKEY=DEMO?BANK.key+"SampleF":BANK.key+"F",examLabel=e=>DEMO?"Sample":BANK.examWord+" "+e;
 const h=(tag,cls,txt)=>el(tag,cls,txt);
+const mm=(tag,cls,how,txt)=>{const e=h(tag,cls);e.append(AegisMath[how](txt==null?"":txt));return e};
 function clear(){root.innerHTML="";window.scrollTo({top:0})}
 function msg(text,err){const m=h("p","msg"+(err?" err":""),text);return m}
 async function api(path,method="POST",body){const r=await fetch(path,{method,headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Request failed");return j}
@@ -281,7 +286,7 @@ const WEIGHT=BANK.weight||{"1":25,"2":20,"3":20,"4":20,"5":15};
 const dayKey=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
 async function loadNotes(){if(state.notes)return;state.notes=new Map();try{const {data,error}=await sb.from(BANK.T.notes).select("topic,body,refs");if(!error)(data||[]).forEach(n=>state.notes.set(n.topic,n))}catch(e){}}
 function noteBlock(code){const n=state.notes&&state.notes.get(code);if(!n)return null;const d=h("details","note");const s=h("summary",null,"Concept note: "+subName(code));d.append(s);
-  String(n.body).split(/\n\s*\n/).forEach(p=>d.append(h("p",null,p.trim())));if((n.refs||[]).length){const r=h("p","refs","References: "+n.refs.join("; "));d.append(r)}return d}
+  String(n.body).split(/\n\s*\n/).forEach(p=>d.append(mm("p",null,"inline",p.trim())));if((n.refs||[]).length){const r=h("p","refs","References: "+n.refs.join("; "));d.append(r)}return d}
 function reportBlock(q){if(DEMO)return document.createComment("");const w=h("div","report");const b=h("button","link","Report a problem with this question");w.append(b);
   b.onclick=()=>{b.remove();const l=h("label",null,"What looks wrong? For example, the keyed answer, a calculation, a reference or the wording.");l.htmlFor="rp";const t=h("textarea");t.id="rp";t.rows=3;t.maxLength=2000;
     const go=h("button","b2","Send report");const out=h("span","fine");go.onclick=async()=>{const m=t.value.trim();if(m.length<3){out.textContent=" Please describe the problem.";return}go.disabled=true;
@@ -438,11 +443,11 @@ async function showQ(k){
   const back=h("button","link","← Question bank");back.onclick=()=>{if(R.mode==="exam"&&!confirm("Leave this exam? Your answers won't be saved."))return;clearInterval(state.tick);state.run=null;showDashboard()};root.append(back);
   const m=h("div","meta");m.append(h("span",null,`${R.mode==="exam"?"Timed exam":"Flashcards"} · Question ${k+1} of ${R.qs.length} · ${examLabel(q.exam)} #${q.seq}`),h("span",null,`${q.code} · ${q.topic} · ${q.diff}`));root.append(m);
   if(R.mode==="exam"){const c=h("div","clock",clockTxt(R.end-Date.now()));c.id="clock";root.append(c)}
-  root.append(h("p","qtext",q.q));const box=h("div","opts");root.append(box);
-  const btns=q.o.map((t,i)=>{const b=h("button","opt");b.type="button";b.textContent=L[i]+") "+t;box.append(b);return b});
+  root.append(mm("p","qtext","inline",q.q));const box=h("div","opts");root.append(box);
+  const btns=q.o.map((t,i)=>{const b=h("button","opt");b.type="button";b.append(L[i]+") ",AegisMath.short(t));box.append(b);return b});
   const nav=h("div","navrow");
-  const reveal=(choice)=>{btns.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("right");if(choice!=null&&i===choice&&choice!==q.a)b.classList.add("wrong");b.append(h("small",null,q.why[i]))});
-    const s=h("div","sol");s.append(h("h3",null,choice==null?`The answer is ${L[q.a]}.`:choice===q.a?"Correct.":`Not quite. The answer is ${L[q.a]}.`),h("div",null,q.ex));root.insertBefore(s,nav);
+  const reveal=(choice)=>{btns.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("right");if(choice!=null&&i===choice&&choice!==q.a)b.classList.add("wrong");b.append(mm("small",null,"inline",q.why[i]))});
+    const s=h("div","sol");s.append(h("h3",null,choice==null?`The answer is ${L[q.a]}.`:choice===q.a?"Correct.":`Not quite. The answer is ${L[q.a]}.`),mm("div",null,"block",q.ex));root.insertBefore(s,nav);
     if(q.vizp){const v=h("div","viz");root.insertBefore(v,nav);try{VIZ.g(v,q.vizp)}catch(e){v.remove()}}
     const r=h("div","refs");r.textContent="References: "+q.ref.join("; ");root.insertBefore(r,nav);const nb=noteBlock(q.code);if(nb)root.insertBefore(nb,nav);root.insertBefore(reportBlock(q),nav);if(show)show.remove()};
   let show=null;
@@ -483,9 +488,9 @@ async function submitExam(timeUp){
   const d=h("button","b2","Back to question bank");d.style.cssText="min-height:46px;padding:0 18px;border-radius:8px;font-weight:700;margin-left:8px";d.onclick=()=>{state.run=null;showDashboard()};root.append(rv,d)}
 function showReview(k){const R=state.run,q=state.full.get(R.qs[k].id);R.cur=k;clear();
   const back=h("button","link","← Question bank");back.onclick=()=>{state.run=null;showDashboard()};root.append(back);
-  root.append(h("div","meta",`Review · Question ${k+1} of ${R.qs.length} · ${examLabel(q.exam)} #${q.seq} · ${q.topic}`),h("p","qtext",q.q));const box=h("div","opts");root.append(box);
-  q.o.forEach((t,i)=>{const b=h("button","opt");b.disabled=true;b.textContent=L[i]+") "+t;if(i===q.a)b.classList.add("right");if(i===R.ans[k]&&i!==q.a)b.classList.add("wrong");b.append(h("small",null,q.why[i]));box.append(b)});
-  const s=h("div","sol");s.append(h("h3",null,R.ans[k]==null?`Not answered. The answer is ${L[q.a]}.`:R.ans[k]===q.a?"Correct.":`Your answer: ${L[R.ans[k]]}. The answer is ${L[q.a]}.`),h("div",null,q.ex));root.append(s);
+  root.append(h("div","meta",`Review · Question ${k+1} of ${R.qs.length} · ${examLabel(q.exam)} #${q.seq} · ${q.topic}`),mm("p","qtext","inline",q.q));const box=h("div","opts");root.append(box);
+  q.o.forEach((t,i)=>{const b=h("button","opt");b.disabled=true;b.append(L[i]+") ",AegisMath.short(t));if(i===q.a)b.classList.add("right");if(i===R.ans[k]&&i!==q.a)b.classList.add("wrong");b.append(mm("small",null,"inline",q.why[i]));box.append(b)});
+  const s=h("div","sol");s.append(h("h3",null,R.ans[k]==null?`Not answered. The answer is ${L[q.a]}.`:R.ans[k]===q.a?"Correct.":`Your answer: ${L[R.ans[k]]}. The answer is ${L[q.a]}.`),mm("div",null,"block",q.ex));root.append(s);
   if(q.vizp){const v=h("div","viz");root.append(v);try{VIZ.g(v,q.vizp)}catch(e){v.remove()}}
   const r=h("div","refs");r.textContent="References: "+q.ref.join("; ");root.append(r);const nb=noteBlock(q.code);if(nb)root.append(nb);root.append(reportBlock(q));
   const nav=h("div","navrow");const p=h("button","b2","Previous");p.disabled=k===0;p.onclick=()=>showReview(k-1);const n=h("button","b1","Next");n.disabled=k===R.qs.length-1;n.onclick=()=>showReview(k+1);

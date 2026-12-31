@@ -1,0 +1,8 @@
+.sol{white-space:normal}
+.m-sol p{margin:0 0 8px;line-height:1.55}.m-sol>:last-child{margin-bottom:0}
+.m-sol .m-lab{font-weight:600;margin:12px 0 2px;color:#0B2A4A}.m-sol>.m-lab:first-child{margin-top:0}
+.m-eq{margin:4px 0 12px;padding:4px 0;overflow-x:auto;overflow-y:hidden}
+.m-eq .katex-display{margin:0;text-align:left}.m-eq .katex-display>.katex{text-align:left;padding-left:0}
+.m-eq .katex{font-size:1.16em}.m-in{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;overflow-y:hidden}.m-in .katex{font-size:1.12em}
+.qtext sup,.qtext sub,.opt sup,.opt sub,.sol sup,.sol sub,details.note sup,details.note sub{font-size:.72em;line-height:0}
+.m-root{white-space:nowrap}.m-rad{border-top:1px solid currentColor;padding:0 1px}

@@ -52,6 +52,10 @@ td.num,th.num{text-align:right}
 .pill.y{background:#E6F6EE;color:var(--ok)}.pill.n{background:#EEF1F4;color:var(--mut)}
 .bar{height:8px;background:#E9EEF3;border-radius:4px;min-width:80px}.bar i{display:block;height:100%;background:var(--ok);border-radius:4px}
 </style>
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/math.css">
+<script src="/assets/katex/katex.min.js"></script>
+<script src="/assets/math.js"></script>
 </head>
 <body>
 <header><div class="in"><b>AEGIS <span>·</span> Question Review</b><span><a href="/admin/">Owner dashboard</a> <span id="who"></span></span></div></header>
@@ -104,9 +108,9 @@ async function openQ(i){cur=i;const x=view[i];root.innerHTML='<div class="panel"
   const q=d.q,v=d.v||x,reps=d.reports||[];
   root.innerHTML=`<div class="panel"><button class="btn2" id="back">← Back to list</button>
   <div class="meta" style="margin-top:14px"><span>Exam ${q.exam} · Question ${q.seq} · ${i+1} of ${view.length} in this list</span><span>${esc(q.code)} · ${esc(q.topic)} · ${esc(q.diff)} · ${esc(q.type)}</span></div>
-  <p class="qtext">${esc(q.q)}</p>
-  ${q.o.map((t,k)=>`<div class="opt${k===q.a?" right":""}"><b>${L[k]})</b> ${esc(t)}${k===q.a?' <span class="pill y">Keyed answer</span>':''}<small>${esc(q.why[k]||"")}</small></div>`).join("")}
-  <div class="sol"><b>Worked solution</b>\n${esc(q.ex)}</div>
+  <p class="qtext" data-m="inline">${esc(q.q)}</p>
+  ${q.o.map((t,k)=>`<div class="opt${k===q.a?" right":""}"><b>${L[k]})</b> <span data-m="short">${esc(t)}</span>${k===q.a?' <span class="pill y">Keyed answer</span>':''}<small data-m="inline">${esc(q.why[k]||"")}</small></div>`).join("")}
+  <div class="sol"><b>Worked solution</b><div data-m="block" style="margin-top:6px">${esc(q.ex)}</div></div>
   ${q.vizp?'<p class="sub" style="margin-top:8px">This question also shows a visual in the study app.</p>':''}
   <div class="refs"><b>References</b><ul>${(q.ref||[]).map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>
   ${reps.length?`<div class="sol" style="background:#FCEBEA"><b>Problem reports from learners</b>${reps.map(r=>`<div style="margin-top:8px"><span class="pill ${r.resolved?"y":"n"}">${r.resolved?"Resolved":"Open"}</span> ${new Date(r.created_at).toLocaleDateString()}: ${esc(r.message)} <button class="btn2" style="min-height:30px;padding:0 10px" data-rid="${r.id}" data-res="${r.resolved?0:1}">${r.resolved?"Reopen":"Mark resolved"}</button></div>`).join("")}</div>`:""}
@@ -115,6 +119,7 @@ async function openQ(i){cur=i;const x=view[i];root.innerHTML='<div class="panel"
   <div class="row"><button class="btn2" id="prev"${i===0?" disabled":""}>Previous</button><button class="btn" id="save">Save</button><button class="btn" id="saveNext"${i===view.length-1?" disabled":""}>Save and next</button><span id="sv"></span></div>
   ${v.updated_at?`<p class="sub" style="margin-top:10px">Last saved ${new Date(v.updated_at).toLocaleString()}${v.updated_by?" by "+esc(v.updated_by):""}</p>`:""}
   <div class="strip">${view.map((y,k)=>`<button type="button" data-i="${k}" class="${done(y)?"all":some(y)?"part":""}${y.reports?" rep":""}${k===i?" cur":""}">${y.seq}</button>`).join("")}</div></div>`;
+  AegisMath.hydrate(root);
   document.querySelectorAll(".checks input").forEach(c=>c.onchange=()=>c.parentElement.classList.toggle("on",c.checked));
   document.querySelectorAll("[data-rid]").forEach(b=>b.onclick=async()=>{try{await api("/api/vet",{method:"POST",body:JSON.stringify({action:"resolve",report_id:b.dataset.rid,resolved:b.dataset.res==="1"})});x.reports=Math.max(0,(x.reports||0)+(b.dataset.res==="1"?-1:1));openQ(i)}catch(e){alert(e.message)}});
   document.getElementById("back").onclick=drawList;
