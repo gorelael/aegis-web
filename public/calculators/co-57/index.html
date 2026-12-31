@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/calculators/calc.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://aegishealthphysics.com/calculators/"},{"@type":"ListItem","position":2,"name":"Co-57","item":"https://aegishealthphysics.com/calculators/co-57/"}]}</script>
 </head>
@@ -25,14 +26,13 @@
 <section class="hero short">
   <div class="wrap">
     <p class="crumb"><a href="/calculators/">Calculators</a></p>
-    <h1>Cobalt-57 (Co-57) information</h1>
-    <p class="lead">Half-life: 271.7 days. Correct for decay, estimate dose rate and find lead thickness.</p>
+    <h1>Cobalt-57 (Co-57)</h1>
   </div>
 </section>
 <main><div class="wrap">
 <section class="calc" id="decay">
   <h2>Co-57 Decay</h2>
-  <div class="box"><form id="dForm"><div class="f"><label for="dA">Starting activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="90"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
+  <div class="box"><form id="dForm"><div class="f"><label for="dA">Initial activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="90"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
   <p class="note">Physical decay only.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Assay every dose in your dose calibrator before you give it.<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup> Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
 </section>
 <section class="calc" id="dose-rate">
@@ -43,7 +43,7 @@
 <section class="calc" id="about">
   <h2>About Co-57</h2>
   <div class="about"><p>Co-57 sheet sources are used to check gamma camera uniformity.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></p><p>Its 122 keV gamma sits close to technetium's 140 keV.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> New sheet sources can contain small amounts of Co-56 and Co-58, which can degrade uniformity images.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></p></div>
-  <dl class="facts"><div><dt>Half-life</dt><dd>271.7 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>7.44 years</dd></div><div><dt>Main use</dt><dd>Quality control sources<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></dd></div><div><dt>Decay</dt><dd>To Fe-57 by electron capture<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>122 keV (85.6%), 136 keV (10.7%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>0.563 R·cm²/mCi·h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.0563 mR/h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
+  <dl class="facts"><div><dt>Half-life</dt><dd>271.7 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>7.44 years</dd></div><div><dt>Main use</dt><dd>Quality control sources<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></dd></div><div><dt>Decay</dt><dd>To Fe-57 by electron capture<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>122 keV (85.6%), 136 keV (10.7%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>0.563 R·cm<sup>2</sup>/(mCi·h)<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.0563 mR/h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
 </section>
 <section class="calc data" id="tables">
   <h2>Co-57 Tables</h2>
@@ -64,6 +64,9 @@
 </section>
 </div></main>
 <script src="/calculators/calc.js"></script>
+<script src="/assets/katex/katex.min.js"></script>
+<script src="/assets/math.js"></script>
+<script src="/calculators/work.js"></script>
 <script src="/calculators/isotope.js"></script>
 <footer class="site" id="contact">
   <div class="wrap">

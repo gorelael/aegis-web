@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/calculators/calc.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://aegishealthphysics.com/calculators/"},{"@type":"ListItem","position":2,"name":"Ga-67","item":"https://aegishealthphysics.com/calculators/ga-67/"}]}</script>
 </head>
@@ -25,14 +26,13 @@
 <section class="hero short">
   <div class="wrap">
     <p class="crumb"><a href="/calculators/">Calculators</a></p>
-    <h1>Gallium-67 (Ga-67) information</h1>
-    <p class="lead">Half-life: 3.261 days. Correct for decay, estimate dose rate and find lead thickness.</p>
+    <h1>Gallium-67 (Ga-67)</h1>
   </div>
 </section>
 <main><div class="wrap">
 <section class="calc" id="decay">
   <h2>Ga-67 Decay</h2>
-  <div class="box"><form id="dForm"><div class="f"><label for="dA">Starting activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="7"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
+  <div class="box"><form id="dForm"><div class="f"><label for="dA">Initial activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="7"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
   <p class="note">Physical decay only.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Assay every dose in your dose calibrator before you give it.<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup> Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
 </section>
 <section class="calc" id="dose-rate">
@@ -43,7 +43,7 @@
 <section class="calc" id="about">
   <h2>About Ga-67</h2>
   <div class="about"><p>Ga-67 is used to image infection and lymphoma.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></p><p>It emits gammas from 93 to 394 keV. The low-energy ones stop early, and the higher-energy ones decide how much lead you need.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a>,<a href="#ref-3" aria-label="Reference 3">3</a></sup></p></div>
-  <dl class="facts"><div><dt>Half-life</dt><dd>3.261 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>32.6 days</dd></div><div><dt>Main use</dt><dd>Nuclear medicine imaging<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></dd></div><div><dt>Decay</dt><dd>To Zn-67 by electron capture<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>93.2 keV (42.4%), 185 keV (21.2%), 300 keV (16.8%), 394 keV (4.7%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>0.803 R·cm²/mCi·h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.0803 mR/h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
+  <dl class="facts"><div><dt>Half-life</dt><dd>3.261 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>32.6 days</dd></div><div><dt>Main use</dt><dd>Nuclear medicine imaging<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></dd></div><div><dt>Decay</dt><dd>To Zn-67 by electron capture<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>93.2 keV (42.4%), 185 keV (21.2%), 300 keV (16.8%), 394 keV (4.7%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>0.803 R·cm<sup>2</sup>/(mCi·h)<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.0803 mR/h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
 </section>
 <section class="calc data" id="tables">
   <h2>Ga-67 Tables</h2>
@@ -64,6 +64,9 @@
 </section>
 </div></main>
 <script src="/calculators/calc.js"></script>
+<script src="/assets/katex/katex.min.js"></script>
+<script src="/assets/math.js"></script>
+<script src="/calculators/work.js"></script>
 <script src="/calculators/isotope.js"></script>
 <footer class="site" id="contact">
   <div class="wrap">

@@ -1,5 +1,5 @@
 (function(){
-  const C=window.CALC,$=id=>document.getElementById(id);
+  const C=window.CALC,W=window.WORK,$=id=>document.getElementById(id);
   const opt=(sel,list,v)=>{sel.innerHTML="";list.forEach(x=>{const o=document.createElement("option");[o.value,o.textContent]=Array.isArray(x)?x:[x,x];sel.append(o)});if(v)sel.value=v};
   const fmt=(v,d=4)=>{if(!isFinite(v))return "–";if(v===0)return "0";const a=Math.abs(v);
     if(a<1e-4||a>=1e7){const [m,e]=v.toExponential(d-1).split("e");return (+m)+" × 10"+String(+e).replace(/./g,c=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[c]||"⁻")}
@@ -7,8 +7,8 @@
   const dur=s=>{const a=Math.abs(s);const [n,u]=a<120?[a,"seconds"]:a<7200?[a/60,"minutes"]:a<172800?[a/3600,"hours"]:a<2*31557600?[a/86400,"days"]:[a/31557600,"years"];return fmt(n,3)+" "+u};
   const pos=id=>{const e=$(id),v=e.value.trim()===""?NaN:+e.value,ok=isFinite(v)&&v>0;e.setAttribute("aria-invalid",ok?"false":"true");return ok?v:NaN};
   const nonneg=id=>{const e=$(id),v=e.value.trim()===""?NaN:+e.value,ok=isFinite(v)&&v>=0;e.setAttribute("aria-invalid",ok?"false":"true");return ok?v:NaN};
-  const out=(id,big,...lines)=>{const o=$(id);o.innerHTML="";const b=document.createElement("p");b.className="big";b.textContent=big;o.append(b);lines.filter(Boolean).forEach(t=>{const p=document.createElement("p");p.textContent=t;o.append(p)})};
-  const need=(id,t)=>{const o=$(id);o.innerHTML="";const p=document.createElement("p");p.className="need";p.textContent=t||"Enter a number greater than zero in each box.";o.append(p)};
+  const out=(id,big,...lines)=>{const o=$(id);o.innerHTML="";const b=document.createElement("p");b.className="big";b.append(AegisMath.inline(big));o.append(b);lines.filter(Boolean).forEach(t=>{const p=document.createElement("p");p.append(AegisMath.inline(t));o.append(p)})};
+  const need=(id,t)=>{const o=$(id);o.innerHTML="";const p=document.createElement("p");p.className="need";p.textContent=t||"Enter a number greater than zero in each box.";o.append(p);W.show(id,null)};
   const show=(id,on)=>{$(id).hidden=!on};
   const bind=(form,fn)=>{const f=$(form);f.addEventListener("input",fn);f.addEventListener("change",fn);f.addEventListener("submit",e=>e.preventDefault());fn()};
 
@@ -29,45 +29,49 @@
     const k=C.find($(box).value);$(box).setAttribute("aria-invalid",k||!$(box).value?"false":"true");if(!k)need(out,$(box).value.trim()?"That isotope isn't in the list. Try a form like Lu-177.":"Type an isotope, such as Lu-177.");return k}
   const ACT=["mCi","µCi","Ci","MBq","GBq","kBq","Bq"],RATE=["mR/h","mrem/h","µSv/h","mSv/h","R/h"],LEN=["cm","m","in","ft"];
 
-  // Decay correction
-  isoList($("dcIso"),decayList,label,"Tc-99m",["find","Find any isotope…"]);opt($("dcU"),ACT,"mCi");
+  // Radioactive decay: one tool, four things to solve for
+  const TU=[["s","seconds"],["min","minutes"],["h","hours"],["d","days"],["y","years"]];
+  isoList($("dkIso"),decayList,label,"Tc-99m",["find","Find any isotope…"]);{const o=document.createElement("option");o.value="custom";o.textContent="Enter my own half-life";$("dkIso").prepend(o)}
+  opt($("dkU"),ACT,"mCi");opt($("dkTU"),TU,"h");opt($("dkCU"),TU,"d");
   const p2=n=>String(n).padStart(2,"0"),n=new Date(),day=n.getFullYear()+"-"+p2(n.getMonth()+1)+"-"+p2(n.getDate());
-  $("dcT0").value=day+"T07:00";$("dcT1").value=day+"T09:30";
-  bind("dcForm",()=>{
-    const iso=chosen("dcIso","dcFindRow","dcFind","dcOut");const want=$("dcMode").value==="back";
-    $("dcALab").textContent=want?"Activity needed at the second time":"Activity at the first time";
-    $("dcT0Lab").textContent=want?"First time (when you draw it up)":"First time (calibration or assay)";
-    $("dcT1Lab").textContent=want?"Second time (when you give it)":"Second time (when you want the activity)";
-    if(!iso)return;const a=pos("dcA"),t0=new Date($("dcT0").value),t1=new Date($("dcT1").value),dt=(t1-t0)/1000;
-    if(isNaN(a)||isNaN(dt))return need("dcOut","Enter an activity and both times.");
-    if(want&&dt<0)return need("dcOut","The second time is before the first time. Check the dates.");
-    const th=C.halfLifeSec(iso),f=C.decay(1,dt,th),u=$("dcU").value,r=want?a/f:a*f;
-    if(!isFinite(r)||r===0)return need("dcOut","Those times are too many half-lives apart to give a useful answer. Check the dates.");
-    out("dcOut",fmt(r)+" "+u,want?iso+" needed at the first time":iso+" at the second time",
-      "Time between: "+dur(dt)+(dt<0?", counting back to before calibration":"")+" ("+fmt(Math.abs(dt)/th,3)+" half-lives)","Decay factor: "+fmt(f));
-  });
-
-  // Half-life
-  isoList($("hlIso"),decayList,label,"I-131",["find","Find any isotope…"]);{const o=document.createElement("option");o.value="custom";o.textContent="Enter my own half-life";$("hlIso").prepend(o)};opt($("hlAU"),ACT,"mCi");
-  opt($("hlTU"),[["min","minutes"],["h","hours"],["d","days"],["y","years"]],"d");opt($("hlCU"),[["s","seconds"],["min","minutes"],["h","hours"],["d","days"],["y","years"]],"d");
-  bind("hlForm",()=>{
-    const cu=$("hlIso").value==="custom",back=$("hlMode").value==="time";show("hlCustom",cu);show("hlTRow",!back);show("hlBRow",back);
-    const iso=cu?null:chosen("hlIso","hlFindRow","hlFind","hlOut");if(cu)show("hlFindRow",false);else if(!iso)return;
-    const u=$("hlAU").value;$("hlBU").textContent=u;
-    const th=cu?pos("hlC")*C.TIME[$("hlCU").value]:C.halfLifeSec(iso),a=pos("hlA");
-    if(back){const b=pos("hlB");if(isNaN(th+a+b))return need("hlOut");
-      if(b>=a)return need("hlOut","The target needs to be lower than the starting activity.");
-      const t=C.timeTo(a,b,th);return out("hlOut",dur(t),"to go from "+fmt(a)+" to "+fmt(b)+" "+u,"That is "+fmt(t/th,3)+" half-lives.")}
-    const t=nonneg("hlT")*C.TIME[$("hlTU").value];if(isNaN(th+a+t))return need("hlOut");
-    const r=C.decay(a,t,th);out("hlOut",fmt(r)+" "+u,"remaining, "+fmt(100*r/a,3)+"% of the start",fmt(t/th,3)+" half-lives have passed. Ten half-lives is "+dur(10*th)+"."+(iso?" "+iso+" half-life: "+C.ISO[iso].t.toLocaleString("en-US",{maximumSignificantDigits:4})+" "+C.ISO[iso].u+".":""));
+  $("dkT0").value=day+"T07:00";$("dkT1").value=day+"T09:30";
+  const unitFor=t=>{const a=Math.abs(t);return a<120?"s":a<7200?"min":a<172800?"h":a<2*31557600?"d":"y"};
+  bind("dkForm",()=>{
+    const m=$("dkMode").value,clock=$("dkBy").value==="clock",cu=$("dkIso").value==="custom",half=m==="half",time=m==="time",u=$("dkU").value;
+    show("dkIsoRow",!half);show("dkCRow",cu&&!half);show("dkFindRow",false);show("dkBRow",half||time);show("dkByRow",!time);show("dkT0Row",clock&&!time);show("dkT1Row",clock&&!time);show("dkTRow",!clock&&!time);
+    $("dkBU").textContent=u;
+    $("dkALab").textContent=m==="before"?"Desired activity":"Initial activity";
+    $("dkBLab").textContent=half?"Final activity":"Desired activity";
+    $("dkT0Lab").textContent="Initial time";$("dkT1Lab").textContent=m==="before"?"Desired time":"Final time";
+    let iso=null,th;
+    if(!half){if(cu)th=pos("dkC")*C.TIME[$("dkCU").value];else{iso=chosen("dkIso","dkFindRow","dkFind","dkOut");if(!iso)return;th=C.halfLifeSec(iso)}}
+    const a=pos("dkA"),tu=half?null:iso?C.ISO[iso].u:$("dkCU").value,hl=iso?iso+" half-life: "+C.ISO[iso].t.toLocaleString("en-US",{maximumSignificantDigits:4})+" "+C.ISO[iso].u:"";
+    if(time){const b=pos("dkB");if(isNaN(th+a+b))return need("dkOut");
+      if(b>=a)return need("dkOut","The desired activity needs to be lower than the initial activity.");
+      const t=C.timeTo(a,b,th);out("dkOut",dur(t),"to go from "+fmt(a)+" to "+fmt(b)+" "+u,"That is "+fmt(t/th,3)+" half-lives.",hl);return W.show("dkOut",W.time(a,b,u,t,th,tu))}
+    const t=clock?(new Date($("dkT1").value)-new Date($("dkT0").value))/1000:nonneg("dkT")*C.TIME[$("dkTU").value];
+    if(isNaN(a)||isNaN(t)||(!half&&isNaN(th)))return need("dkOut",clock?"Enter an activity and both times.":"Enter a number in each box.");
+    if(half){const b=pos("dkB");if(isNaN(b))return need("dkOut");
+      if(b>=a)return need("dkOut","The final activity needs to be lower than the initial activity.");
+      if(t<=0)return need("dkOut",clock?"The final time needs to be after the initial time.":"Enter how much time passed between the readings.");
+      const x=t/Math.log2(a/b);out("dkOut",dur(x),"half-life, from "+fmt(a)+" to "+fmt(b)+" "+u+" in "+dur(t),"Subtract background from both readings first.");return W.show("dkOut",W.half(a,b,u,t,x,unitFor(x)))}
+    if(m==="before"&&t<0)return need("dkOut","The desired time is before the initial time. Check the times.");
+    const f=C.decay(1,t,th),r=m==="before"?a/f:a*f;
+    if(!isFinite(r)||r===0)return need("dkOut","Those times are too many half-lives apart to give a useful answer. Check them.");
+    const passed=fmt(Math.abs(t)/th,3)+" half-lives";
+    if(m==="before")out("dkOut",fmt(r)+" "+u,(iso?iso+" ":"")+"needed "+dur(t)+" ahead","That is "+passed+".",hl);
+    else out("dkOut",fmt(r)+" "+u,(iso?iso+" ":"")+(t<0?dur(t).replace("-","")+" earlier":"after "+dur(t))+", "+fmt(100*f,3)+"% of the start","That is "+passed+".",hl);
+    W.show("dkOut",W[m](a,u,t,th,tu,r));
   });
 
   // Dose rate
-  isoList($("drIso"),C.RATE,plus,"F-18");opt($("drU"),ACT,"mCi");opt($("drDU"),LEN,"m");
+  isoList($("drIso"),C.RATE,plus,"F-18");opt($("drU"),ACT,"mCi");opt($("drDU"),LEN,"m");opt($("drLU"),LEN,"m");
   bind("drForm",()=>{
-    const a=pos("drA"),d=pos("drD");if(isNaN(a+d))return need("drOut");
-    const k=$("drIso").value,mci=a*C.UNITS.activity.u[$("drU").value]/3.7e7,r=C.exposureRate(k,mci,d*C.LEN[$("drDU").value]);
-    out("drOut",fmt(r,3)+" mR/h","About "+fmt(r,3)+" mrem/h or "+fmt(r*10,3)+" µSv/h, taking 1 R as 1 rem","Gamma constant for "+k+": "+fmt(C.gamma(k),3)+" R·cm²/mCi·h",C.WITH[k]&&"Includes "+Object.keys(C.WITH[k]).join(", ")+" in equilibrium. Freshly purified "+k+" reads lower until they grow in.");
+    const g=$("drG").value,pt=g==="point";show("drLRow",!pt);$("drLLab").textContent=g==="disc"?"Radius of the puddle":"Length of the line";
+    const a=pos("drA"),d=pos("drD")*C.LEN[$("drDU").value],x=pt?1:pos("drL")*C.LEN[$("drLU").value];if(isNaN(a+d+x))return need("drOut");
+    const k=$("drIso").value,mci=a*C.UNITS.activity.u[$("drU").value]/3.7e7,G=C.gamma(k),r=g==="line"?C.lineRate(k,mci,x,d):g==="disc"?C.discRate(k,mci,x,d):C.exposureRate(k,mci,d);
+    out("drOut",fmt(r,3)+" mR/h","About "+fmt(r,3)+" mrem/h or "+fmt(r*10,3)+" µSv/h, taking 1 R as 1 rem",!pt&&"As a point source, it would be "+fmt(C.exposureRate(k,mci,d),3)+" mR/h.",C.WITH[k]&&"Includes "+Object.keys(C.WITH[k]).join(", ")+" in equilibrium. Freshly purified "+k+" reads lower until they grow in.");
+    W.show("drOut",W[g](G,mci,d,r,x));
   });
 
   // Inverse square
@@ -76,9 +80,9 @@
     const back=$("isMode").value==="dist",u=$("isU").value;show("isD2Row",!back);show("isR2Row",back);$("isR2U").textContent=u;
     const r=pos("isR"),d1=pos("isD1")*C.LEN[$("isD1U").value];
     if(back){const t=pos("isR2");if(isNaN(r+d1+t))return need("isOut");const d=C.distFor(r,d1,t);
-      return out("isOut",fmt(d/100,3)+" m",fmt(d/30.48,3)+" ft, or "+fmt(d,3)+" cm, from the source")}
+      out("isOut",fmt(d/100,3)+" m",fmt(d/30.48,3)+" ft, or "+fmt(d,3)+" cm, from the source");return W.show("isOut",W.invD(r,d1,t,u,d))}
     const d2=pos("isD2")*C.LEN[$("isD2U").value];if(isNaN(r+d1+d2))return need("isOut");
-    const x=C.rateAt(r,d1,d2);out("isOut",fmt(x,3)+" "+u,fmt(100*x/r,3)+"% of the measured rate");
+    const x=C.rateAt(r,d1,d2);out("isOut",fmt(x,3)+" "+u,fmt(100*x/r,3)+"% of the measured rate");W.show("isOut",W.inv(r,d1,d2,u,x));
   });
 
   // Shielding
@@ -95,11 +99,11 @@
       if(t>=r)return need("shOut","The target needs to be lower than the unshielded rate.");
       const x=cu?hv*Math.log2(r/t):C.thickness(k,mat,t/r);
       if(x===null)return need("shOut","That is more than a 1,000-fold reduction, which is past the published data. Have a qualified expert work this one out.");
-      return out("shOut",len(x)+" of "+name,"to go from "+fmt(r)+" to "+fmt(t)+" "+u,"That is "+fmt(x/2.54,3)+" inches.")}
+      out("shOut",len(x)+" of "+name,"to go from "+fmt(r)+" to "+fmt(t)+" "+u,"That is "+fmt(x/2.54,3)+" inches.",!cu&&"The math shows the transmission you need. The thickness comes from the published layers.");return W.show("shOut",cu?W.hvlX(r,t,hv,u,x):W.transX(r,t,u))}
     const x=nonneg("shX")*C.LEN[$("shXU").value];if(isNaN(r+x+hv))return need("shOut");
     const T=cu?Math.pow(2,-x/hv):C.transmission(k,mat,x);
     if(T===null)return need("shOut","That is thicker than the published data covers (0.1% transmission). The rate behind it would be below "+fmt(r/1000,3)+" "+u+".");
-    out("shOut",fmt(r*T,3)+" "+u,"behind the shield. "+fmt(100*T,3)+"% gets through.");
+    out("shOut",fmt(r*T,3)+" "+u,"behind the shield. "+fmt(100*T,3)+"% gets through.",!cu&&"Transmission comes from the published layers.");W.show("shOut",cu?W.hvl(r,x,hv,u,r*T):W.trans(r,T,u,r*T));
   });
 
   // Units
@@ -108,14 +112,18 @@
   bind("prForm",()=>{
     const k=$("prIso").value,io=k==="I-131",model=io?$("prModel").value:"basic";show("prModelRow",io);show("prTRow",model==="basic");
     const a=pos("prA"),n=pos("prN"),e=$("prT"),blank=!e.value.trim(),Tp=C.halfLifeSec(k)/86400,te=blank||model!=="basic"?0:+e.value;
-    const bad=te!==0&&!(te>0&&te<=Tp*1.0001)||(!blank&&model==="basic"&&!(te>0)),whole=Number.isInteger(n);
+    const long=te>Tp*1.01,bad=te!==0&&!(te>0)||(!blank&&model==="basic"&&!(te>0))||long,whole=Number.isInteger(n);
     e.setAttribute("aria-invalid",bad);if(!isNaN(n))$("prN").setAttribute("aria-invalid",!whole);
     const tb=$("prRows");tb.innerHTML="";
-    if(bad)return need("prOut","Effective half-life has to be more than zero and no longer than the physical half-life, "+fmt(Tp,3)+" days.");
-    if(isNaN(a+n)||!whole)return need("prOut","Enter an activity, and a whole number of doses.");
-    const r=C.release(k,a*C.UNITS.activity.u[$("prU").value]/3.7e7,n,model,te),rem=v=>v<1?fmt(v*1e3,3)+" mrem":fmt(v,3)+" rem";
-    const big=r.now>.5?"Over the limit by this estimate":r.now>.1?"Can meet the rule, with instructions":"Meets the rule by this estimate";
-    out("prOut",big,"Current rule: about "+rem(r.now)+" ("+fmt(r.now*10,3)+" mSv) to someone else, from one dose.",r.now>.5?"Release needs a patient-specific calculation or a measured dose rate that meets the rule.":r.now>.1?"Above 100 mrem, the rule requires instructions on limiting dose to others.":"At or below 100 mrem, this estimate doesn't trigger the instruction requirement.");
+    if(bad)return need("prOut",long?"The effective half-life can't be longer than the physical half-life, "+fmt(Tp,3)+" days. Leave the box empty to use the physical one.":"Enter an effective half-life above zero, or leave the box empty to use the physical one.");
+    if(isNaN(a))return need("prOut","Enter the activity for one dose.");
+    if(isNaN(n)||!whole)return need("prOut","Enter a whole number of doses, 1 or more.");
+    const mci=a*C.UNITS.activity.u[$("prU").value]/3.7e7,T=Math.min(te||Tp,Tp),r=C.release(k,mci,n,model,te?T:0),rem=v=>v<1?fmt(v*1e3,3)+" mrem":fmt(v,3)+" rem";
+    const says=v=>v>.5?"over the 500 mrem limit":v>.1?"under the 500 mrem limit, with written instructions required":"under the 500 mrem limit";
+    out("prOut",rem(r.now),"Today's rule: dose to another person from one dose. That is "+says(r.now)+".",
+      (n>1?"Proposed rule, all "+n+" doses: ":"Proposed rule: ")+rem(r.other)+", "+says(r.other)+".",
+      r.now>.5?"To release this patient today, you need a patient-specific calculation or a measured dose rate that meets the rule.":null);
+    W.show("prOut",model==="basic"?W.release(C.gamma(k),mci,T,Tp>1?.25:1,r.now):null);
     [["Current rule, other people",r.now,"500 mrem",r.now>.5?"Over the limit":r.now>.1?"Can meet it, with instructions":"Meets it"],
      ["Proposed, other people",r.other,"500 mrem",r.other>.5?"Over the limit":r.other>.1?"Can meet it, with instructions":"Meets it"],
      ["Proposed, caregiver",r.care,"5 rem",r.care>5?"Over the limit":r.care>.5?"Can meet it, with consent and instructions":r.care>.1?"Can meet it, with instructions":"Meets it"]
@@ -154,6 +162,7 @@
   };
   bind("ucForm",convert);
   $("ucSwap").addEventListener("click",()=>{const a=$("ucU").value;$("ucU").value=$("ucT").value;$("ucT").value=a;convert()});
+
 
   // Data table
   C.RATE.slice().sort(byName).forEach(k=>{const i=C.ISO[k],tr=document.createElement("tr");[k,i.t.toLocaleString("en-US",{maximumSignificantDigits:4})+" "+i.u,i.g,C.WITH[k]?fmt(C.gamma(k),3):"–",...i.pb].forEach((t,n)=>{const c=document.createElement(n?"td":"th");if(!n)c.scope="row";c.textContent=t;tr.append(c)});$("isoRows").append(tr)});

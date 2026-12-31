@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/calculators/calc.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://aegishealthphysics.com/calculators/"},{"@type":"ListItem","position":2,"name":"Tl-201","item":"https://aegishealthphysics.com/calculators/tl-201/"}]}</script>
 </head>
@@ -25,14 +26,13 @@
 <section class="hero short">
   <div class="wrap">
     <p class="crumb"><a href="/calculators/">Calculators</a></p>
-    <h1>Thallium-201 (Tl-201) information</h1>
-    <p class="lead">Half-life: 3.038 days. Correct for decay, estimate dose rate and find lead thickness.</p>
+    <h1>Thallium-201 (Tl-201)</h1>
   </div>
 </section>
 <main><div class="wrap">
 <section class="calc" id="decay">
   <h2>Tl-201 Decay</h2>
-  <div class="box"><form id="dForm"><div class="f"><label for="dA">Starting activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="7"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
+  <div class="box"><form id="dForm"><div class="f"><label for="dA">Initial activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="7"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
   <p class="note">Physical decay only.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Assay every dose in your dose calibrator before you give it.<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup> Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
 </section>
 <section class="calc" id="dose-rate">
@@ -42,8 +42,8 @@
 </section>
 <section class="calc" id="about">
   <h2>About Tl-201</h2>
-  <div class="about"><p>Tl-201 is a cardiac perfusion tracer.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></p><p>Most of its photons are mercury x-rays between about 69 and 82 keV, not gammas.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Patients can set off security radiation alarms for much longer after Tl-201 than after Tc-99m heart scans.<sup class="ref"><a href="#ref-6" aria-label="Reference 6">6</a></sup></p></div>
-  <dl class="facts"><div><dt>Half-life</dt><dd>3.038 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>30.4 days</dd></div><div><dt>Main use</dt><dd>Nuclear medicine imaging<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></dd></div><div><dt>Decay</dt><dd>To Hg-201 by electron capture<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>70.3 keV (73.7%), 80.9 keV (19.8%), 167 keV (10.2%), 135 keV (2.6%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>0.45 R·cm²/mCi·h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.045 mR/h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
+  <div class="about"><p>Tl-201 is a cardiac perfusion tracer.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></p><p>Most of its photons are mercury x-rays between about 69 and 82 keV, not gammas.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Patients can set off security radiation alarms for much longer after Tl-201 than after Tc-99m heart scans.<sup class="ref"><a href="#ref-6" aria-label="Reference 6">6</a></sup></p><p><b>What's new, as of December 2026:</b> Curium brought Tl-201 back to the US market in July 2026 after it had been unavailable.<sup class="ref"><a href="#ref-7" aria-label="Reference 7">7</a></sup></p></div>
+  <dl class="facts"><div><dt>Half-life</dt><dd>3.038 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>30.4 days</dd></div><div><dt>Main use</dt><dd>Nuclear medicine imaging<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></dd></div><div><dt>Decay</dt><dd>To Hg-201 by electron capture<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>70.3 keV (73.7%), 80.9 keV (19.8%), 167 keV (10.2%), 135 keV (2.6%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>0.45 R·cm<sup>2</sup>/(mCi·h)<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.045 mR/h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
 </section>
 <section class="calc data" id="tables">
   <h2>Tl-201 Tables</h2>
@@ -55,7 +55,7 @@
 </section>
 <section class="calc data" id="references">
   <h2>References</h2>
-  <ol class="refs"><li id="ref-1">ICRP. Nuclear Decay Data for Dosimetric Calculations. ICRP Publication 107. Ann ICRP 38(3), 2008.</li><li id="ref-2"><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-35/subpart-C/section-35.63">10 CFR 35.63</a>, Determination of dosages of unsealed byproduct material for medical use.</li><li id="ref-3">Smith DS, Stabin MG. Exposure rate constants and lead shielding values for over 1,100 radionuclides. Health Phys 102(3):271-291, 2012. <a href="https://doi.org/10.1097/HP.0b013e318235153a">doi:10.1097/HP.0b013e318235153a</a></li><li id="ref-4">AAPM. <a href="https://aapm.confex.com/aapm/2025am/mediafile/Handout/Paper16605/2025%20NM%20Review%20Handout%20Graves.pdf">Nuclear Medicine Review Handout</a>. 2025 Annual Meeting.</li><li id="ref-5">World Nuclear Association. <a href="https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine">Radioisotopes in Medicine</a>. Updated October 23, 2026.</li><li id="ref-6">Dauer LT, Williamson MJ, St. Germain J, Strauss HW. <a href="https://scholars.mssm.edu/en/publications/tl-201-stress-tests-and-homeland-security-2/">Tl-201 stress tests and homeland security</a>.</li></ol>
+  <ol class="refs"><li id="ref-1">ICRP. Nuclear Decay Data for Dosimetric Calculations. ICRP Publication 107. Ann ICRP 38(3), 2008.</li><li id="ref-2"><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-35/subpart-C/section-35.63">10 CFR 35.63</a>, Determination of dosages of unsealed byproduct material for medical use.</li><li id="ref-3">Smith DS, Stabin MG. Exposure rate constants and lead shielding values for over 1,100 radionuclides. Health Phys 102(3):271-291, 2012. <a href="https://doi.org/10.1097/HP.0b013e318235153a">doi:10.1097/HP.0b013e318235153a</a></li><li id="ref-4">AAPM. <a href="https://aapm.confex.com/aapm/2025am/mediafile/Handout/Paper16605/2025%20NM%20Review%20Handout%20Graves.pdf">Nuclear Medicine Review Handout</a>. 2025 Annual Meeting.</li><li id="ref-5">World Nuclear Association. <a href="https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine">Radioisotopes in Medicine</a>. Updated October 23, 2026.</li><li id="ref-6">Dauer LT, Williamson MJ, St. Germain J, Strauss HW. <a href="https://scholars.mssm.edu/en/publications/tl-201-stress-tests-and-homeland-security-2/">Tl-201 stress tests and homeland security</a>.</li><li id="ref-7">Curium. <a href="https://www.curiumpharma.com/2026/07/27/thallous-chloride/">Immediate return of Thallous Chloride Tl 201 Injection in the U.S.</a>. July 27, 2026.</li></ol>
 </section>
 <section class="calc" id="more">
   <h2>Other Isotopes</h2>
@@ -64,6 +64,9 @@
 </section>
 </div></main>
 <script src="/calculators/calc.js"></script>
+<script src="/assets/katex/katex.min.js"></script>
+<script src="/assets/math.js"></script>
+<script src="/calculators/work.js"></script>
 <script src="/calculators/isotope.js"></script>
 <footer class="site" id="contact">
   <div class="wrap">

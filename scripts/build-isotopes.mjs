@@ -33,14 +33,14 @@ for (const k of keys) {
   const desc = `${x.name} (${k}) half-life is ${hl}. Free decay calculator${g ? ", gamma constant, dose rate and lead half-value layers" : ", decay table and handling notes"}.`;
   const facts = [["Half-life", hl], ["Ten half-lives", (() => { let t = i.t * 10, u = i.u; if (u === "min" && t >= 120) { t /= 60; u = "h"; } if (u === "h" && t >= 72) { t /= 24; u = "d"; } if (u === "d" && t >= 730) { t /= 365.25; u = "y"; } return `${n(t)} ${UN[u]}`; })()], ["Main use", x.use], ["Decay", sentence(k).replace("Decays to", "To")]];
   if (x.photons.length) facts.push(["Main photons", x.photons.slice(0, 4).map(([e, y]) => `${n(e, 4)} keV (${n(y)}%)`).join(", ")]);
-  if (g) facts.push(["Gamma constant", `${n(kids.length ? g : C.gamma(k))} R·cm²/mCi·h${kids.length ? ` alone, ${n(C.gamma(k))} with decay products` : ""}`]);
+  if (g) facts.push(["Gamma constant", `${n(kids.length ? g : C.gamma(k))} R·cm<sup>2</sup>/(mCi·h)${kids.length ? ` alone, ${n(C.gamma(k))} with decay products` : ""}`]);
   if (g) facts.push(["Unshielded rate, 1 mCi at 1 m", `${n(C.exposureRate(k, 1, 100))} mR/h${kids.length ? " with decay products" : ""}`]);
   const layers = g ? [["Half-value layer", .5], ["Quarter-value layer", .25], ["Tenth-value layer", .1], ["1% transmission", .01], ["0.1% transmission", .001]].map(([l, T]) => [l, C.thickness(k, "lead", T) * 10]) : [];
   const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Calculators", item: SITE + "/calculators/" }, { "@type": "ListItem", position: 2, name: k, item: SITE + url(k) }] };
   const near = keys.filter((o) => o !== k && data[o].use === x.use).concat(keys.filter((o) => o !== k && data[o].use !== x.use)).slice(0, 6);
   const tU = i.u === "y" ? "years" : UN[i.u], tDef = rows(k)[Math.min(4, rows(k).length - 1)][0];
   const nDecay = cite("icrp"), nAssay = cite("3563"), nRate = g ? cite("smith") : "";
-  const pA = refd(x.a), pB = refd(x.b);
+  const pA = refd(x.a), pB = refd(x.b), pN = x.n ? `<p><b>What's new, as of December 2026:</b> ${refd(x.n)}</p>` : "";
   const src = { "Half-life": "icrp", "Main use": x.ur, "Decay": "icrp", "Main photons": "icrp", "Gamma constant": "smith", "Unshielded rate, 1 mCi at 1 m": "smith" };
   const factRows = facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}${src[a] ? cite(src[a]) : ""}</dd></div>`).join("");
   const html = `<!doctype html>
@@ -58,6 +58,7 @@ for (const k of keys) {
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/calculators/calc.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
@@ -67,14 +68,13 @@ ${header}
 <section class="hero short">
   <div class="wrap">
     <p class="crumb"><a href="/calculators/">Calculators</a></p>
-    <h1>${x.name} (${k}) information</h1>
-    <p class="lead">Half-life: ${hl}. ${g ? "Correct for decay, estimate dose rate and find lead thickness." : "Correct for decay and see how fast it goes."}</p>
+    <h1>${x.name} (${k})</h1>
   </div>
 </section>
 <main><div class="wrap">
 <section class="calc" id="decay">
   <h2>${k} Decay</h2>
-  <div class="box"><form id="dForm">${f("dA", "Starting activity", 10, sel("dU", "Activity unit", ["mCi", "µCi", "Ci", "MBq", "GBq"], "mCi"))}${f("dT", "Time elapsed", tDef, sel("dTU", "Time unit", ["minutes", "hours", "days", "years"], tU))}</form><div class="res" id="dOut" role="status"></div></div>
+  <div class="box"><form id="dForm">${f("dA", "Initial activity", 10, sel("dU", "Activity unit", ["mCi", "µCi", "Ci", "MBq", "GBq"], "mCi"))}${f("dT", "Time elapsed", tDef, sel("dTU", "Time unit", ["minutes", "hours", "days", "years"], tU))}</form><div class="res" id="dOut" role="status"></div></div>
   <p class="note">Physical decay only.${nDecay} Assay every dose in your dose calibrator before you give it.${nAssay} Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
 </section>
 ${g ? `<section class="calc" id="dose-rate">
@@ -84,7 +84,7 @@ ${g ? `<section class="calc" id="dose-rate">
 </section>
 ` : ""}<section class="calc" id="about">
   <h2>About ${k}</h2>
-  <div class="about"><p>${pA}</p><p>${pB}</p></div>
+  <div class="about"><p>${pA}</p><p>${pB}</p>${pN}</div>
   <dl class="facts">${factRows}</dl>
 </section>
 <section class="calc data" id="tables">
@@ -106,6 +106,9 @@ ${g ? `<section class="calc" id="dose-rate">
 </section>
 </div></main>
 <script src="/calculators/calc.js"></script>
+<script src="/assets/katex/katex.min.js"></script>
+<script src="/assets/math.js"></script>
+<script src="/calculators/work.js"></script>
 <script src="/calculators/isotope.js"></script>
 ${footer}`;
   mkdirSync("public" + url(k), { recursive: true });
@@ -115,16 +118,16 @@ ${footer}`;
 // Links on the calculators page
 const groups = [...new Set(keys.map((k) => data[k].use))];
 const block = `<!-- isotopes:start (built by scripts/build-isotopes.mjs) -->
-<section class="calc" id="isotopes">
+<section class="calc" id="isotopes" data-g="iso">
   <h2>Isotope Pages</h2>
   <p class="intro">Half-life, decay table, gamma constant and lead layers for one isotope at a time.</p>
-  <details class="drop"><summary>Choose an isotope</summary><p class="isolinks">${[...keys].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((k) => `<a href="${url(k)}">${data[k].name} (${k})</a>`).join("")}</p></details>
+  <div class="isolist">${groups.map((g) => `<div><h3>${g}</h3>${keys.filter((k) => data[k].use === g).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((k) => `<a href="${url(k)}">${data[k].name} (${k})</a>`).join("")}</div>`).join("")}</div>
 </section>
 <!-- isotopes:end -->
 `;
 let m = main.replace(/<!-- isotopes:start[\s\S]*?<!-- isotopes:end -->\n/, "");
-m = m.replace('<section class="calc data" id="sources">', block + '<section class="calc data" id="sources">');
-if (!m.includes('<a href="#isotopes">')) m = m.replace('<a href="#units">Units</a>', '<a href="#units">Units</a><a href="#isotopes">Isotope pages</a>');
+m = m.replace('<section class="calc data" id="sources"', () => block + '<section class="calc data" id="sources"');
+if (!m.includes('href="#isotopes"')) m = m.replace('<a href="#units">Units</a>', '<a href="#units">Units</a><a href="#isotopes">Isotope pages</a>');
 writeFileSync("public/calculators/index.html", m);
 
 // Sitemap: every public page except admin, study apps and pages marked noindex

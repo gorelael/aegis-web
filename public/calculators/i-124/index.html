@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/calculators/calc.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://aegishealthphysics.com/calculators/"},{"@type":"ListItem","position":2,"name":"I-124","item":"https://aegishealthphysics.com/calculators/i-124/"}]}</script>
 </head>
@@ -25,14 +26,13 @@
 <section class="hero short">
   <div class="wrap">
     <p class="crumb"><a href="/calculators/">Calculators</a></p>
-    <h1>Iodine-124 (I-124) information</h1>
-    <p class="lead">Half-life: 4.176 days. Correct for decay, estimate dose rate and find lead thickness.</p>
+    <h1>Iodine-124 (I-124)</h1>
   </div>
 </section>
 <main><div class="wrap">
 <section class="calc" id="decay">
   <h2>I-124 Decay</h2>
-  <div class="box"><form id="dForm"><div class="f"><label for="dA">Starting activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="7"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
+  <div class="box"><form id="dForm"><div class="f"><label for="dA">Initial activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="7"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
   <p class="note">Physical decay only.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Assay every dose in your dose calibrator before you give it.<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup> Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
 </section>
 <section class="calc" id="dose-rate">
@@ -43,7 +43,7 @@
 <section class="calc" id="about">
   <h2>About I-124</h2>
   <div class="about"><p>I-124 is a positron emitter used in thyroid cancer PET and for dosimetry before I-131 therapy.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></p><p>It also emits 603 and 1,691 keV gammas, so it needs more lead than F-18.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a>,<a href="#ref-3" aria-label="Reference 3">3</a></sup> The NRC has a bioassay guide for work with radioiodine.<sup class="ref"><a href="#ref-5" aria-label="Reference 5">5</a></sup></p></div>
-  <dl class="facts"><div><dt>Half-life</dt><dd>4.176 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>41.8 days</dd></div><div><dt>Main use</dt><dd>PET imaging<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></dd></div><div><dt>Decay</dt><dd>To Te-124 by positron emission and electron capture<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>603 keV (63%), 27.4 keV (47.7%), 511 keV (46%), 1,690 keV (11.5%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>6.59 R·cm²/mCi·h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.659 mR/h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
+  <dl class="facts"><div><dt>Half-life</dt><dd>4.176 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>41.8 days</dd></div><div><dt>Main use</dt><dd>PET imaging<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></dd></div><div><dt>Decay</dt><dd>To Te-124 by positron emission and electron capture<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>603 keV (63%), 27.4 keV (47.7%), 511 keV (46%), 1,690 keV (11.5%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>6.59 R·cm<sup>2</sup>/(mCi·h)<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.659 mR/h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
 </section>
 <section class="calc data" id="tables">
   <h2>I-124 Tables</h2>
@@ -64,6 +64,9 @@
 </section>
 </div></main>
 <script src="/calculators/calc.js"></script>
+<script src="/assets/katex/katex.min.js"></script>
+<script src="/assets/math.js"></script>
+<script src="/calculators/work.js"></script>
 <script src="/calculators/isotope.js"></script>
 <footer class="site" id="contact">
   <div class="wrap">

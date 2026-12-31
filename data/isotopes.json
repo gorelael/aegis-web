@@ -17,7 +17,8 @@
     "β+ & EC"
    ]
   ],
-  "ur": "terranova"
+  "ur": "terranova",
+  "n": "F-18 now reaches the heart as well: flurpiridaz, a longer-lived cardiac perfusion tracer, got its own international guideline in 2025.[flurp]"
  },
  "Ga-68": {
   "name": "Gallium-68",
@@ -41,7 +42,8 @@
     "β+ & EC"
    ]
   ],
-  "ur": "terranova"
+  "ur": "terranova",
+  "n": "In June 2026, the FDA approved a generic Ga-68 PSMA-11, which adds another source for prostate cancer PET.[ga68gen]"
  },
  "Cu-64": {
   "name": "Copper-64",
@@ -66,7 +68,8 @@
     "β-"
    ]
   ],
-  "ur": "cu61,terranova"
+  "ur": "cu61,terranova",
+  "n": "A Cu-64 PSMA agent for prostate cancer PET received FDA fast track status in November 2026. It isn't approved yet.[cu64psma]"
  },
  "Zr-89": {
   "name": "Zirconium-89",
@@ -98,7 +101,8 @@
     "β+ & EC"
    ]
   ],
-  "ur": "terranova"
+  "ur": "terranova",
+  "n": "Zr-89 girentuximab, a PET agent for kidney cancer, went back to the FDA for review in December 2026. It isn't approved yet.[zircaix]"
  },
  "Rb-82": {
   "name": "Rubidium-82",
@@ -126,7 +130,8 @@
     "β+ & EC"
    ]
   ],
-  "ur": "terranova,wna"
+  "ur": "terranova,wna",
+  "n": "The 2026 cardiac PET guideline from ASNC and SNMMI is the first major update in a decade. It revises the advice on Rb-82 generator infusion.[asnc26]"
  },
  "N-13": {
   "name": "Nitrogen-13",
@@ -146,7 +151,8 @@
     "β+ & EC"
    ]
   ],
-  "ur": "terranova"
+  "ur": "terranova",
+  "n": "The 2026 cardiac PET guideline from ASNC and SNMMI adds updated standard and rapid protocols for N-13 ammonia.[asnc26]"
  },
  "C-11": {
   "name": "Carbon-11",
@@ -199,7 +205,8 @@
     "β-"
    ]
   ],
-  "ur": "wna,aapm25"
+  "ur": "wna,aapm25",
+  "n": "Technegas, a fine Tc-99m carbon aerosol for lung ventilation scans, is now being brought into US departments. A 2025 paper covers how to set it up.[technegas]"
  },
  "Mo-99": {
   "name": "Molybdenum-99",
@@ -240,12 +247,13 @@
     "β-"
    ]
   ],
-  "ur": "wna"
+  "ur": "wna",
+  "n": "US hospitals still depend heavily on Mo-99 made overseas, and two reactors down at once caused a shortage in 2024. In 2025 the Department of Energy announced more funding for a US plant in Wisconsin.[doemo]"
  },
  "In-111": {
   "name": "Indium-111",
   "use": "Nuclear medicine imaging",
-  "a": "In-111 is used to image infection with labeled white blood cells and to image neuroendocrine tumors.[aapm25,wna]",
+  "a": "In-111 is used to image infection with labeled white blood cells and, less often now, neuroendocrine tumors.[aapm25,wna]",
   "b": "Each of its two main gammas comes off in about 90% of decays or more.[icrp] The 23 to 26 keV x-rays stop almost at once in lead, while the 245 keV gamma sets the thickness you need.[icrp,smith]",
   "photons": [
    [
@@ -277,7 +285,8 @@
     "EC"
    ]
   ],
-  "ur": "aapm25,wna"
+  "ur": "aapm25,wna",
+  "n": "PET has largely replaced In-111 for neuroendocrine tumors. In one US analysis, In-111 pentetreotide was down to about 2% of use by 2023.[in111use]"
  },
  "I-123": {
   "name": "Iodine-123",
@@ -419,7 +428,8 @@
     "β-"
    ]
   ],
-  "ur": "wna,release"
+  "ur": "wna,release",
+  "n": "The 2025 American Thyroid Association guidelines are more selective about I-131 for low-risk thyroid cancer.[ata25,ata25nm]"
  },
  "Ga-67": {
   "name": "Gallium-67",
@@ -487,7 +497,8 @@
     "EC"
    ]
   ],
-  "ur": "aapm25,wna"
+  "ur": "aapm25,wna",
+  "n": "Curium brought Tl-201 back to the US market in July 2026 after it had been unavailable.[tl26]"
  },
  "Xe-133": {
   "name": "Xenon-133",
@@ -515,7 +526,8 @@
     "β-"
    ]
   ],
-  "ur": "aapm25,wna"
+  "ur": "aapm25,wna",
+  "n": "There are newer ways to image ventilation. Hyperpolarized Xe-129, which isn't radioactive, is approved for lung MRI,[xenoview] and Technegas uses Tc-99m.[technegas]"
  },
  "Co-57": {
   "name": "Cobalt-57",
@@ -571,7 +583,8 @@
     "β-"
    ]
   ],
-  "ur": "nrclu"
+  "ur": "nrclu",
+  "n": "On July 31, 2026, the FDA approved Lu-177 vipivotide tetraxetan (Pluvicto) for earlier, hormone-sensitive metastatic prostate cancer. Expect more therapy patients.[pluvicto]"
  },
  "Y-90": {
   "name": "Yttrium-90",
@@ -586,7 +599,8 @@
     "β-"
    ]
   ],
-  "ur": "wna"
+  "ur": "wna",
+  "n": "In July 2025, the FDA approved Y-90 resin microspheres for liver cancer that can't be removed by surgery. Doses there are planned for each patient.[y90fda]"
  },
  "Ra-223": {
   "name": "Radium-223",
@@ -622,7 +636,8 @@
     "α"
    ]
   ],
-  "ur": "wna,kim"
+  "ur": "wna,kim",
+  "n": "Final results of the PEACE-3 trial, reported in 2026, showed longer survival when Ra-223 was added to enzalutamide: a median of about 38 months instead of 33.[peace3]"
  },
  "Ac-225": {
   "name": "Actinium-225",
@@ -658,7 +673,8 @@
     "α"
    ]
   ],
-  "ur": "ac225,bi213"
+  "ur": "ac225,bi213",
+  "n": "In October 2026, Ac-225 DOTATATE (RYZ101) became the first alpha therapy of this kind to report phase 3 results. It held neuroendocrine tumors in check longer than standard care in patients whose cancer grew after Lu-177. Full data aren't out yet.[action1]"
  },
  "Pb-212": {
   "name": "Lead-212",
@@ -694,7 +710,8 @@
     "β-"
    ]
   ],
-  "ur": "kim"
+  "ur": "kim",
+  "n": "Pb-212 DOTAMTATE shrank tumors in about a third of patients who had already had radionuclide therapy, in a phase 2 trial reported in 2025.[alphamedix] A second Pb-212 agent, VMT-α-NET, reported early trial results in November 2026.[vmt]"
  },
  "At-211": {
   "name": "Astatine-211",
@@ -727,7 +744,8 @@
     "α"
    ]
   ],
-  "ur": "kim"
+  "ur": "kim",
+  "n": "A 2026 review names At-211, Ac-225 and Pb-212 as the alpha emitters furthest along in the clinic. It names supply as a major hurdle.[tips]"
  },
  "Tb-161": {
   "name": "Terbium-161",
@@ -763,12 +781,13 @@
     "β-"
    ]
   ],
-  "ur": "tb161,tbpsma"
+  "ur": "tb161,tbpsma",
+  "n": "The first human trial of Tb-161 PSMA therapy (VIOLET, 30 patients) was published in 2025. The top planned activity, 7.4 GBq, was found safe, and the authors call for larger trials.[violet]"
  },
  "Sm-153": {
   "name": "Samarium-153",
   "use": "Therapy",
-  "a": "Sm-153 is used to relieve pain from cancer that has spread to bone.[wna]",
+  "a": "Sm-153 has been used to relieve pain from cancer that has spread to bone.[wna]",
   "b": "Its main gamma is 103 keV. Weak higher-energy gammas are why its deepest lead layer is so much thicker than the others.[icrp]",
   "photons": [
    [
@@ -799,7 +818,8 @@
     "β-"
    ]
   ],
-  "ur": "wna"
+  "ur": "wna",
+  "n": "A 2026 US drug guide lists the Sm-153 drug Quadramet as no longer available in the United States.[davis] It is still authorized in the European Union.[emaquad]"
  },
  "Ir-192": {
   "name": "Iridium-192",
@@ -840,7 +860,8 @@
     "EC"
    ]
   ],
-  "ur": "nasmed,nasind"
+  "ur": "nasmed,nasind",
+  "n": "Co-60 high dose rate sources are a growing alternative where frequent Ir-192 source changes are hard to manage.[cohdr]"
  },
  "Pd-103": {
   "name": "Palladium-103",
@@ -902,7 +923,8 @@
     "β-"
    ]
   ],
-  "ur": "nasind"
+  "ur": "nasind",
+  "n": "A federal program is replacing Cs-137 chloride blood irradiators with x-ray units. Its goal is to have them gone by the end of 2027.[cirp]"
  },
  "Co-60": {
   "name": "Cobalt-60",
@@ -926,6 +948,7 @@
     "β-"
    ]
   ],
-  "ur": "nasmed,nasind"
+  "ur": "nasmed,nasind",
+  "n": "Co-60 is also used in small high dose rate brachytherapy sources. In a 2025 study of cervical cancer plans, its dose coverage was comparable to Ir-192, with fewer source changes.[cohdr]"
  }
 }

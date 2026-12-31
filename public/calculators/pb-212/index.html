@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/calculators/calc.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://aegishealthphysics.com/calculators/"},{"@type":"ListItem","position":2,"name":"Pb-212","item":"https://aegishealthphysics.com/calculators/pb-212/"}]}</script>
 </head>
@@ -25,14 +26,13 @@
 <section class="hero short">
   <div class="wrap">
     <p class="crumb"><a href="/calculators/">Calculators</a></p>
-    <h1>Lead-212 (Pb-212) information</h1>
-    <p class="lead">Half-life: 10.64 hours. Correct for decay, estimate dose rate and find lead thickness.</p>
+    <h1>Lead-212 (Pb-212)</h1>
   </div>
 </section>
 <main><div class="wrap">
 <section class="calc" id="decay">
   <h2>Pb-212 Decay</h2>
-  <div class="box"><form id="dForm"><div class="f"><label for="dA">Starting activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="8"><select id="dTU" aria-label="Time unit"><option>minutes</option><option selected>hours</option><option>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
+  <div class="box"><form id="dForm"><div class="f"><label for="dA">Initial activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="8"><select id="dTU" aria-label="Time unit"><option>minutes</option><option selected>hours</option><option>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
   <p class="note">Physical decay only.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Assay every dose in your dose calibrator before you give it.<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup> Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
 </section>
 <section class="calc" id="dose-rate">
@@ -42,8 +42,8 @@
 </section>
 <section class="calc" id="about">
   <h2>About Pb-212</h2>
-  <div class="about"><p>Pb-212 is used in targeted alpha therapy as the parent of Bi-212.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup> The alphas come from Bi-212 and Po-212.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></p><p>Shielding is driven by another daughter, Tl-208, and its 2,615 keV gamma.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a>,<a href="#ref-4" aria-label="Reference 4">4</a></sup> Lead that is plenty for Pb-212 alone is not enough once the daughters grow in.<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></p></div>
-  <dl class="facts"><div><dt>Half-life</dt><dd>10.64 hours<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>4.43 days</dd></div><div><dt>Main use</dt><dd>Therapy<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></dd></div><div><dt>Decay</dt><dd>To Bi-212 by beta decay<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>239 keV (43.3%), 77.4 keV (17.7%), 75.1 keV (10.6%), 88.1 keV (7.7%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>0.792 R·cm²/mCi·h alone, 7.47 with decay products<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.747 mR/h with decay products<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
+  <div class="about"><p>Pb-212 is used in targeted alpha therapy as the parent of Bi-212.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup> The alphas come from Bi-212 and Po-212.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></p><p>Shielding is driven by another daughter, Tl-208, and its 2,615 keV gamma.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a>,<a href="#ref-4" aria-label="Reference 4">4</a></sup> Lead that is plenty for Pb-212 alone is not enough once the daughters grow in.<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></p><p><b>What's new, as of December 2026:</b> Pb-212 DOTAMTATE shrank tumors in about a third of patients who had already had radionuclide therapy, in a phase 2 trial reported in 2025.<sup class="ref"><a href="#ref-5" aria-label="Reference 5">5</a></sup> A second Pb-212 agent, VMT-α-NET, reported early trial results in November 2026.<sup class="ref"><a href="#ref-6" aria-label="Reference 6">6</a></sup></p></div>
+  <dl class="facts"><div><dt>Half-life</dt><dd>10.64 hours<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>4.43 days</dd></div><div><dt>Main use</dt><dd>Therapy<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></dd></div><div><dt>Decay</dt><dd>To Bi-212 by beta decay<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>239 keV (43.3%), 77.4 keV (17.7%), 75.1 keV (10.6%), 88.1 keV (7.7%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>0.792 R·cm<sup>2</sup>/(mCi·h) alone, 7.47 with decay products<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.747 mR/h with decay products<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
 </section>
 <section class="calc data" id="tables">
   <h2>Pb-212 Tables</h2>
@@ -55,7 +55,7 @@
 </section>
 <section class="calc data" id="references">
   <h2>References</h2>
-  <ol class="refs"><li id="ref-1">ICRP. Nuclear Decay Data for Dosimetric Calculations. ICRP Publication 107. Ann ICRP 38(3), 2008.</li><li id="ref-2"><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-35/subpart-C/section-35.63">10 CFR 35.63</a>, Determination of dosages of unsealed byproduct material for medical use.</li><li id="ref-3">Smith DS, Stabin MG. Exposure rate constants and lead shielding values for over 1,100 radionuclides. Health Phys 102(3):271-291, 2012. <a href="https://doi.org/10.1097/HP.0b013e318235153a">doi:10.1097/HP.0b013e318235153a</a></li><li id="ref-4">Kim YS, Brechbiel MW. An overview of targeted alpha therapy. Tumour Biol 33(3):573-590, 2012. <a href="https://doi.org/10.1007/s13277-011-0286-y">doi:10.1007/s13277-011-0286-y</a></li></ol>
+  <ol class="refs"><li id="ref-1">ICRP. Nuclear Decay Data for Dosimetric Calculations. ICRP Publication 107. Ann ICRP 38(3), 2008.</li><li id="ref-2"><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-35/subpart-C/section-35.63">10 CFR 35.63</a>, Determination of dosages of unsealed byproduct material for medical use.</li><li id="ref-3">Smith DS, Stabin MG. Exposure rate constants and lead shielding values for over 1,100 radionuclides. Health Phys 102(3):271-291, 2012. <a href="https://doi.org/10.1097/HP.0b013e318235153a">doi:10.1097/HP.0b013e318235153a</a></li><li id="ref-4">Kim YS, Brechbiel MW. An overview of targeted alpha therapy. Tumour Biol 33(3):573-590, 2012. <a href="https://doi.org/10.1007/s13277-011-0286-y">doi:10.1007/s13277-011-0286-y</a></li><li id="ref-5">Targeted Oncology. <a href="https://www.targetedonc.com/view/212pb-dotamtate-shows-durable-activity-in-prrt-exposed-gep-nets">212Pb-DOTAMTATE Shows Durable Activity in PRRT-Exposed GEP-NETs</a>. October 27, 2025.</li><li id="ref-6">Targeted Oncology. <a href="https://www.targetedonc.com/view/novel-alpha-emitter-shows-durable-disease-control-in-sstr2-positive-nets">Novel Alpha Emitter Shows Durable Disease Control in SSTR2-Positive NETs</a>. November 6, 2026.</li></ol>
 </section>
 <section class="calc" id="more">
   <h2>Other Isotopes</h2>
@@ -64,6 +64,9 @@
 </section>
 </div></main>
 <script src="/calculators/calc.js"></script>
+<script src="/assets/katex/katex.min.js"></script>
+<script src="/assets/math.js"></script>
+<script src="/calculators/work.js"></script>
 <script src="/calculators/isotope.js"></script>
 <footer class="site" id="contact">
   <div class="wrap">

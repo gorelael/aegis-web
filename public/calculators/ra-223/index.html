@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/calculators/calc.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://aegishealthphysics.com/calculators/"},{"@type":"ListItem","position":2,"name":"Ra-223","item":"https://aegishealthphysics.com/calculators/ra-223/"}]}</script>
 </head>
@@ -25,14 +26,13 @@
 <section class="hero short">
   <div class="wrap">
     <p class="crumb"><a href="/calculators/">Calculators</a></p>
-    <h1>Radium-223 (Ra-223) information</h1>
-    <p class="lead">Half-life: 11.43 days. Correct for decay, estimate dose rate and find lead thickness.</p>
+    <h1>Radium-223 (Ra-223)</h1>
   </div>
 </section>
 <main><div class="wrap">
 <section class="calc" id="decay">
   <h2>Ra-223 Decay</h2>
-  <div class="box"><form id="dForm"><div class="f"><label for="dA">Starting activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="7"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
+  <div class="box"><form id="dForm"><div class="f"><label for="dA">Initial activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="7"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
   <p class="note">Physical decay only.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Assay every dose in your dose calibrator before you give it.<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup> Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
 </section>
 <section class="calc" id="dose-rate">
@@ -42,8 +42,8 @@
 </section>
 <section class="calc" id="about">
   <h2>About Ra-223</h2>
-  <div class="about"><p>Ra-223 is an alpha emitter that treats prostate cancer that has spread to bone.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></p><p>A short chain of daughters follows it, giving four alphas in all.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup> Most of the external dose rate comes from those daughters, so this page gives the gamma constant with and without them.<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></p></div>
-  <dl class="facts"><div><dt>Half-life</dt><dd>11.43 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>114 days</dd></div><div><dt>Main use</dt><dd>Therapy<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></dd></div><div><dt>Decay</dt><dd>To Rn-219 by alpha decay<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>84.1 keV (25.9%), 81.4 keV (15.7%), 269 keV (13.9%), 95.8 keV (11.6%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>0.77 R·cm²/mCi·h alone, 1.74 with decay products<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.174 mR/h with decay products<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
+  <div class="about"><p>Ra-223 is an alpha emitter that treats prostate cancer that has spread to bone.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></p><p>A short chain of daughters follows it, giving four alphas in all.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup> Most of the external dose rate comes from those daughters, so this page gives the gamma constant with and without them.<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></p><p><b>What's new, as of December 2026:</b> Final results of the PEACE-3 trial, reported in 2026, showed longer survival when Ra-223 was added to enzalutamide: a median of about 38 months instead of 33.<sup class="ref"><a href="#ref-6" aria-label="Reference 6">6</a></sup></p></div>
+  <dl class="facts"><div><dt>Half-life</dt><dd>11.43 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>114 days</dd></div><div><dt>Main use</dt><dd>Therapy<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></dd></div><div><dt>Decay</dt><dd>To Rn-219 by alpha decay<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>84.1 keV (25.9%), 81.4 keV (15.7%), 269 keV (13.9%), 95.8 keV (11.6%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>0.77 R·cm<sup>2</sup>/(mCi·h) alone, 1.74 with decay products<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.174 mR/h with decay products<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
 </section>
 <section class="calc data" id="tables">
   <h2>Ra-223 Tables</h2>
@@ -55,7 +55,7 @@
 </section>
 <section class="calc data" id="references">
   <h2>References</h2>
-  <ol class="refs"><li id="ref-1">ICRP. Nuclear Decay Data for Dosimetric Calculations. ICRP Publication 107. Ann ICRP 38(3), 2008.</li><li id="ref-2"><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-35/subpart-C/section-35.63">10 CFR 35.63</a>, Determination of dosages of unsealed byproduct material for medical use.</li><li id="ref-3">Smith DS, Stabin MG. Exposure rate constants and lead shielding values for over 1,100 radionuclides. Health Phys 102(3):271-291, 2012. <a href="https://doi.org/10.1097/HP.0b013e318235153a">doi:10.1097/HP.0b013e318235153a</a></li><li id="ref-4">World Nuclear Association. <a href="https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine">Radioisotopes in Medicine</a>. Updated October 23, 2026.</li><li id="ref-5">Kim YS, Brechbiel MW. An overview of targeted alpha therapy. Tumour Biol 33(3):573-590, 2012. <a href="https://doi.org/10.1007/s13277-011-0286-y">doi:10.1007/s13277-011-0286-y</a></li></ol>
+  <ol class="refs"><li id="ref-1">ICRP. Nuclear Decay Data for Dosimetric Calculations. ICRP Publication 107. Ann ICRP 38(3), 2008.</li><li id="ref-2"><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-35/subpart-C/section-35.63">10 CFR 35.63</a>, Determination of dosages of unsealed byproduct material for medical use.</li><li id="ref-3">Smith DS, Stabin MG. Exposure rate constants and lead shielding values for over 1,100 radionuclides. Health Phys 102(3):271-291, 2012. <a href="https://doi.org/10.1097/HP.0b013e318235153a">doi:10.1097/HP.0b013e318235153a</a></li><li id="ref-4">World Nuclear Association. <a href="https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine">Radioisotopes in Medicine</a>. Updated October 23, 2026.</li><li id="ref-5">Kim YS, Brechbiel MW. An overview of targeted alpha therapy. Tumour Biol 33(3):573-590, 2012. <a href="https://doi.org/10.1007/s13277-011-0286-y">doi:10.1007/s13277-011-0286-y</a></li><li id="ref-6">EORTC. <a href="https://www.eortc.org/blog/2026/02/27/peace-3-trial-demonstrates-significant-overall-survival-benefit-in-patients-with-metastatic-castration-resistant-prostate-cancer-with-bone-metastases/">PEACE-3 trial demonstrates significant overall survival benefit</a>. February 27, 2026. Survival figures: <a href="https://ascopost.com/articles/2026/05-may/combination-enzalutamide-and-radium-223-extends-overall-survival-in-bone-dominant-mcrpc/">The ASCO Post</a>, May 25, 2026.</li></ol>
 </section>
 <section class="calc" id="more">
   <h2>Other Isotopes</h2>
@@ -64,6 +64,9 @@
 </section>
 </div></main>
 <script src="/calculators/calc.js"></script>
+<script src="/assets/katex/katex.min.js"></script>
+<script src="/assets/math.js"></script>
+<script src="/calculators/work.js"></script>
 <script src="/calculators/isotope.js"></script>
 <footer class="site" id="contact">
   <div class="wrap">

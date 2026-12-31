@@ -55,6 +55,9 @@
   const rateAt=(r1,d1,d2)=>r1*(d1/d2)*(d1/d2);
   const distFor=(r1,d1,r2)=>d1*Math.sqrt(r1/r2);
   const exposureRate=(iso,mCi,cm)=>1000*gamma(iso)*mCi/(cm*cm); // mR/h
+  // Even line of length L, straight out from its middle; even disc of radius R, straight above its center. All in cm.
+  const lineRate=(iso,mCi,L,h)=>1000*gamma(iso)*(mCi/L)/h*2*Math.atan(L/(2*h));
+  const discRate=(iso,mCi,R,h)=>1000*Math.PI*gamma(iso)*(mCi/(Math.PI*R*R))*Math.log1p(R*R/(h*h));
 
   // Published (thickness cm, transmission) points for an isotope and material
   function curve(iso,mat){
@@ -107,5 +110,5 @@
     }else{const T=teff||Tp;fb=T/Tp;now=k*T*(Tp>1?.25:1)}
     return {Tp,now,other:.5*n*mci*fb/DRAFT[iso][0],care:5*n*mci*fb/DRAFT[iso][1]};
   }
-  root.CALC={ISO,TIME,LEN,UNITS,MED,MORE,RATE,WITH,gamma,find,halfLifeSec,decay,timeTo,rateAt,distFor,exposureRate,transmission,thickness,materials,release,DRAFT,convert};
+  root.CALC={ISO,TIME,LEN,UNITS,MED,MORE,RATE,WITH,gamma,find,halfLifeSec,decay,timeTo,rateAt,distFor,exposureRate,lineRate,discRate,transmission,thickness,materials,release,DRAFT,convert};
 })(typeof window!=="undefined"?window:globalThis);

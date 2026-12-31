@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/calculators/calc.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://aegishealthphysics.com/calculators/"},{"@type":"ListItem","position":2,"name":"Y-90","item":"https://aegishealthphysics.com/calculators/y-90/"}]}</script>
 </head>
@@ -25,19 +26,18 @@
 <section class="hero short">
   <div class="wrap">
     <p class="crumb"><a href="/calculators/">Calculators</a></p>
-    <h1>Yttrium-90 (Y-90) information</h1>
-    <p class="lead">Half-life: 2.671 days. Correct for decay and see how fast it goes.</p>
+    <h1>Yttrium-90 (Y-90)</h1>
   </div>
 </section>
 <main><div class="wrap">
 <section class="calc" id="decay">
   <h2>Y-90 Decay</h2>
-  <div class="box"><form id="dForm"><div class="f"><label for="dA">Starting activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="7"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
+  <div class="box"><form id="dForm"><div class="f"><label for="dA">Initial activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="7"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
   <p class="note">Physical decay only.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Assay every dose in your dose calibrator before you give it.<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup> Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
 </section>
 <section class="calc" id="about">
   <h2>About Y-90</h2>
-  <div class="about"><p>Y-90 is used to treat liver cancer.<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></p><p>It is a high-energy beta emitter with almost no gammas, so it has no useful gamma constant.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Shield it with plastic first and lead outside that, because betas stopping in lead make more bremsstrahlung x-rays.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></p></div>
+  <div class="about"><p>Y-90 is used to treat liver cancer.<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></p><p>It is a high-energy beta emitter with almost no gammas, so it has no useful gamma constant.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Shield it with plastic first and lead outside that, because betas stopping in lead make more bremsstrahlung x-rays.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></p><p><b>What's new, as of December 2026:</b> In July 2025, the FDA approved Y-90 resin microspheres for liver cancer that can't be removed by surgery. Doses there are planned for each patient.<sup class="ref"><a href="#ref-5" aria-label="Reference 5">5</a></sup></p></div>
   <dl class="facts"><div><dt>Half-life</dt><dd>2.671 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>26.7 days</dd></div><div><dt>Main use</dt><dd>Therapy<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Decay</dt><dd>To Zr-90 by beta decay<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div></dl>
 </section>
 <section class="calc data" id="tables">
@@ -50,7 +50,7 @@
 </section>
 <section class="calc data" id="references">
   <h2>References</h2>
-  <ol class="refs"><li id="ref-1">ICRP. Nuclear Decay Data for Dosimetric Calculations. ICRP Publication 107. Ann ICRP 38(3), 2008.</li><li id="ref-2"><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-35/subpart-C/section-35.63">10 CFR 35.63</a>, Determination of dosages of unsealed byproduct material for medical use.</li><li id="ref-3">World Nuclear Association. <a href="https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine">Radioisotopes in Medicine</a>. Updated October 23, 2026.</li><li id="ref-4">Johnson TE. Introduction to Health Physics. 5th ed. McGraw-Hill, 2017.</li></ol>
+  <ol class="refs"><li id="ref-1">ICRP. Nuclear Decay Data for Dosimetric Calculations. ICRP Publication 107. Ann ICRP 38(3), 2008.</li><li id="ref-2"><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-35/subpart-C/section-35.63">10 CFR 35.63</a>, Determination of dosages of unsealed byproduct material for medical use.</li><li id="ref-3">World Nuclear Association. <a href="https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine">Radioisotopes in Medicine</a>. Updated October 23, 2026.</li><li id="ref-4">Johnson TE. Introduction to Health Physics. 5th ed. McGraw-Hill, 2017.</li><li id="ref-5">The ASCO Post. <a href="https://ascopost.com/articles/2025/07-july/y-90-resin-microspheres-receive-fda-approval-for-the-treatment-of-unresectable-hcc/">Y-90 Resin Microspheres Receive FDA Approval for the Treatment of Unresectable HCC</a>. July 7, 2025.</li></ol>
 </section>
 <section class="calc" id="more">
   <h2>Other Isotopes</h2>
@@ -59,6 +59,9 @@
 </section>
 </div></main>
 <script src="/calculators/calc.js"></script>
+<script src="/assets/katex/katex.min.js"></script>
+<script src="/assets/math.js"></script>
+<script src="/calculators/work.js"></script>
 <script src="/calculators/isotope.js"></script>
 <footer class="site" id="contact">
   <div class="wrap">

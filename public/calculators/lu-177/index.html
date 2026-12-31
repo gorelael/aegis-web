@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/calculators/calc.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://aegishealthphysics.com/calculators/"},{"@type":"ListItem","position":2,"name":"Lu-177","item":"https://aegishealthphysics.com/calculators/lu-177/"}]}</script>
 </head>
@@ -25,14 +26,13 @@
 <section class="hero short">
   <div class="wrap">
     <p class="crumb"><a href="/calculators/">Calculators</a></p>
-    <h1>Lutetium-177 (Lu-177) information</h1>
-    <p class="lead">Half-life: 6.647 days. Correct for decay, estimate dose rate and find lead thickness.</p>
+    <h1>Lutetium-177 (Lu-177)</h1>
   </div>
 </section>
 <main><div class="wrap">
 <section class="calc" id="decay">
   <h2>Lu-177 Decay</h2>
-  <div class="box"><form id="dForm"><div class="f"><label for="dA">Starting activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="7"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
+  <div class="box"><form id="dForm"><div class="f"><label for="dA">Initial activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="7"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
   <p class="note">Physical decay only.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Assay every dose in your dose calibrator before you give it.<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup> Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
 </section>
 <section class="calc" id="dose-rate">
@@ -42,8 +42,8 @@
 </section>
 <section class="calc" id="about">
   <h2>About Lu-177</h2>
-  <div class="about"><p>Lu-177 delivers beta therapy for neuroendocrine tumors and prostate cancer.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup> Its 113 and 208 keV gammas let you image where it went.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a>,<a href="#ref-4" aria-label="Reference 4">4</a></sup></p><p>Some Lu-177 contains traces of Lu-177m, depending on how it was made. Its half-life is about 160 days, which can complicate waste storage.<sup class="ref"><a href="#ref-5" aria-label="Reference 5">5</a></sup> Decay-in-storage is limited to half-lives of 120 days or less.<sup class="ref"><a href="#ref-6" aria-label="Reference 6">6</a></sup></p></div>
-  <dl class="facts"><div><dt>Half-life</dt><dd>6.647 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>66.5 days</dd></div><div><dt>Main use</dt><dd>Therapy<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></dd></div><div><dt>Decay</dt><dd>To Hf-177 by beta decay<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>208 keV (11%), 113 keV (6.4%), 55.5 keV (4.5%), 63.7 keV (1.2%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>0.181 R·cm²/mCi·h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.0181 mR/h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
+  <div class="about"><p>Lu-177 delivers beta therapy for neuroendocrine tumors and prostate cancer.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup> Its 113 and 208 keV gammas let you image where it went.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a>,<a href="#ref-4" aria-label="Reference 4">4</a></sup></p><p>Some Lu-177 contains traces of Lu-177m, depending on how it was made. Its half-life is about 160 days, which can complicate waste storage.<sup class="ref"><a href="#ref-5" aria-label="Reference 5">5</a></sup> Decay-in-storage is limited to half-lives of 120 days or less.<sup class="ref"><a href="#ref-6" aria-label="Reference 6">6</a></sup></p><p><b>What's new, as of December 2026:</b> On July 31, 2026, the FDA approved Lu-177 vipivotide tetraxetan (Pluvicto) for earlier, hormone-sensitive metastatic prostate cancer. Expect more therapy patients.<sup class="ref"><a href="#ref-7" aria-label="Reference 7">7</a></sup></p></div>
+  <dl class="facts"><div><dt>Half-life</dt><dd>6.647 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>66.5 days</dd></div><div><dt>Main use</dt><dd>Therapy<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></dd></div><div><dt>Decay</dt><dd>To Hf-177 by beta decay<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>208 keV (11%), 113 keV (6.4%), 55.5 keV (4.5%), 63.7 keV (1.2%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>0.181 R·cm<sup>2</sup>/(mCi·h)<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.0181 mR/h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
 </section>
 <section class="calc data" id="tables">
   <h2>Lu-177 Tables</h2>
@@ -55,7 +55,7 @@
 </section>
 <section class="calc data" id="references">
   <h2>References</h2>
-  <ol class="refs"><li id="ref-1">ICRP. Nuclear Decay Data for Dosimetric Calculations. ICRP Publication 107. Ann ICRP 38(3), 2008.</li><li id="ref-2"><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-35/subpart-C/section-35.63">10 CFR 35.63</a>, Determination of dosages of unsealed byproduct material for medical use.</li><li id="ref-3">Smith DS, Stabin MG. Exposure rate constants and lead shielding values for over 1,100 radionuclides. Health Phys 102(3):271-291, 2012. <a href="https://doi.org/10.1097/HP.0b013e318235153a">doi:10.1097/HP.0b013e318235153a</a></li><li id="ref-4">US Nuclear Regulatory Commission. <a href="https://www.nrc.gov/docs/ML2231/ML22318A150.pdf">Revision of 2018 Memorandum to the Regions, Licensing of Lutetium-177</a>. 2022.</li><li id="ref-5"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9829929/">Dealing with dry waste disposal issues associated with 177mLu impurities: a long-term challenge for nuclear medicine departments</a>. PMC9829929.</li><li id="ref-6"><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-35/subpart-C/section-35.92">10 CFR 35.92</a>, Decay-in-storage.</li></ol>
+  <ol class="refs"><li id="ref-1">ICRP. Nuclear Decay Data for Dosimetric Calculations. ICRP Publication 107. Ann ICRP 38(3), 2008.</li><li id="ref-2"><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-35/subpart-C/section-35.63">10 CFR 35.63</a>, Determination of dosages of unsealed byproduct material for medical use.</li><li id="ref-3">Smith DS, Stabin MG. Exposure rate constants and lead shielding values for over 1,100 radionuclides. Health Phys 102(3):271-291, 2012. <a href="https://doi.org/10.1097/HP.0b013e318235153a">doi:10.1097/HP.0b013e318235153a</a></li><li id="ref-4">US Nuclear Regulatory Commission. <a href="https://www.nrc.gov/docs/ML2231/ML22318A150.pdf">Revision of 2018 Memorandum to the Regions, Licensing of Lutetium-177</a>. 2022.</li><li id="ref-5"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9829929/">Dealing with dry waste disposal issues associated with 177mLu impurities: a long-term challenge for nuclear medicine departments</a>. PMC9829929.</li><li id="ref-6"><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-35/subpart-C/section-35.92">10 CFR 35.92</a>, Decay-in-storage.</li><li id="ref-7">The ASCO Post. <a href="https://ascopost.com/articles/2026/08-august/fda-approves-radionuclide-therapy-plus-arpi-for-mapmns-prostate-cancer/">FDA Approves Radionuclide Therapy Plus ARPI for mAPMN/S Prostate Cancer</a>. August 3, 2026.</li></ol>
 </section>
 <section class="calc" id="more">
   <h2>Other Isotopes</h2>
@@ -64,6 +64,9 @@
 </section>
 </div></main>
 <script src="/calculators/calc.js"></script>
+<script src="/assets/katex/katex.min.js"></script>
+<script src="/assets/math.js"></script>
+<script src="/calculators/work.js"></script>
 <script src="/calculators/isotope.js"></script>
 <footer class="site" id="contact">
   <div class="wrap">

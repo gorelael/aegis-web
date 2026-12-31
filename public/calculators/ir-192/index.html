@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/calculators/calc.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Calculators","item":"https://aegishealthphysics.com/calculators/"},{"@type":"ListItem","position":2,"name":"Ir-192","item":"https://aegishealthphysics.com/calculators/ir-192/"}]}</script>
 </head>
@@ -25,14 +26,13 @@
 <section class="hero short">
   <div class="wrap">
     <p class="crumb"><a href="/calculators/">Calculators</a></p>
-    <h1>Iridium-192 (Ir-192) information</h1>
-    <p class="lead">Half-life: 73.83 days. Correct for decay, estimate dose rate and find lead thickness.</p>
+    <h1>Iridium-192 (Ir-192)</h1>
   </div>
 </section>
 <main><div class="wrap">
 <section class="calc" id="decay">
   <h2>Ir-192 Decay</h2>
-  <div class="box"><form id="dForm"><div class="f"><label for="dA">Starting activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="21"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
+  <div class="box"><form id="dForm"><div class="f"><label for="dA">Initial activity</label><div class="pair"><input id="dA" type="number" inputmode="decimal" min="0" step="any" value="10"><select id="dU" aria-label="Activity unit"><option selected>mCi</option><option>µCi</option><option>Ci</option><option>MBq</option><option>GBq</option></select></div></div><div class="f"><label for="dT">Time elapsed</label><div class="pair"><input id="dT" type="number" inputmode="decimal" min="0" step="any" value="21"><select id="dTU" aria-label="Time unit"><option>minutes</option><option>hours</option><option selected>days</option><option>years</option></select></div></div></form><div class="res" id="dOut" role="status"></div></div>
   <p class="note">Physical decay only.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Assay every dose in your dose calibrator before you give it.<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup> Working from clock times? Use the <a href="/calculators/#decay-correction">decay correction calculator</a>.</p>
 </section>
 <section class="calc" id="dose-rate">
@@ -42,8 +42,8 @@
 </section>
 <section class="calc" id="about">
   <h2>About Ir-192</h2>
-  <div class="about"><p>Ir-192 is the most common source in high dose rate brachytherapy and in industrial radiography cameras.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></p><p>It loses a little under 1% a day, so treatment times need a decay correction.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Clinical sources are typically replaced every three to four months.<sup class="ref"><a href="#ref-6" aria-label="Reference 6">6</a></sup></p></div>
-  <dl class="facts"><div><dt>Half-life</dt><dd>73.83 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>2.02 years</dd></div><div><dt>Main use</dt><dd>Brachytherapy and radiography<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></dd></div><div><dt>Decay</dt><dd>To Pt-192 (95.1%, beta decay) and Os-192 (4.87%, electron capture)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>314 keV (112%), 468 keV (47.8%), 296 keV (28.7%), 603 keV (18.1%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>4.6 R·cm²/mCi·h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.46 mR/h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
+  <div class="about"><p>Ir-192 is the most common source in high dose rate brachytherapy and in industrial radiography cameras.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></p><p>It loses a little under 1% a day, so treatment times need a decay correction.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Clinical sources are typically replaced every three to four months.<sup class="ref"><a href="#ref-6" aria-label="Reference 6">6</a></sup></p><p><b>What's new, as of December 2026:</b> Co-60 high dose rate sources are a growing alternative where frequent Ir-192 source changes are hard to manage.<sup class="ref"><a href="#ref-7" aria-label="Reference 7">7</a></sup></p></div>
+  <dl class="facts"><div><dt>Half-life</dt><dd>73.83 days<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Ten half-lives</dt><dd>2.02 years</dd></div><div><dt>Main use</dt><dd>Brachytherapy and radiography<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup></dd></div><div><dt>Decay</dt><dd>To Pt-192 (95.1%, beta decay) and Os-192 (4.87%, electron capture)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Main photons</dt><dd>314 keV (112%), 468 keV (47.8%), 296 keV (28.7%), 603 keV (18.1%)<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></dd></div><div><dt>Gamma constant</dt><dd>4.6 R·cm<sup>2</sup>/(mCi·h)<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div><div><dt>Unshielded rate, 1 mCi at 1 m</dt><dd>0.46 mR/h<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></dd></div></dl>
 </section>
 <section class="calc data" id="tables">
   <h2>Ir-192 Tables</h2>
@@ -55,7 +55,7 @@
 </section>
 <section class="calc data" id="references">
   <h2>References</h2>
-  <ol class="refs"><li id="ref-1">ICRP. Nuclear Decay Data for Dosimetric Calculations. ICRP Publication 107. Ann ICRP 38(3), 2008.</li><li id="ref-2"><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-35/subpart-C/section-35.63">10 CFR 35.63</a>, Determination of dosages of unsealed byproduct material for medical use.</li><li id="ref-3">Smith DS, Stabin MG. Exposure rate constants and lead shielding values for over 1,100 radionuclides. Health Phys 102(3):271-291, 2012. <a href="https://doi.org/10.1097/HP.0b013e318235153a">doi:10.1097/HP.0b013e318235153a</a></li><li id="ref-4">National Academies of Sciences, Engineering, and Medicine. Radioactive Sources: Applications and Alternative Technologies. <a href="https://www.nationalacademies.org/read/26121/chapter/7">Chapter 4, Medicine and Research</a>. 2021.</li><li id="ref-5">National Academies of Sciences, Engineering, and Medicine. Radioactive Sources: Applications and Alternative Technologies. <a href="https://www.nationalacademies.org/read/26121/chapter/9">Chapter 6, Industrial Applications</a>. 2021.</li><li id="ref-6">IAEA. <a href="https://www.iaea.org/resources/rpop/health-professionals/radiotherapy/brachytherapy/optimization">Optimization in brachytherapy</a>.</li></ol>
+  <ol class="refs"><li id="ref-1">ICRP. Nuclear Decay Data for Dosimetric Calculations. ICRP Publication 107. Ann ICRP 38(3), 2008.</li><li id="ref-2"><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-35/subpart-C/section-35.63">10 CFR 35.63</a>, Determination of dosages of unsealed byproduct material for medical use.</li><li id="ref-3">Smith DS, Stabin MG. Exposure rate constants and lead shielding values for over 1,100 radionuclides. Health Phys 102(3):271-291, 2012. <a href="https://doi.org/10.1097/HP.0b013e318235153a">doi:10.1097/HP.0b013e318235153a</a></li><li id="ref-4">National Academies of Sciences, Engineering, and Medicine. Radioactive Sources: Applications and Alternative Technologies. <a href="https://www.nationalacademies.org/read/26121/chapter/7">Chapter 4, Medicine and Research</a>. 2021.</li><li id="ref-5">National Academies of Sciences, Engineering, and Medicine. Radioactive Sources: Applications and Alternative Technologies. <a href="https://www.nationalacademies.org/read/26121/chapter/9">Chapter 6, Industrial Applications</a>. 2021.</li><li id="ref-6">IAEA. <a href="https://www.iaea.org/resources/rpop/health-professionals/radiotherapy/brachytherapy/optimization">Optimization in brachytherapy</a>.</li><li id="ref-7"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12420530">Dosimetry evaluation and uncertainty analysis of Cobalt-60 HDR brachytherapy for cervical cancer in resource-limited settings</a>. 2025. PMC12420530.</li></ol>
 </section>
 <section class="calc" id="more">
   <h2>Other Isotopes</h2>
@@ -64,6 +64,9 @@
 </section>
 </div></main>
 <script src="/calculators/calc.js"></script>
+<script src="/assets/katex/katex.min.js"></script>
+<script src="/assets/math.js"></script>
+<script src="/calculators/work.js"></script>
 <script src="/calculators/isotope.js"></script>
 <footer class="site" id="contact">
   <div class="wrap">
