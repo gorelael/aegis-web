@@ -39,6 +39,7 @@ button.link{background:none;border:0;color:#163d66;font:inherit;text-decoration:
 .opt small{display:block;margin-top:6px;font-size:14px}
 .sol{margin-top:20px;background:#F3F6F9;border-radius:10px;padding:18px;font-size:15px;white-space:pre-line}
 .sol h3{margin:0 0 8px;font-size:16px;color:#0B2A4A}
+.box3 .bp{margin-top:14px}.box3 h4{margin:0 0 4px;font-size:14px;color:#0B2A4A}.box3 p{margin:0 0 6px}.box3 .bs{margin:0 0 6px}.box3 .take{background:#fff;border-left:4px solid #0B2A4A;border-radius:6px;padding:12px 14px}.box3 .take p{margin:0;font-weight:600}
 .viz{margin-top:16px;background:#fff;border:1px solid #D5DEE7;border-radius:10px;padding:14px}.viz svg{width:100%;height:auto;display:block}.viz .out{font-size:14px;color:#5C6B7A;margin:8px 0 0}
 .refs{font-size:13px;color:#5C6B7A;margin-top:12px}
 .navrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -196,6 +197,12 @@ let sb=null,session=null,state={};
 const DEMO=window.AEGIS_DEMO||null,MIN_READY=DEMO?5:25,MIN_DOM=DEMO?0:25,MIN_WEAK=DEMO?1:5,FKEY=DEMO?BANK.key+"SampleF":BANK.key+"F",examLabel=e=>DEMO?"Sample":BANK.examWord+" "+e;
 const h=(tag,cls,txt)=>el(tag,cls,txt);
 const mm=(tag,cls,how,txt)=>{const e=h(tag,cls);e.append(AegisMath[how](txt==null?"":txt));return e};
+// Explanation box: "What it's really asking / How to get there / CHP exam takeaway". The takeaway stands in for the concept note.
+const BOX=/^What it's really asking: ([\s\S]*?)\n\nHow to get there: ([\s\S]*?)\n\nCHP exam takeaway: ([\s\S]*)$/;
+const boxed=t=>BOX.test(t||"");
+const solBody=t=>{const m=BOX.exec(t||"");if(!m)return mm("div",null,"block",t);const d=h("div","box3");
+  const part=(title,txt,cls)=>{const w=h("div","bp"+(cls?" "+cls:""));w.append(h("h4",null,title));txt.split("\n").filter(x=>x.trim()).forEach(x=>w.append(/^Step \d/.test(x)?mm("div","bs","block",x):mm("p",null,"inline",x)));d.append(w)};
+  part("What it's really asking",m[1]);part("How to get there",m[2]);part("CHP exam takeaway",m[3],"take");return d};
 function clear(){root.innerHTML="";window.scrollTo({top:0})}
 function msg(text,err){const m=h("p","msg"+(err?" err":""),text);return m}
 async function api(path,method="POST",body){const r=await fetch(path,{method,headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Request failed");return j}
@@ -417,9 +424,9 @@ async function showQ(k){
   const btns=q.o.map((t,i)=>{const b=h("button","opt");b.type="button";b.append(L[i]+") ",AegisMath.short(t));box.append(b);return b});
   const nav=h("div","navrow");
   const reveal=(choice)=>{btns.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("right");if(choice!=null&&i===choice&&choice!==q.a)b.classList.add("wrong");b.append(mm("small",null,"inline",q.why[i]))});
-    const s=h("div","sol");s.append(h("h3",null,choice==null?`The answer is ${L[q.a]}.`:choice===q.a?"Correct.":`Not quite. The answer is ${L[q.a]}.`),mm("div",null,"block",q.ex));root.insertBefore(s,nav);
+    const s=h("div","sol");s.append(h("h3",null,choice==null?`The answer is ${L[q.a]}.`:choice===q.a?"Correct.":`Not quite. The answer is ${L[q.a]}.`),solBody(q.ex));root.insertBefore(s,nav);
     if(q.vizp){const v=h("div","viz");root.insertBefore(v,nav);try{VIZ.g(v,q.vizp)}catch(e){v.remove()}}
-    const r=h("div","refs");r.textContent="References: "+q.ref.join("; ");root.insertBefore(r,nav);const nb=noteBlock(q.code);if(nb)root.insertBefore(nb,nav);root.insertBefore(reportBlock(q),nav);if(show)show.remove()};
+    const r=h("div","refs");r.textContent="References: "+q.ref.join("; ");root.insertBefore(r,nav);const nb=boxed(q.ex)?null:noteBlock(q.code);if(nb)root.insertBefore(nb,nav);root.insertBefore(reportBlock(q),nav);if(show)show.remove()};
   let show=null;
   if(R.mode==="practice"){
     const prior=state.last.get(q.id);if(prior){const p=h("p","fine",`You answered this before (${prior.correct?"correct":"missed"}). Answer again to update.`);root.insertBefore(p,box)}
@@ -460,9 +467,9 @@ function showReview(k){const R=state.run,q=state.full.get(R.qs[k].id);R.cur=k;cl
   const back=h("button","link","← Question bank");back.onclick=()=>{state.run=null;showDashboard()};root.append(back);
   root.append(h("div","meta",`Review · Question ${k+1} of ${R.qs.length} · ${examLabel(q.exam)} #${q.seq} · ${q.topic}`),mm("p","qtext","inline",q.q));const box=h("div","opts");root.append(box);
   q.o.forEach((t,i)=>{const b=h("button","opt");b.disabled=true;b.append(L[i]+") ",AegisMath.short(t));if(i===q.a)b.classList.add("right");if(i===R.ans[k]&&i!==q.a)b.classList.add("wrong");b.append(mm("small",null,"inline",q.why[i]));box.append(b)});
-  const s=h("div","sol");s.append(h("h3",null,R.ans[k]==null?`Not answered. The answer is ${L[q.a]}.`:R.ans[k]===q.a?"Correct.":`Your answer: ${L[R.ans[k]]}. The answer is ${L[q.a]}.`),mm("div",null,"block",q.ex));root.append(s);
+  const s=h("div","sol");s.append(h("h3",null,R.ans[k]==null?`Not answered. The answer is ${L[q.a]}.`:R.ans[k]===q.a?"Correct.":`Your answer: ${L[R.ans[k]]}. The answer is ${L[q.a]}.`),solBody(q.ex));root.append(s);
   if(q.vizp){const v=h("div","viz");root.append(v);try{VIZ.g(v,q.vizp)}catch(e){v.remove()}}
-  const r=h("div","refs");r.textContent="References: "+q.ref.join("; ");root.append(r);const nb=noteBlock(q.code);if(nb)root.append(nb);root.append(reportBlock(q));
+  const r=h("div","refs");r.textContent="References: "+q.ref.join("; ");root.append(r);const nb=boxed(q.ex)?null:noteBlock(q.code);if(nb)root.append(nb);root.append(reportBlock(q));
   const nav=h("div","navrow");const p=h("button","b2","Previous");p.disabled=k===0;p.onclick=()=>showReview(k-1);const n=h("button","b1","Next");n.disabled=k===R.qs.length-1;n.onclick=()=>showReview(k+1);
   const lft=h("span");lft.append(p);if(state.flagsOk){const fl=h("button","b2",state.flags.has(q.id)?"Unflag":"Flag");fl.style.marginLeft="8px";fl.onclick=async()=>{await toggleFlag(q.id);showReview(k)};lft.append(fl)}
   nav.append(lft,n);root.append(nav);
