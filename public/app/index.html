@@ -197,12 +197,12 @@ let sb=null,session=null,state={};
 const DEMO=window.AEGIS_DEMO||null,MIN_READY=DEMO?5:25,MIN_DOM=DEMO?0:25,MIN_WEAK=DEMO?1:5,FKEY=DEMO?BANK.key+"SampleF":BANK.key+"F",examLabel=e=>DEMO?"Sample":BANK.examWord+" "+e;
 const h=(tag,cls,txt)=>el(tag,cls,txt);
 const mm=(tag,cls,how,txt)=>{const e=h(tag,cls);e.append(AegisMath[how](txt==null?"":txt));return e};
-// Explanation box: "What it's really asking / How to get there / CHP exam takeaway". The takeaway stands in for the concept note.
-const BOX=/^What it's really asking: ([\s\S]*?)\n\nHow to get there: ([\s\S]*?)\n\nCHP exam takeaway: ([\s\S]*)$/;
+// Explanation box: "What it's really asking / Answer explained / exam takeaway" ("How to get there" is the older label, still accepted). The takeaway stands in for the concept note.
+const BOX=/^What it's really asking: ([\s\S]*?)\n\n(?:How to get there|Answer explained): ([\s\S]*?)\n\n((?:CHP e|E)xam takeaway): ([\s\S]*)$/;
 const boxed=t=>BOX.test(t||"");
 const solBody=t=>{const m=BOX.exec(t||"");if(!m)return mm("div",null,"block",t);const d=h("div","box3");
   const part=(title,txt,cls)=>{const w=h("div","bp"+(cls?" "+cls:""));w.append(h("h4",null,title));txt.split("\n").filter(x=>x.trim()).forEach(x=>w.append(/^Step \d/.test(x)?mm("div","bs","block",x):mm("p",null,"inline",x)));d.append(w)};
-  part("What it's really asking",m[1]);part("How to get there",m[2]);part("CHP exam takeaway",m[3],"take");return d};
+  part("What it's really asking",m[1]);part("Answer explained",m[2]);part(m[3],m[4],"take");return d};
 function clear(){root.innerHTML="";window.scrollTo({top:0})}
 function msg(text,err){const m=h("p","msg"+(err?" err":""),text);return m}
 async function api(path,method="POST",body){const r=await fetch(path,{method,headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Request failed");return j}
