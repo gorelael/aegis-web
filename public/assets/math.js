@@ -4,7 +4,7 @@
 const SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−','ⁿ':'n'};
 const SUB={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₑ':'e','ᵢ':'i','ᵣ':'r'};
 const S1='['+Object.keys(SUP).join('')+']',S2='['+Object.keys(SUB).join('')+']';
-const pre='(?:[kmµμnpfMGTc])?',UB='(?:'+[pre+'(?:Bq|Ci|Gy|Sv|rad|rem|R|eV|J|g|m|s|L|l|A|V|W|Hz|T|C|mol)','keV','MeV','GeV','mL','cc','min','hr?','sec','yr?','y','d','days?','hours?','years?','weeks?','minutes?','seconds?','cpm','dpm','cps','dps','counts?','barns?','b','ft','in','Pa','atm','K','mAs','kVp','HU','cGy','photons?','ions?','ip','dis','person','atoms?','workers?','MBq','mCi','dam'].join('|')+')';
+const pre='(?:[kmµμnpfMGTc])?',UB='(?:'+[pre+'(?:Bq|Ci|Gy|Sv|rad|rem|R|eV|J|g|m|s|L|l|A|V|W|Hz|T|C|mol)','n(?=/cm|/m|/s|·)','keV','MeV','GeV','mL','cc','min','hr?','sec','yr?','y','d','days?','hours?','years?','weeks?','minutes?','seconds?','cpm','dpm','cps','dps','counts?','barns?','b','ft','in','Pa','atm','K','mAs','kVp','HU','cGy','photons?','ions?','ip','dis','person','atoms?','workers?','MBq','mCi','dam'].join('|')+')';
 const U1=UB+'(?:'+S1+'+)?',UNIT=new RegExp('^'+U1+'(?:[/·]'+U1+'|/\\('+U1+'(?:[/·]'+U1+')*\\))*(?![A-Za-zα-ωΑ-Ωµ_^0-9(\\-])');
 const FN=/^(ln|log|exp|cos|sin|tan|arctan)$/;
 const STOP=new Set('so which the that because where is are was were at if since to meets gives giving means then but when with rather than not this it its by below above has have can must be as from they there here and or only uses use every each about roughly just also after before for on'.split(' '));
@@ -24,7 +24,7 @@ function lex(s){const t=[];let i=0,sp=false,m;const push=(k,v,x)=>{t.push(Object
   if(c==='½'){push('num','½');i++;continue}
   if(c==='%'||c==='°'){push('pct',c);i++;continue}
   if(m=/^[A-Za-z]+(?:-[A-Za-z0-9]+)+(?![A-Za-z])/.exec(r)){push('word',m[0]);i+=m[0].length;continue}
-  if(m=/^[A-Za-zÀ-ÖØ-öø-ÿĒḊẊα-ωΑ-Ωµ](?:[A-Za-zÀ-ÖØ-öø-ÿĒḊẊα-ωΑ-Ωµ\u0304'′])*/.exec(r)){push('word',m[0]);i+=m[0].length;continue}
+  if(m=/^[A-Za-zÀ-ÖØ-öø-ÿĒḊẊḢα-ωΑ-Ωµ](?:[A-Za-zÀ-ÖØ-öø-ÿĒḊẊḢα-ωΑ-Ωµ\u0304'′])*/.exec(r)){push('word',m[0]);i+=m[0].length;continue}
   if('([ '.includes(c)){push('open',c);i++;continue}
   if(')]'.includes(c)){push('close',c);i++;continue}
   if(c==='√'){push('root',c);i++;continue}
@@ -66,7 +66,7 @@ function parse(s,inExp){const t=lex(s);let p=0;const P=()=>t[p],isOp=(...v)=>P()
 /* LaTeX */
 const T=s=>'\\text{'+s.replace(/([%#$&_{}])/g,'\\$1')+'}';
 const num=v=>v==='½'?'\\tfrac12':v.replace(/,/g,'{,}'),raw=v=>v.replace(/−/g,'-');
-function varTex(v){v=v.replace(/([A-Za-zα-ωΑ-Ω])\u0304/g,'\\bar{$1}').replace(/Ē/g,'\\bar{E}').replace(/Ḋ/g,'\\dot{D}').replace(/Ẋ/g,'\\dot{X}').replace(/[′]/g,"'").replace(/µ/g,'μ');return /^[A-Za-z]{2,}$/.test(v)?T(v):v.replace(/([α-ωΑ-Ω])(?=[A-Za-z])/g,'$1 ')}
+function varTex(v){v=v.replace(/([A-Za-zα-ωΑ-Ω])\u0304/g,'\\bar{$1}').replace(/Ē/g,'\\bar{E}').replace(/Ḋ/g,'\\dot{D}').replace(/Ẋ/g,'\\dot{X}').replace(/Ḣ/g,'\\dot{H}').replace(/[′]/g,"'").replace(/µ/g,'μ');return /^[A-Za-z]{2,}$/.test(v)?T(v):v.replace(/([α-ωΑ-Ω])(?=[A-Za-z])/g,'$1 ')}
 const unitTex=v=>{let o='',b='';for(const c of v){if(SUP[c]){if(b){o+=T(b);b=''}o+='\x01'+SUP[c]+'\x02'}else b+=c}if(b)o+=T(b);return o.replace(/\x02\x01/g,'').replace(/\x01/g,'^{').replace(/\x02/g,'}').replace(/−/g,'-')};
 const subTex=v=>/^[A-Za-zα-ωΔ]$|^\d+$|^1\/2$/.test(v)?v:/^([A-Z])$/.test(v)?v:T(v);
 const strip=n=>n.t==='par'?n.b:n;
@@ -95,7 +95,7 @@ function eqTex(eq,srcLen){const t=eq.map(e=>tex(e.n));if(eq.tail)t[t.length-1]+=
  if(eq.length===2||short)return t.map((x,i)=>i?RT[eq[i].rel]+' '+x:x).join(' ');
  return '\\begin{aligned}'+t[0]+t.slice(1).map((x,i)=>(i?'\\\\[7pt] ':'')+'&'+RT[eq[i+1].rel]+' '+x).join(' ')+'\\end{aligned}'}
 const ABB=/(?:\b(?:e\.g|i\.e|vs|approx|No|Ch|Eq|Fig|Dr|St|et al|ed|pp?|cf|U\.S|Sec)\.)$/;
-function sentences(s){const o=[];let b='';for(const x of s.split(/(?<=[.!?][)"”]?)\s+(?=[A-Z(√0-9Σσλ"“ΔµĒḊ]|[a-zα-ω][\w]{0,4} = )/)){b=b?b+' '+x:x;if(!ABB.test(b)){o.push(b);b=''}}if(b)o.push(b);return o}
+function sentences(s){const o=[];let b='';for(const x of s.split(/(?<=[.!?][)"”]?)\s+(?=[A-Z(√0-9Σσλ"“ΔµĒḊḢ]|[a-zα-ω][\w]{0,4} = )/)){b=b?b+' '+x:x;if(!ABB.test(b)){o.push(b);b=''}}if(b)o.push(b);return o}
 /* sentence -> {label, rows, note} or null */
 function display(sen){let s=sen.trim().replace(/[.]$/,''),label='',note='';if(!/[=≈]/.test(s))return null;
  let m;for(let k=0;k<3&&(m=/^([A-Z][^=:≈]{0,70}:)\s+/.exec(s));k++){label+=(label?' ':'')+m[1];s=s.slice(m[0].length)}

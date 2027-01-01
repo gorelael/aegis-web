@@ -69,7 +69,7 @@ button.link{background:none;border:0;color:#163d66;font:inherit;text-decoration:
 .opt small{display:block;margin-top:6px;font-size:14px}
 .sol{margin-top:20px;background:#F3F6F9;border-radius:10px;padding:18px;font-size:15px;white-space:pre-line}
 .sol h3{margin:0 0 8px;font-size:16px;color:#0B2A4A}
-.box3 .bp{margin-top:14px}.box3 h4{margin:0 0 4px;font-size:14px;color:#0B2A4A}.box3 p{margin:0 0 6px}.box3 .bs{margin:0 0 6px}.box3 .take{background:#fff;border-left:4px solid #0B2A4A;border-radius:6px;padding:12px 14px}.box3 .take p{margin:0;font-weight:600}
+.box3 .bp{margin-top:14px}.box3 h4{margin:0 0 4px;font-size:14px;color:#0B2A4A}.box3 p{margin:0 0 6px}.box3 .bs{margin:0 0 6px;overflow-x:auto;overflow-y:hidden}.box3 .bf .m-eq,.box3 .bf .katex-display{margin:4px 0}.box3 h5{margin:12px 0 4px;font-size:13px;font-weight:600;color:#3D5168}.box3 .bf{background:#fff;border:1px solid #D5DDE6;border-radius:6px;padding:8px 12px;margin:0 0 6px;overflow-x:auto}.box3 .bg{margin:0 0 6px;padding-left:20px}.box3 .bg li{margin:0 0 3px}.box3 .take{background:#fff;border-left:4px solid #0B2A4A;border-radius:6px;padding:12px 14px}.box3 .take p{margin:0;font-weight:600}
 .viz{margin-top:16px;background:#fff;border:1px solid #D5DEE7;border-radius:10px;padding:14px}.viz svg{width:100%;height:auto;display:block}.viz .out{font-size:14px;color:#5C6B7A;margin:8px 0 0}
 .refs{font-size:13px;color:#5C6B7A;margin-top:12px}
 .navrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -232,7 +232,11 @@ const mm=(tag,cls,how,txt)=>{const e=h(tag,cls);e.append(AegisMath[how](txt==nul
 const BOX=/^What it's really asking: ([\s\S]*?)\n\n(?:How to get there|Answer explained): ([\s\S]*?)\n\n((?:CHP e|E)xam takeaway): ([\s\S]*)$/;
 const boxed=t=>BOX.test(t||"");
 const solBody=t=>{const m=BOX.exec(t||"");if(!m)return mm("div",null,"block",t);const d=h("div","box3");
-  const part=(title,txt,cls)=>{const w=h("div","bp"+(cls?" "+cls:""));w.append(h("h4",null,title));txt.split("\n").filter(x=>x.trim()).forEach(x=>w.append(/^Step \d/.test(x)?mm("div","bs","block",x):mm("p",null,"inline",x)));d.append(w)};
+  const part=(title,txt,cls)=>{const w=h("div","bp"+(cls?" "+cls:""));w.append(h("h4",null,title));const L=txt.split("\n").filter(x=>x.trim());let sect="";const head=t=>{if(sect!==t){sect=t;w.append(h("h5",null,t))}};
+    L.forEach(x=>{let g;if(g=/^Formula: (.*)$/.exec(x)){head("Formula");w.append(mm("div","bf","block",g[1]))}
+      else if(g=/^(Given|Assume): (.*)$/.exec(x)){head(g[1]==="Given"?"What we know":"Assumptions");const u=h("ul","bg");g[2].split(/;\s+/).forEach(y=>u.append(mm("li",null,"inline",y)));w.append(u)}
+      else if(/^Step \d/.test(x)){if(L.some(y=>/^Formula: /.test(y)))head("Plug in and solve");w.append(mm("div","bs","block",x))}
+      else{if(sect)head("What it means");w.append(mm("p",null,"inline",x))}});d.append(w)};
   part("What it's really asking",m[1]);part("Answer explained",m[2]);part(m[3],m[4],"take");return d};
 function clear(){root.innerHTML="";window.scrollTo({top:0})}
 function msg(text,err){const m=h("p","msg"+(err?" err":""),text);return m}
