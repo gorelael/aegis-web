@@ -2,7 +2,7 @@
 // GET /api/download?id=rso-pkg          -> { files: [{ i, name }], access, open } or 402 with price
 // GET /api/download?id=rso-pkg&f=<i>    -> the file itself
 import { admin, json, userFrom, isAdminEmail, isTesterEmail } from "./_shared.mjs";
-import { COURSES } from "./_courses.mjs";
+import { COURSES, grantedBy } from "./_courses.mjs";
 import { packageList, packageFile } from "./_content.mjs";
 const PKGS = new Set(["rso-pkg"]);
 const TYPES = { docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", zip: "application/zip" };
@@ -17,7 +17,7 @@ export default async (req) => {
   let access = isAdminEmail(user.email) ? { admin: true } : isTesterEmail(user.email) ? { tester: true } : null;
   if (!access) {
     const { data, error } = await admin().from("course_purchases").select("access_until")
-      .eq("user_id", user.id).eq("course_id", id).eq("status", "active").gt("access_until", new Date().toISOString())
+      .eq("user_id", user.id).in("course_id", grantedBy(id)).eq("status", "active").gt("access_until", new Date().toISOString())
       .order("access_until", { ascending: false }).limit(1);
     if (error) return json({ error: "Could not check your purchase. Please try again." }, 500);
     if (data && data.length) access = { until: data[0].access_until };

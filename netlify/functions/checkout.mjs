@@ -1,6 +1,6 @@
 // Starts a Stripe Checkout for the one-time purchase.
 import { stripe, admin, siteUrl, json, userFrom, env, isAdminEmail, isTesterEmail } from "./_shared.mjs";
-import { COURSES, MAX_SEATS, unitPrice } from "./_courses.mjs";
+import { COURSES, grantedBy, MAX_SEATS, unitPrice, staffUnit } from "./_courses.mjs";
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
   const user = await userFrom(req);
@@ -35,19 +35,24 @@ export default async (req) => {
     const seats = Math.floor(Number(body.seats) || 1);
     if (c.kind === "qbank" && seats !== 1) return json({ error: "Each person needs their own access. For a class or program, email info@aegishealthphysics.com." }, 400);
     if (c.kind === "download" && seats !== 1) return json({ error: "The package is licensed per facility. Buy one copy for each facility." }, 400);
+    if (c.kind === "bundle" && seats !== 1) return json({ error: "RSO Program Complete covers one person and one facility. For more, email info@aegishealthphysics.com." }, 400);
     if (seats < 1 || seats > MAX_SEATS) return json({ error: `Choose 1 to ${MAX_SEATS} seats. For 11 or more, email info@aegishealthphysics.com for an invoice.` }, 400);
+    const staff = c.staffCourse ? Math.floor(Number(body.staff) || 1) : 0;
+    if (c.staffCourse && (staff < 1 || staff > MAX_SEATS)) return json({ error: `Choose 1 to ${MAX_SEATS} ancillary staff. For more, add a facility license for the ancillary staff course, which covers everyone at one facility.` }, 400);
+    const meta = { course_id: body.course, supabase_user_id: user.id, seats: String(seats), ...(staff ? { staff: String(staff) } : {}) };
     if (seats === 1) {
-      const { data: owned } = await db.from("course_purchases").select("id").eq("user_id", user.id).eq("course_id", body.course).eq("status", "active").gt("access_until", new Date().toISOString()).limit(1);
-      if (owned && owned.length) return json({ error: c.kind === "qbank" ? "You already have access. Refresh this page to start studying." : "You already have this course. To buy for others, choose 2 or more seats." }, 409);
+      const { data: owned } = await db.from("course_purchases").select("course_id").eq("user_id", user.id).in("course_id", [...grantedBy(body.course), ...(c.includes || [])]).eq("status", "active").gt("access_until", new Date().toISOString()).limit(1);
+      if (owned && owned.length) return json({ error: c.kind === "bundle" ? (owned[0].course_id === body.course ? "You already have RSO Program Complete. Refresh this page to open it." : "You already have part of this. Email info@aegishealthphysics.com and we will sort out the rest, so you don't pay twice.") : c.kind === "download" ? "You already have these templates. Refresh this page to download them." : c.kind === "qbank" ? "You already have access. Refresh this page to start studying." : "You already have this course. To buy for others, choose 2 or more seats." }, 409);
     }
     const session = await s.checkout.sessions.create({
       mode: "payment",
       customer_email: user.email,
       client_reference_id: user.id,
-      line_items: [{ quantity: seats, price_data: { currency: "usd", unit_amount: unitPrice(c, seats), product_data: { name: c.name + (seats > 1 ? " (group seat)" : ""), description: c.kind === "qbank" ? "Online question bank: 1,171 questions in 5 full-length practice exams, " + Math.round(c.days / 30.4) + " months of access." : (seats > 1 ? "One seat per learner. You will get a seat code for each person. " : "") + "Self-paced online course, " + Math.round(c.days / 30.4) + " months of access, with certificate and training record." } } }],
+      line_items: [{ quantity: seats, price_data: { currency: "usd", unit_amount: unitPrice(c, seats), product_data: { name: c.name + (seats > 1 ? " (group seat)" : ""), description: c.kind === "qbank" ? "Online question bank: 1,171 questions in 5 full-length practice exams, " + Math.round(c.days / 30.4) + " months of access." : c.kind === "bundle" ? "The Medical RSO online course for one person, the ancillary staff course for one staff member, and five editable Word templates for one facility. " + Math.round(c.days / 30.4) + " months of access and updates." : c.kind === "download" ? "Five editable Word templates for one facility. " + Math.round(c.days / 30.4) + " months of downloads and updates." : (seats > 1 ? "One seat per learner. You will get a seat code for each person. " : "") + "Self-paced online course, " + Math.round(c.days / 30.4) + " months of access, with certificate and training record." } } },
+        ...(staff > 1 ? [{ quantity: staff - 1, price_data: { currency: "usd", unit_amount: staffUnit(c, staff), product_data: { name: COURSES[c.staffCourse].name + " (added staff)", description: "One seat code for each added person. 12 months of access." } } }] : [])],
       allow_promotion_codes: seats === 1,
-      metadata: { course_id: body.course, supabase_user_id: user.id, seats: String(seats) },
-      payment_intent_data: { metadata: { course_id: body.course, supabase_user_id: user.id, seats: String(seats) } },
+      metadata: meta,
+      payment_intent_data: { metadata: meta },
       success_url: `${siteUrl()}${c.path}?checkout=success`,
       cancel_url: `${siteUrl()}${c.path}?checkout=cancel`,
     });

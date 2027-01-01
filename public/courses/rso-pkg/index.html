@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RSO Program Package: Radiation Safety Program Templates | Aegis Health Physics</title>
+<title>RSO Program Templates: Radiation Safety Program Documents | Aegis Health Physics</title>
 <meta name="description" content="Editable Word templates for a medical radiation safety program: RSC charter and RSO authority, ALARA program, annual program review checklist, 8 core SOPs, and forms and logs, cited to 10 CFR Parts 19, 20 and 35.">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -43,7 +43,7 @@ main.cs h2{margin:28px 0 6px;font-size:22px;color:#0B2A4A}main.cs h2.inc{margin-
 <section class="hero short">
   <div class="wrap">
     <p class="eyebrow">Editable Word templates</p>
-    <h1>RSO Program Package</h1>
+    <h1>RSO Program Templates</h1>
     <p class="lead">The written radiation safety program a nuclear medicine clinic needs, ready to fill in. Five Word documents, every requirement cited to the rule behind it.</p>
   </div>
 </section>
@@ -67,9 +67,9 @@ main.cs h2{margin:28px 0 6px;font-size:22px;color:#0B2A4A}main.cs h2.inc{margin-
     <h2 style="color:#0B2A4A">Who it's for</h2>
     <p>New RSOs, clinic managers and imaging practices starting or rebuilding a nuclear medicine radiation safety program, and anyone preparing for a license application or an inspection who needs the paperwork in order.</p>
     <h2 style="color:#0B2A4A">What it is not</h2>
-    <p>These are templates. Your license conditions and the commitments in your license application control, and your RSO must review and adopt the documents for your program. Want them tailored to your license? <a href="/consulting/">Aegis consulting</a> can do that. New to the RSO role? Pair the package with <a href="/courses/rso/">The Medical RSO course</a>.</p>
+    <p>These are templates. Your license conditions and the commitments in your license application control, and your RSO must review and adopt the documents for your program. Want them tailored to your license? <a href="/consulting/">Aegis consulting</a> can do that. New to the RSO role? Pair the templates with <a href="/courses/rso/">The Medical RSO course</a>, or get both, plus the ancillary staff course, in <a href="/courses/rso-complete/">RSO Program Complete</a>.</p>
   </section>
-  <p class="fine">Buying for more than one facility? Buy one copy for each, or <a href="mailto:info@aegishealthphysics.com?subject=RSO%20Program%20Package%20for%20multiple%20facilities">email us</a>. See the <a href="/education/#refunds">refund policy</a>.</p>
+  <p class="fine">Buying for more than one facility? Buy one copy for each, or <a href="mailto:info@aegishealthphysics.com?subject=RSO%20Program%20Templates%20for%20multiple%20facilities">email us</a>. See the <a href="/education/#refunds">refund policy</a>.</p>
 </main>
 <footer class="site" id="contact">
   <div class="wrap"><span>Aegis Health Physics, LLC · Veteran-owned<br>P.O. Box 14081, Knoxville, Tennessee 37914</span><span><a href="tel:+18653143893">(865) 314-3893</a> · <a href="mailto:info@aegishealthphysics.com">info@aegishealthphysics.com</a></span></div>
@@ -113,7 +113,7 @@ function files(b){
 function whoLine(){return `<p class="who">Signed in as ${esc(session.user.email)} · <button class="link" id="out">Sign out</button></p>`}
 function bindOut(){const b=document.getElementById("out");if(b)b.onclick=()=>sb.auth.signOut()}
 function buy(cancelled){
-  side.innerHTML=whoLine()+`<h2>Get the package</h2><div class="price">${money(PRICE)} <small>per facility</small></div><p style="margin:0">One payment. Download all five Word templates right away, plus any updates for 12 months.</p>
+  side.innerHTML=whoLine()+`<h2>Get the templates</h2><div class="price">${money(PRICE)} <small>per facility</small></div><p style="margin:0">One payment. Download all five Word templates right away, plus any updates for 12 months.</p>
   <button class="bigbtn" id="buy">Buy now</button><div id="bout">${cancelled?msg("Checkout was cancelled. You have not been charged."):""}</div>
   <p class="fine">Payment is handled securely by Stripe. You will get an email receipt.</p>`;
   bindOut();
@@ -122,10 +122,10 @@ function buy(cancelled){
     catch(e){document.getElementById("bout").innerHTML=msg(e.message,true);b.disabled=false;b.textContent="Buy now"}};
 }
 function soon(){
-  side.innerHTML=whoLine()+`<h2>Get the package</h2><div class="price">${money(PRICE)} <small>per facility</small></div><p style="margin:0">Online purchase isn't open yet. Email us and we'll get you the files.</p><a class="bigbtn" style="display:grid;place-items:center;text-decoration:none" href="mailto:info@aegishealthphysics.com?subject=Enrollment%3A%20RSO%20Program%20Package">Email us</a>`;bindOut()}
+  side.innerHTML=whoLine()+`<h2>Get the templates</h2><div class="price">${money(PRICE)} <small>per facility</small></div><p style="margin:0">Online purchase isn't open yet. Email us and we'll get you the files.</p><a class="bigbtn" style="display:grid;place-items:center;text-decoration:none" href="mailto:info@aegishealthphysics.com?subject=Enrollment%3A%20RSO%20Program%20Templates">Email us</a>`;bindOut()}
 function auth(mode){
   const title=mode==="up"?"Create your account":mode==="reset"?"Reset your password":"Sign in";
-  side.innerHTML=`<h2>${title}</h2><div class="price">${money(PRICE)} <small>per facility</small></div><p style="margin:0 0 4px">${mode==="up"?"Create an account to buy and download the package.":mode==="in"?"Sign in to buy or download your files.":"We will email you a reset link."}</p>
+  side.innerHTML=`<h2>${title}</h2><div class="price">${money(PRICE)} <small>per facility</small></div><p style="margin:0 0 4px">${mode==="up"?"Create an account to buy and download the templates.":mode==="in"?"Sign in to buy or download your files.":"We will email you a reset link."}</p>
   <form class="auth" id="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required>${mode==="reset"?"":`<label for="pw">Password</label><input id="pw" type="password" minlength="8" autocomplete="${mode==="up"?"new-password":"current-password"}" required>`}<button class="bigbtn" type="submit">${mode==="up"?"Create account":mode==="reset"?"Send reset link":"Sign in"}</button></form><div id="aout"></div>
   <p style="margin:10px 0 0">${mode==="up"?'<button class="link" data-m="in">Already have an account? Sign in</button>':'<button class="link" data-m="up">New here? Create an account</button>'}${mode==="in"?' &nbsp; <button class="link" data-m="reset">Forgot password?</button>':''}</p>`;
   side.querySelectorAll("button[data-m]").forEach(b=>b.onclick=()=>auth(b.dataset.m));

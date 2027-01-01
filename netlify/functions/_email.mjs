@@ -10,7 +10,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const money = (cents) => "$" + (Number(cents || 0) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const day = (d) => new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/New_York" });
 
-// order: { to, kind: "course"|"seats"|"license"|"download"|"chp"|"qbank", courseId, amount, quantity, sessionId, codes, facility, until }
+// order: { to, kind: "course"|"seats"|"license"|"download"|"bundle"|"chp"|"qbank", courseId, amount, quantity, sessionId, codes, facility, until }
 export function buildOrderEmail(o) {
   const c = COURSES[o.courseId] || {};
   const name = o.kind === "chp" ? "ABHP CHP Part I Exam Prep (12 months)" : (c.name || "Your purchase") + (o.kind === "license" ? " (facility license)" : "");
@@ -32,6 +32,13 @@ export function buildOrderEmail(o) {
   } else if (o.kind === "download") {
     what = `<p>Your files are ready. Sign in with this email address to download them:</p>${button(url, "Download your files")}`;
     whatText = `Your files are ready. Sign in with this email address to download them: ${url}`;
+  } else if (o.kind === "bundle") {
+    const staffUrl = SITE() + COURSES[c.staffCourse].path;
+    const list = (o.codes || []).map((x) => `<li style="font-family:Consolas,monospace;font-size:16px;margin:4px 0">${esc(x)}</li>`).join("");
+    what = `<p>Your RSO course and your templates are ready. Sign in with this email address to open them:</p>${button(url, "Open your purchase")}
+      <p><b>Ancillary staff codes.</b> Give one code to each staff member. Each code unlocks the ancillary staff course for one person.</p><ol>${list}</ol>
+      <p><b>How each person redeems a code:</b> go to <a href="${staffUrl}">${esc(staffUrl)}</a>, create an account with their own email address, and enter the code on that page.</p>`;
+    whatText = `Your RSO course and your templates are ready. Sign in with this email address to open them: ${url}\n\nAncillary staff codes (one per person):\n${(o.codes || []).join("\n")}\n\nHow each person redeems a code: go to ${staffUrl}, create an account with their own email address, and enter the code.`;
   } else if (o.kind === "chp" || o.kind === "qbank") {
     what = `<p>Your access is active. Sign in with this email address to start studying:</p>${button(url, "Open the question bank")}`;
     whatText = `Your access is active. Sign in with this email address to start studying: ${url}`;

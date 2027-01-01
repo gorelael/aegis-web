@@ -34,6 +34,7 @@ section.grp.alt{background:#F3F6F9}
 .pk-sel{display:flex;flex-direction:column;gap:6px}
 .pk-sel label{font-weight:700;color:#0B2A4A;font-size:14px;margin-top:6px}
 .pk-sel select{min-height:46px;border:1px solid #C9D5E2;border-radius:8px;font:inherit;padding:0 10px;background:#fff}
+.pk-only{margin:8px 0 0;color:#0B2A4A;font-weight:600;font-size:15px}
 .pk-out{display:flex;flex-direction:column;gap:8px;justify-content:center}
 .pk-out h3{margin:0;color:#0B2A4A;font-size:21px}
 .pk-out .rule{margin:0;color:#5C6B7A;font-size:15px}
@@ -92,8 +93,9 @@ section.grp{padding-top:48px;padding-bottom:8px}
       <div class="pk-sel">
         <label for="pkState">Your state</label>
         <select id="pkState"></select>
-        <label for="pkType">Practice type</label>
+        <label for="pkType" id="pkTypeLabel">Practice type</label>
         <select id="pkType"></select>
+        <p class="pk-only" id="pkOnly" aria-live="polite" hidden></p>
       </div>
       <div class="pk-out" id="pkOut" aria-live="polite"></div>
     </div>
@@ -103,17 +105,17 @@ section.grp{padding-top:48px;padding-bottom:8px}
         <li data-st="Georgia" data-ty="Medical" data-rule="Rule 111-8-90-.04: 6 hours for every operator" data-open="1"><a href="/courses/xr-ga-med/">Georgia, medical</a></li>
         <li data-st="Georgia" data-ty="Dental" data-rule="Rule 111-8-90-.04: 6 hours for every operator" data-open="1"><a href="/courses/xr-ga-dent/">Georgia, dental</a></li>
         <li data-st="Georgia" data-ty="Veterinary" data-rule="Rule 111-8-90-.04: 6 hours for every operator" data-open="1"><a href="/courses/xr-ga-vet/">Georgia, veterinary</a></li>
-        <li data-st="Alabama" data-ty="Medical, dental or veterinary" data-rule="Rule 420-3-26-.06: operators instructed and competent" data-open="1"><a href="/courses/xr-al/">Alabama, medical, dental or veterinary</a></li>
-        <li data-st="Idaho" data-ty="Medical, dental or veterinary" data-rule="IDAPA 16.02.27.009: trained and shown to be competent before operating" data-open="1"><a href="/courses/xr-id/">Idaho, medical, dental or veterinary</a></li>
+        <li data-st="Alabama" data-only="One course covers medical, dental and veterinary" data-ty="Medical, dental or veterinary" data-rule="Rule 420-3-26-.06: operators instructed and competent" data-open="1"><a href="/courses/xr-al/">Alabama, medical, dental or veterinary</a></li>
+        <li data-st="Idaho" data-only="One course covers medical, dental and veterinary" data-ty="Medical, dental or veterinary" data-rule="IDAPA 16.02.27.009: trained and shown to be competent before operating" data-open="1"><a href="/courses/xr-id/">Idaho, medical, dental or veterinary</a></li>
         <li data-st="Nevada" data-ty="Dental" data-rule="NAC 459.552: operators instructed and competent, with records of both" data-open="1"><a href="/courses/xr-nv-dent/">Nevada, dental</a></li>
         <li data-st="Nevada" data-ty="Veterinary" data-rule="NAC 459.552: operators instructed and competent, with records of both" data-open="1"><a href="/courses/xr-nv-vet/">Nevada, veterinary</a></li>
-        <li data-st="Pennsylvania" data-ty="Veterinary" data-rule="25 Pa. Code 223.31: operators instructed and competent, with continuing education every 4 years" data-open="1"><a href="/courses/xr-pa-vet/">Pennsylvania, veterinary</a></li>
-        <li data-st="Florida" data-ty="Veterinary" data-rule="Rule 64E-5.502: operators instructed and competent" data-open="1"><a href="/courses/xr-fl-vet/">Florida, veterinary</a></li>
-        <li data-st="California" data-ty="Veterinary" data-rule="B&amp;P Code 4840.7: assistants trained in radiation safety, with a record on file" data-open="1"><a href="/courses/xr-ca-vet/">California, veterinary</a></li>
-        <li data-st="South Carolina" data-ty="Veterinary" data-rule="RHB 4.12.22.1: training before independent work" data-open="1"><a href="/courses/xr-sc-vet/">South Carolina, veterinary</a></li>
-        <li data-st="Kentucky" data-ty="Dental assistants" data-rule="201 KAR 8:571: 6-hour dental radiography safety course" data-when="Pending Board of Dentistry confirmation"><a href="/courses/xr-ky-dent/">Kentucky, dental assistants</a> · pending Board of Dentistry confirmation</li>
-        <li data-st="Tennessee" data-ty="Operator CE, 6 hours" data-rule="20 hours of X-ray operator CE every 2 years" data-when="Pending Board of Medical Examiners approval"><a href="/courses/xr-tn/">Tennessee, operator CE, 6 hours</a> · pending Board of Medical Examiners approval</li>
-        <li data-st="Mississippi" data-ty="Limited operators" data-rule="Limited operators: 6 hours in radiation protection" data-when="Pending Board of Medical Licensure approval"><a href="/courses/xr-ms/">Mississippi, limited operators</a> · pending Board of Medical Licensure approval</li>
+        <li data-st="Pennsylvania" data-only="Veterinary practices only" data-ty="Veterinary" data-rule="25 Pa. Code 223.31: operators instructed and competent, with continuing education every 4 years" data-open="1"><a href="/courses/xr-pa-vet/">Pennsylvania, veterinary</a></li>
+        <li data-st="Florida" data-only="Veterinary practices only" data-ty="Veterinary" data-rule="Rule 64E-5.502: operators instructed and competent" data-open="1"><a href="/courses/xr-fl-vet/">Florida, veterinary</a></li>
+        <li data-st="California" data-only="Veterinary practices only" data-ty="Veterinary" data-rule="B&amp;P Code 4840.7: assistants trained in radiation safety, with a record on file" data-open="1"><a href="/courses/xr-ca-vet/">California, veterinary</a></li>
+        <li data-st="South Carolina" data-only="Veterinary practices only" data-ty="Veterinary" data-rule="RHB 4.12.22.1: training before independent work" data-open="1"><a href="/courses/xr-sc-vet/">South Carolina, veterinary</a></li>
+        <li data-st="Kentucky" data-only="Dental assistants only" data-ty="Dental assistants" data-rule="201 KAR 8:571: 6-hour dental radiography safety course" data-when="Pending Board of Dentistry confirmation"><a href="/courses/xr-ky-dent/">Kentucky, dental assistants</a> · pending Board of Dentistry confirmation</li>
+        <li data-st="Tennessee" data-only="Operator continuing education only" data-ty="Operator CE, 6 hours" data-rule="20 hours of X-ray operator CE every 2 years" data-when="Pending Board of Medical Examiners approval"><a href="/courses/xr-tn/">Tennessee, operator CE, 6 hours</a> · pending Board of Medical Examiners approval</li>
+        <li data-st="Mississippi" data-only="Limited operators only" data-ty="Limited operators" data-rule="Limited operators: 6 hours in radiation protection" data-when="Pending Board of Medical Licensure approval"><a href="/courses/xr-ms/">Mississippi, limited operators</a> · pending Board of Medical Licensure approval</li>
       </ul>
     </details>
     <p class="fine">Don't see your state? <a href="mailto:info@aegishealthphysics.com?subject=X-ray%20operator%20training%20for%20my%20state">Tell us where you practice</a>. These courses provide radiation safety training. They do not license anyone to operate X-ray equipment; follow your state's operator rules and your employer's procedures.</p>
@@ -128,7 +130,7 @@ section.grp{padding-top:48px;padding-bottom:8px}
 <section class="block grp alt" id="programs">
   <div class="wrap">
     <h2>RSOs and Shippers</h2>
-    <div class="cards"><div class="card" id="rso"><h3>The Medical RSO</h3><ul class="cov"><li>RSO authority and duties, and running the committee</li><li>Every program element, rule by rule, from ALARA to medical events</li><li>Audits, inspections and a sample audit checklist</li></ul><p class="more"><a href="/courses/rso/">Course details →</a></p></div><div class="card" id="rso-pkg"><span class="tag">5 Word templates</span><h3>RSO Program Package</h3><ul class="cov"><li>Committee charter and RSO delegation of authority</li><li>ALARA program, annual review checklist and 8 core SOPs</li><li>9 forms and logs, each cited to the rule behind it</li></ul><p class="more"><a href="/courses/rso-pkg/">Package details →</a></p></div><div class="card" id="dot"><h3>DOT Hazmat Shipper Training: Radioactive Materials</h3><ul class="cov"><li>DOT 49 CFR training, including air transport requirements under 49 CFR</li><li>Classification, packaging, labeling and shipping papers</li><li>Function-specific tracks and a training record for the employer</li></ul><p class="more"><a href="/courses/dot-ram/">Course details →</a></p></div></div>
+    <div class="cards"><div class="card" id="rso"><h3>The Medical RSO</h3><ul class="cov"><li>RSO authority and duties, and running the committee</li><li>Every program element, rule by rule, from ALARA to medical events</li><li>Audits, inspections and a sample audit checklist</li></ul><p class="more"><a href="/courses/rso/">Course details →</a></p></div><div class="card" id="rso-pkg"><span class="tag">5 Word templates</span><h3>RSO Program Templates</h3><ul class="cov"><li>Committee charter and RSO delegation of authority</li><li>ALARA program, annual review checklist and 8 core SOPs</li><li>9 forms and logs, each cited to the rule behind it</li></ul><p class="more"><a href="/courses/rso-pkg/">Template details →</a></p></div><div class="card" id="rso-complete"><span class="tag">Courses and templates</span><h3>RSO Program Complete</h3><ul class="cov"><li>The Medical RSO course, with final exam and certificate</li><li>Ancillary staff course: one person included, add more as needed</li><li>All five RSO Program Templates, ready to edit</li></ul><p class="more"><a href="/courses/rso-complete/">Details →</a></p></div><div class="card" id="dot"><h3>DOT Hazmat Shipper Training: Radioactive Materials</h3><ul class="cov"><li>DOT 49 CFR training, including air transport requirements under 49 CFR</li><li>Classification, packaging, labeling and shipping papers</li><li>Function-specific tracks and a training record for the employer</li></ul><p class="more"><a href="/courses/dot-ram/">Course details →</a></p></div></div>
   </div>
 </section>
 <section class="block" style="padding-top:0"><div class="wrap"><div class="cta-band"><p>Training a whole team, or need a course we don't offer yet?</p><a class="btn" href="mailto:info@aegishealthphysics.com?subject=Training%20for%20my%20team">Email us</a></div></div></section>
@@ -136,11 +138,12 @@ section.grp{padding-top:48px;padding-bottom:8px}
 (function(){
   const items=[...document.querySelectorAll("#allStates li")];if(!items.length)return;
   const states=[...new Set(items.map(li=>li.dataset.st))];
-  const pk=document.getElementById("picker"),sS=document.getElementById("pkState"),sT=document.getElementById("pkType"),out=document.getElementById("pkOut");
+  const pk=document.getElementById("picker"),sS=document.getElementById("pkState"),sT=document.getElementById("pkType"),out=document.getElementById("pkOut"),sL=document.getElementById("pkTypeLabel"),sO=document.getElementById("pkOnly");
   const opt=(v,t)=>{const o=document.createElement("option");o.value=v;o.textContent=t;return o};
   sS.append(opt("","Choose a state"));states.forEach(s=>sS.append(opt(s,s)));
   function fillTypes(){sT.innerHTML="";const list=items.filter(li=>li.dataset.st===sS.value);
-    if(!list.length){sT.append(opt("","Choose a state first"));sT.disabled=true}else{sT.disabled=list.length===1;list.forEach(li=>sT.append(opt(li.dataset.ty,li.dataset.ty)))}show()}
+    if(!list.length){sT.append(opt("","Choose a state first"));sT.disabled=true}else{sT.disabled=false;list.forEach(li=>sT.append(opt(li.dataset.ty,li.dataset.ty)))}
+    const one=list.length===1;sT.hidden=sL.hidden=one;sO.hidden=!one;sO.textContent=one?(list[0].dataset.only||list[0].dataset.ty):"";show()}
   function show(){out.innerHTML="";const li=items.find(x=>x.dataset.st===sS.value&&x.dataset.ty===sT.value);
     if(!li){const p=document.createElement("p");p.className="pk-hint";p.textContent="Pick your state to see the course built to your state's rule.";out.append(p);return}
     const a=li.querySelector("a");const h=document.createElement("h3");h.textContent=sS.value+": "+sT.value;
@@ -157,13 +160,9 @@ section.grp{padding-top:48px;padding-bottom:8px}
     <h2 style="margin-top:4px">Refunds</h2>
     <div class="policy">
       <h3>ABHP CHP Part I and Nuclear Medicine Technologist Exam Prep</h3>
-      <p>Full refund within 7 days of purchase if you have answered fewer than 25 questions. After 7 days, or once you have answered 25 or more questions, the sale is final. Not sure yet? Try the free 10-question sample first: <a href="/chp/sample/">CHP Part I</a> or <a href="/nmt/sample/">nuclear medicine</a>. If you're charged twice, or something breaks on our end and we can't fix it, email <a href="mailto:info@aegishealthphysics.com">info@aegishealthphysics.com</a> and we'll make it right.</p>
-      <h3>Training courses</h3>
-      <p>Full refund within 14 days of purchase if you have not started the final test. Once a certificate or DOT training record has been issued, the purchase is final.</p>
-      <h3>Document packages</h3>
-      <p>Full refund within 14 days of purchase if you have not downloaded any file. Once a file has been downloaded, the purchase is final, because downloaded documents cannot be returned.</p>
-      <h3>Group and organization purchases</h3>
-      <p>Seats that have not been used can be refunded within 30 days of purchase.</p>
+      <p>Full refund within 7 days of purchase if you have answered fewer than 25 questions. Not sure yet? Try the free 10-question sample first: <a href="/chp/sample/">CHP Part I</a> or <a href="/nmt/sample/">nuclear medicine</a>.</p>
+      <h3>Training courses and document packages</h3>
+      <p>Full refund within 14 days of purchase if you have not started the course's final test or downloaded any file from the package. Once a certificate or DOT training record has been issued, or a file has been downloaded, the purchase is final.</p>
       <h3>How to ask for a refund</h3>
       <p>Email <a href="mailto:info@aegishealthphysics.com?subject=Refund%20request">info@aegishealthphysics.com</a> from the address on your account. Approved refunds go back to the original payment method, usually within 5 to 10 business days, and your access ends when the refund is issued.</p>
       <p class="fine">If a technical problem on our side keeps you from using what you bought, contact us and we will make it right regardless of the timelines above.</p>

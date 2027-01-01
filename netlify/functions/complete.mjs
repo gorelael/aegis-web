@@ -2,7 +2,7 @@
 // Checks: the learner can open the course (admin, tester or an active purchase or seat), the reported score
 // is a pass (80%, the pass mark on every course), and a certificate ID can't be taken over from another learner.
 import { admin, json, userFrom, isAdminEmail, isTesterEmail } from "./_shared.mjs";
-import { COURSES } from "./_courses.mjs";
+import { COURSES, grantedBy } from "./_courses.mjs";
 import { sendCertificateEmail } from "./_email.mjs";
 const s = (v, n) => String(v == null ? "" : v).slice(0, n);
 // Certificate course IDs (AEGIS-DOT-RAM, AEGIS-XR-GA-MED) map to catalog IDs (dot-ram, xr-ga-med).
@@ -28,7 +28,7 @@ export default async (req) => {
   const db = admin();
   if (!isAdminEmail(user.email) && !isTesterEmail(user.email)) {
     const { data, error } = await db.from("course_purchases").select("id")
-      .eq("user_id", user.id).eq("course_id", key).eq("status", "active").gt("access_until", new Date().toISOString()).limit(1);
+      .eq("user_id", user.id).in("course_id", grantedBy(key)).eq("status", "active").gt("access_until", new Date().toISOString()).limit(1);
     if (error) return json({ error: "Could not check your enrollment. Please try again." }, 500);
     if (!data || !data.length) return json({ error: "This account is not enrolled in that course." }, 403);
   }

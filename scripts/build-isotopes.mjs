@@ -93,7 +93,7 @@ ${g ? `<section class="calc" id="dose-rate">
   <div><h3>Activity remaining${cite("icrp")}</h3><table><thead><tr><th scope="col">Time (${UN[i.u]})</th><th scope="col">Percent left</th><th scope="col">From 10 mCi</th></tr></thead><tbody>${rows(k).map(([t, r]) => `<tr><th scope="row">${n(t, 4)}</th><td>${n(r * 100)}%</td><td>${n(r * 10)} mCi</td></tr>`).join("")}</tbody></table></div>
   ${g ? `<div><h3>Lead thickness${kids.length ? ", with decay products" : ""}${cite("smith")}</h3><table><thead><tr><th scope="col">Layer</th><th scope="col">Lead (mm)</th></tr></thead><tbody>${layers.map(([l, t]) => `<tr><th scope="row">${l}</th><td>${n(t)}</td></tr>`).join("")}</tbody></table><p class="note">Total thickness from bare. Deeper layers can be much thicker than the first when an isotope emits a mix of energies.${["In-111", "Sm-153"].includes(k) ? ` Where a published layer was thinner than narrow-beam attenuation allows, we use the thicker value, calculated from NIST coefficients.${cite("nist")}` : ""}</p></div>` : ""}
   </div>
-  <p class="note">The activity table is calculated from the half-life. The dose rate and lead tools use the gamma constant and lead layers from the reference shown. For the methods, see the <a href="/calculators/#references">calculator references</a>. Verify results against your own measurements and procedures.</p>
+  <p class="note">The activity table is calculated from the half-life. The dose rate and lead tools use the gamma constant and lead layers from the reference shown. For all sources, see the <a href="/calculators/#references">calculator references</a>. Verify results against your own measurements and procedures.</p>
 </section>
 <section class="calc data" id="references">
   <h2>References</h2>

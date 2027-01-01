@@ -62,6 +62,25 @@ export default async (req) => {
         }
       } else if (courseId && cs.payment_status === "paid" && cs.client_reference_id) {
         const days = (COURSES[courseId] && COURSES[courseId].days) || 365;
+        // Bundle with staff seats: issue the codes first, so they are there when the purchase page opens (idempotent on retries).
+        const staffCourse = COURSES[courseId] && COURSES[courseId].staffCourse;
+        let codes = null;
+        if (staffCourse) {
+          const staff = Math.max(1, Number(cs.metadata.staff) || 1);
+          const { data: have, error: hErr } = await db.from("course_seats").select("code").eq("stripe_session_id", cs.id);
+          if (hErr) throw hErr;
+          const rows = [];
+          for (let i = (have || []).length; i < staff; i++) rows.push({
+            code: "AEG-" + randomBytes(4).toString("hex").toUpperCase(),
+            course_id: staffCourse,
+            buyer_id: cs.client_reference_id,
+            buyer_email: cs.customer_email || cs.customer_details?.email || null,
+            stripe_session_id: cs.id,
+            stripe_payment_intent_id: typeof cs.payment_intent === "string" ? cs.payment_intent : cs.payment_intent?.id,
+          });
+          if (rows.length) { const { error: sErr } = await db.from("course_seats").insert(rows); if (sErr) throw sErr; }
+          codes = [...(have || []), ...rows].map((r) => r.code);
+        }
         const { data: had } = await db.from("course_purchases").select("id").eq("stripe_session_id", cs.id).maybeSingle();
         const until = new Date(Date.now() + days * 86400000).toISOString();
         const { error } = await db.from("course_purchases").upsert({
@@ -74,7 +93,7 @@ export default async (req) => {
           access_until: until,
         }, { onConflict: "stripe_session_id" });
         if (error) throw error;
-        if (!had) mail = { ...base, kind: COURSES[courseId] && COURSES[courseId].kind === "download" ? "download" : COURSES[courseId] && COURSES[courseId].kind === "qbank" ? "qbank" : "course", until };
+        if (!had) mail = { ...base, kind: COURSES[courseId] && COURSES[courseId].kind === "download" ? "download" : COURSES[courseId] && COURSES[courseId].kind === "bundle" ? "bundle" : COURSES[courseId] && COURSES[courseId].kind === "qbank" ? "qbank" : "course", until, ...(codes ? { codes } : {}) };
       } else if (cs.mode === "payment" && cs.payment_status === "paid" && cs.client_reference_id) {
         const until = new Date(Date.now() + accessDays() * 86400000).toISOString();
         const { data: had } = await db.from("subscriptions").select("stripe_payment_intent_id").eq("user_id", cs.client_reference_id).maybeSingle();

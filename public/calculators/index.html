@@ -14,6 +14,18 @@
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/calculators/calc.css">
 <link rel="canonical" href="https://aegishealthphysics.com/calculators/">
+<style>
+.isofind{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0}
+.isofind label{font-weight:600;color:#0B2A4A}
+.isofind input{min-height:44px;flex:0 1 280px;min-width:0;padding:0 12px;border:1px solid #C9D5E2;border-radius:8px;font:inherit;font-size:16px}
+.isofind span{font-size:14px;color:#5C6B7A}
+#isoTable thead th{padding-right:12px}
+#isoTable .sortb{display:inline;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:inherit;cursor:pointer}
+#isoTable .sortb:hover{text-decoration:underline}
+#isoTable .sortb::after{content:"\a0\2195";opacity:.45}
+#isoTable th[aria-sort=ascending] .sortb::after{content:"\a0\2191";opacity:1}
+#isoTable th[aria-sort=descending] .sortb::after{content:"\a0\2193";opacity:1}
+</style>
 </head>
 <body>
 <header class="site">
@@ -25,7 +37,7 @@
   <div class="wrap">
     <p class="eyebrow">Calculators</p>
     <h1>Radiation safety calculators</h1>
-    <p class="lead">Free tools for the hot lab, the RSO office and exam study. No sign-in, and nothing you enter leaves your device.</p>
+    <p class="lead">Free tools for the hot lab, the RSO office and exam study.</p>
   </div>
 </section>
 <nav class="jump" aria-label="Calculators"><div class="wrap"><a href="#decay-correction" data-g="decay">Decay</a><a href="#dose-rate" data-g="rate">Dose rate and shielding</a><a href="#patient-release" data-g="release">Patient release</a><a href="#units" data-g="units">Units</a><a href="#isotopes" data-g="iso">Isotopes</a><a href="#sources" data-g="src">Sources</a></div></nav>
@@ -88,19 +100,9 @@
 </section>
 <!-- isotopes:end -->
 <section class="calc data" id="sources" data-g="src">
-  <h2>Data and Sources</h2>
-  <p class="intro">These are estimates for planning and study. Verify any result against your own measurements and procedures before you rely on it.</p>
-  <h3>How we use the data</h3>
-  <ul>
-    <li>Half-lives: all <span class="isoCount"></span> isotopes are from ICRP Publication 107.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></li>
-    <li>Gamma constants and lead layers: Smith and Stabin, Table 1. Broad beam, photons above 15 keV.<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup></li>
-    <li>We recalculated each gamma constant from ICRP 107 emissions.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Isotopes that emit mostly photons below about 35 keV, such as I-125, can be up to 16% higher here than our result, so they err on the safe side.</li>
-    <li>Pd-103 is 10.4% above the published value because we add the x-rays from its daughter, Rh-103m.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></li>
-    <li>Where a published lead layer was thinner than narrow-beam attenuation allows, we use the thicker value, calculated from NIST coefficients.<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></li>
-    <li>"+ decay products" adds the listed daughters in equilibrium with the parent.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a>, <a href="#ref-5" aria-label="Reference 5">5</a></sup> For Cs-137, the published value already covers Ba-137m.<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup></li>
-    <li>Concrete and steel layers, for Cs-137 and Co-60 only: OSHA.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></li>
-    <li>Isotopes with little or no gamma emission, such as Y-90 and P-32, are in the decay calculator only. So is Th-227, because its longer-lived daughter Ra-223 keeps building up.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></li>
-  </ul>
+  <h2>Gamma Constants and Lead</h2>
+  <div class="isofind"><label for="isoFind">Find an isotope</label><input id="isoFind" type="search" autocomplete="off" spellcheck="false" placeholder="Lu-177, 177 or lutetium"><span id="isoHits" aria-live="polite"></span></div>
+  <div class="tbl"><table id="isoTable"><thead><tr><th scope="col">Isotope</th><th scope="col">Half-life<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></th><th scope="col">Gamma constant (R·cm<sup>2</sup>/(mCi·h))<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup></th><th scope="col">With decay products</th><th scope="col">Lead HVL (mm)<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup></th><th scope="col">QVL</th><th scope="col">TVL</th><th scope="col">1% layer</th><th scope="col">0.1% layer</th></tr></thead><tbody id="isoRows"></tbody></table></div>
   <h3 id="references">References</h3>
   <ol class="refs">
     <li id="ref-1">ICRP. Nuclear Decay Data for Dosimetric Calculations. ICRP Publication 107. Ann ICRP 38(3), 2008.</li>
@@ -121,7 +123,17 @@
     <li id="ref-16">US Nuclear Regulatory Commission. <a href="https://www.nrc.gov/about-nrc/governing-laws/advance-act/wholesale-revision-regs">Wholesale Revision of Regulations Under Executive Order 14300</a>. Rule schedule, updated December 17, 2026.</li>
     <li id="ref-17">US Nuclear Regulatory Commission. <a href="https://public-inspection.federalregister.gov/2026-15080.pdf">Reducing Barriers to Medical Use Licensing</a>. Proposed rule, July 2026. Docket NRC-2025-1237.</li>
   </ol>
-  <details><summary>See every gamma constant and lead layer</summary><div class="tbl"><table><thead><tr><th scope="col">Isotope</th><th scope="col">Half-life</th><th scope="col">Gamma constant (R·cm<sup>2</sup>/(mCi·h))</th><th scope="col">With decay products</th><th scope="col">Lead HVL (mm)</th><th scope="col">QVL</th><th scope="col">TVL</th><th scope="col">1% layer</th><th scope="col">0.1% layer</th></tr></thead><tbody id="isoRows"></tbody></table></div></details>
+  <h3>How we use the data</h3>
+  <ul>
+    <li>Half-lives: all <span class="isoCount"></span> isotopes are from ICRP Publication 107.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></li>
+    <li>Gamma constants and lead layers: Smith and Stabin, Table 1. Broad beam, photons above 15 keV.<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup></li>
+    <li>We recalculated each gamma constant from ICRP 107 emissions.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup> Isotopes that emit mostly photons below about 35 keV, such as I-125, can be up to 16% higher here than our result, so they err on the safe side.</li>
+    <li>Pd-103 is 10.4% above the published value because we add the x-rays from its daughter, Rh-103m.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></li>
+    <li>Where a published lead layer was thinner than narrow-beam attenuation allows, we use the thicker value, calculated from NIST coefficients.<sup class="ref"><a href="#ref-3" aria-label="Reference 3">3</a></sup></li>
+    <li>"+ decay products" adds the listed daughters in equilibrium with the parent.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a>, <a href="#ref-5" aria-label="Reference 5">5</a></sup> For Cs-137, the published value already covers Ba-137m.<sup class="ref"><a href="#ref-2" aria-label="Reference 2">2</a></sup></li>
+    <li>Concrete and steel layers, for Cs-137 and Co-60 only: OSHA.<sup class="ref"><a href="#ref-4" aria-label="Reference 4">4</a></sup></li>
+    <li>Isotopes with little or no gamma emission, such as Y-90 and P-32, are in the decay calculator only. So is Th-227, because its longer-lived daughter Ra-223 keeps building up.<sup class="ref"><a href="#ref-1" aria-label="Reference 1">1</a></sup></li>
+  </ul>
 </section>
   <div class="cta-band"><p>Studying for the CHP or nuclear medicine boards?</p><a class="btn" href="/education/#chp-prep">See exam prep</a></div>
 </div></main>
@@ -130,6 +142,7 @@
 <script src="/assets/math.js"></script>
 <script src="/calculators/work.js"></script>
 <script src="/calculators/page.js"></script>
+<script src="/calculators/isotable.js"></script>
 <script src="/calculators/tabs.js"></script>
 <footer class="site" id="contact">
   <div class="wrap">

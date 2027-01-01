@@ -11,7 +11,11 @@ export const COURSES = {
   "anc": { name: "Radiation Safety for Hospital Ancillary Staff", price: 5000, days: 365, path: "/courses/anc/", page: "anc", sellable: true, cert: "AEGIS-ANC", license: { price: 75000, days: 365 } },
   "rso": { name: "The Medical RSO: Running a Radiation Safety Program", price: 25000, days: 365, path: "/courses/rso/", page: "rso", sellable: true },
   // Downloadable document package: one license per facility, 12 months of downloads and updates.
-  "rso-pkg": { name: "RSO Program Package: Radiation Safety Program Templates", price: 39900, days: 365, path: "/courses/rso-pkg/", kind: "download", sellable: true },
+  "rso-pkg": { name: "RSO Program Templates: Radiation Safety Program Documents", price: 39900, days: 365, path: "/courses/rso-pkg/", kind: "download", sellable: true },
+  // Bundle: one payment opens everything in "includes" for the buyer. One ancillary staff seat is included, and the buyer
+  // can add more at checkout (staffCourse, up to MAX_SEATS in all). Every staff seat is a code the buyer hands out.
+  // Price set by Lael Jan 1, 2027. It is also shown in public/courses/rso-complete/index.html.
+  "rso-complete": { name: "RSO Program Complete: Medical RSO course, Ancillary Staff course and RSO Program Templates", price: 54900, days: 365, path: "/courses/rso-complete/", kind: "bundle", includes: ["rso", "rso-pkg"], staffCourse: "anc", sellable: true },
   // Online question bank (one person per purchase); access is checked in the database by has_nmt_access().
   "nmt-bank": { name: "Nuclear Medicine Technologist Exam Prep (ARRT(N) and NMTCB CNMT)", price: 15000, days: 183, path: "/nmt/app/", kind: "qbank", sellable: true },
   "fluoro": { name: "Fluoroscopy Radiation Safety for the Technologist", price: 15000, days: 365, path: "/courses/fluoro/", page: "fluoro", sellable: true },
@@ -31,7 +35,13 @@ export const COURSES = {
   "xr-ms": xr("ms", "Mississippi", "Limited operators", 12900, false, "Pending Mississippi Board of Medical Licensure approval"),
 };
 
+// Every catalog ID whose purchase opens this item: the item itself plus any bundle that includes it.
+export const grantedBy = (id) => [id, ...Object.entries(COURSES).filter(([, c]) => (c.includes || []).includes(id)).map(([k]) => k)];
+
 // Group pricing: discount by number of seats bought in one order. 11 or more: invoice by request.
 export const MAX_SEATS = 10;
 export const groupDiscount = (n) => (n >= 6 ? 0.15 : n >= 3 ? 0.10 : 0);
 export const unitPrice = (c, n) => Math.round(c.price * (1 - groupDiscount(n)));
+
+// Added staff on a bundle: the first is included; the rest pay the staff course's group rate for the total number.
+export const staffUnit = (c, n) => unitPrice(COURSES[c.staffCourse], n);
