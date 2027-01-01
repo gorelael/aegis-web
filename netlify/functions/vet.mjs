@@ -14,6 +14,7 @@ async function all(db, table, cols, filter) {
   }
   return out;
 }
+const BANKS = { chp: { q: "questions", r: "question_reports" }, nmt: { q: "nm_questions", r: "nm_question_reports" } };
 const missing = (e) => /does not exist|relation|schema cache/i.test(String(e && e.message || e));
 
 export default async (req) => {
@@ -24,6 +25,21 @@ export default async (req) => {
   const url = new URL(req.url);
   try {
     if (req.method === "GET") {
+      if (url.searchParams.get("reports")) {
+        // Every problem report from both banks, newest first, with the question it is about.
+        const out = [];
+        for (const [bank, t] of Object.entries(BANKS)) {
+          const reps = await all(db, t.r, "id,question_id,message,resolved,created_at", (q) => q.order("id"));
+          const ids = [...new Set(reps.map((r) => r.question_id))], qm = new Map();
+          for (let i = 0; i < ids.length; i += 100) {
+            const { data, error } = await db.from(t.q).select("id,exam,seq,q,o,a,ex").in("id", ids.slice(i, i + 100));
+            if (error) throw error;
+            data.forEach((q) => qm.set(q.id, q));
+          }
+          reps.forEach((r) => out.push({ bank, ...r, q: qm.get(r.question_id) || null }));
+        }
+        return json({ reports: out.sort((a, b) => b.created_at.localeCompare(a.created_at)) });
+      }
       if (url.searchParams.get("notes")) {
         const qs = await all(db, "questions", "code");
         const topics = new Map();
@@ -55,7 +71,11 @@ export default async (req) => {
     if (req.method === "POST") {
       const b = await req.json().catch(() => ({}));
       if (b.action === "resolve") {
-        const { error } = await db.from("question_reports").update({ resolved: !!b.resolved }).eq("id", Number(b.report_id));
+        const t = b.bank === undefined ? BANKS.chp : Object.hasOwn(BANKS, String(b.bank)) ? BANKS[b.bank] : null;
+        if (!t) return json({ error: "Unknown question bank." }, 400);
+        const ids = (Array.isArray(b.report_ids) ? b.report_ids : [b.report_id]).map(Number).filter(Number.isInteger).slice(0, 200);
+        if (!ids.length) return json({ error: "Missing report." }, 400);
+        const { error } = await db.from(t.r).update({ resolved: !!b.resolved }).in("id", ids);
         if (error) throw error;
         return json({ ok: true });
       }

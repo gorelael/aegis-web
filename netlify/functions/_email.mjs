@@ -166,3 +166,34 @@ export async function sendCertificateEmail(o) {
     return true;
   } catch (e) { console.error("certificate email error", e); return false; }
 }
+
+// Tells the owner a learner reported a problem with a question. Goes to REPORT_EMAIL, or the business inbox.
+export async function sendReportEmail({ bank, key: bankKey, reportId, questionId, message, from, q }) {
+  try {
+    const key = process.env.RESEND_API_KEY;
+    if (!key) { console.log(JSON.stringify({ event: "report_email_skipped", reason: "no RESEND_API_KEY", reportId })); return false; }
+    const where = q ? `Exam ${q.exam}, question ${q.seq}` : questionId;
+    const opts = q ? (q.o || []).map((t, i) => `${"ABCDE"[i]}. ${t}${i === q.a ? "  (keyed answer)" : ""}`) : [];
+    const url = SITE() + "/admin/#reports";
+    const html = `<!doctype html><html><body style="margin:0;background:#F3F6F9;font-family:Arial,Helvetica,sans-serif;color:#263746">
+  <div style="max-width:600px;margin:0 auto;padding:24px">
+    <div style="background:#0B2A4A;color:#fff;padding:18px 24px;border-radius:10px 10px 0 0;border-bottom:4px solid #E5AC00"><b style="font-size:18px">Aegis Health Physics</b></div>
+    <div style="background:#fff;padding:24px;border-radius:0 0 10px 10px;font-size:16px;line-height:1.5">
+      <h1 style="font-size:20px;color:#0B2A4A;margin:0 0 4px">Problem reported: ${esc(bank)}, ${esc(where)}</h1>
+      <p style="margin:0 0 14px;color:#5C6B7A;font-size:14px">${esc(questionId)} · from ${esc(from)}</p>
+      <p style="white-space:pre-line;background:#FCEBEA;border-radius:8px;padding:12px 14px;margin:0 0 16px">${esc(message)}</p>
+      ${q ? `<p style="margin:0 0 8px;font-weight:600;white-space:pre-line">${esc(q.q)}</p><p style="margin:0;font-size:15px">${opts.map(esc).join("<br>")}</p>` : ""}
+      ${button(url, "Open problem reports")}
+      <p style="font-size:14px;color:#5C6B7A;margin:0">Replying to this email writes to the learner.</p>
+    </div>
+  </div></body></html>`;
+    const text = `Problem reported: ${bank}, ${where} (${questionId})\nFrom: ${from}\n\n${message}\n\n${q ? q.q + "\n" + opts.join("\n") + "\n\n" : ""}Open problem reports: ${url}\nReplying to this email writes to the learner.`;
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + key, "content-type": "application/json", "Idempotency-Key": `report-${bankKey}-${reportId}` },
+      body: JSON.stringify({ from: FROM(), to: [process.env.REPORT_EMAIL || REPLY], reply_to: from || REPLY, subject: `Problem reported: ${bank}, ${where}`, html, text }),
+    });
+    if (!r.ok) { console.error("report email failed", r.status, await r.text()); return false; }
+    return true;
+  } catch (e) { console.error("report email error", e); return false; }
+}

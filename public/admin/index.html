@@ -44,6 +44,9 @@ td.num,th.num{text-align:right}
 .links a:hover{border-color:var(--navy)}
 tr.click{cursor:pointer}tr.click:hover td{background:#F3F6F9}tr.sel td{background:#FFF8E1}
 .detail{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.detail h3{margin:0 0 4px;color:var(--navy);font-size:17px}
+.rep{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:8px;padding:12px 14px;margin-bottom:10px}.rep.off{border-left-color:var(--ok);background:var(--bg)}
+.reph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut)}.repm{margin:8px 0;white-space:pre-line;overflow-wrap:anywhere}.rep summary{cursor:pointer;font-size:14px;color:var(--navy)}
+.rb{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:8px;min-height:40px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}.rb:disabled{opacity:.5}.repf{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .empty{color:var(--mut);font-size:15px;padding:8px 0}
 </style>
 </head>
@@ -95,6 +98,7 @@ function render(d){
     <div class="tile"><div class="v">${t.activeStudents30??0}</div><div class="k">Studied in last 30 days</div></div>
     <div class="tile"><div class="v">${(t.answered??0).toLocaleString()}</div><div class="k">Questions answered</div></div>
   </div>
+  <div class="panel" id="reports"><h2>Question problem reports <span id="rpn"></span></h2><p class="sub" style="margin:0 0 10px">Sent by learners from "Report a problem with this question" in either exam bank. Each new one is also emailed to you. Clear a report once you've dealt with it; cleared reports are kept and can be reopened.</p><div id="rpt"><p class="msg">Loading…</p></div></div>
   <div class="panel"><h2>Course materials</h2><div class="links">${(d.materials||[]).map(m=>`<a href="${esc(m.url)}" target="_blank" rel="noopener"><b>${esc(m.name)}</b><small>${esc(m.note)}</small></a>`).join("")}</div></div>
   <div class="panel"><h2>Reviewer and free access</h2><p class="sub" style="margin:0 0 12px">Give someone free access to only the courses and question banks you tick, for a set time. If they don't have an account yet, one is created and they get an email to set their password. Either way, they're emailed links to what you gave them. Access ends on its own; Remove ends it early.</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px"><input id="ce" type="email" placeholder="Reviewer's email (blank = you)" style="flex:1 1 240px;max-width:340px" aria-label="Email for free access">
@@ -130,7 +134,25 @@ function render(d){
   drawChp(d.chp||[]);
   const comps=d.completions||[],drawC=()=>{const q=(document.getElementById("cq").value||"").toLowerCase();document.getElementById("ct").innerHTML=simpleTable(comps.filter(c=>[c.name,c.email,c.employer,c.cert].join(" ").toLowerCase().includes(q)),[["date","Completed",day],["name","Name"],["email","Email"],["employer","Employer"],["course","Course"],["track","Track"],["score","Score",(v,r)=>v==null?"—":v+" / "+r.total],["cert","Certificate ID"]],"No completions yet.")};
   document.getElementById("cq").oninput=drawC;drawC();
+  loadReports(true);
 }
+let reps=[],showCleared=false;
+const BN={chp:"CHP Part I",nmt:"Nuclear Medicine"};
+async function vet(opt){const r=await fetch("/api/vet"+(opt?"":"?reports=1"),{method:opt?"POST":"GET",headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"},body:opt?JSON.stringify(opt):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"The reports did not load.");return j}
+async function loadReports(jump){const box=document.getElementById("rpt");if(!box)return;
+  try{reps=(await vet()).reports||[];drawReports()}catch(e){box.innerHTML=`<p class="msg err">${esc(e.message)}</p>`}
+  if(jump&&location.hash==="#reports")document.getElementById("reports").scrollIntoView()}
+function drawReports(err){const box=document.getElementById("rpt");if(!box)return;
+  const open=reps.filter(r=>!r.resolved),list=showCleared?reps:open,cleared=reps.length-open.length;
+  document.getElementById("rpn").innerHTML=`<span class="pill ${open.length?"r":"y"}">${open.length} open</span>`;
+  box.innerHTML=(err?`<p class="msg err">${esc(err)}</p>`:"")+(list.length?list.map(r=>{const q=r.q;return `<div class="rep${r.resolved?" off":""}"><div class="reph"><span><b>${esc(BN[r.bank])}</b> · ${q?`Exam ${q.exam}, question ${q.seq}`:"Question removed"} · ${esc(r.question_id)} · ${day(r.created_at)}</span><button type="button" class="rb" data-rb="${r.bank}" data-ri="${r.id}">${r.resolved?"Reopen":"Clear"}</button></div><p class="repm">${esc(r.message)}</p>${q?`<details><summary>Show the question</summary><p style="white-space:pre-line;font-weight:600">${esc(q.q)}</p>${(q.o||[]).map((t,i)=>`<div${i===q.a?' style="font-weight:700;color:var(--ok)"':""}>${"ABCDE"[i]}. ${esc(t)}${i===q.a?" (keyed answer)":""}</div>`).join("")}<p style="white-space:pre-line">${esc(q.ex)}</p></details>`:""}</div>`}).join(""):'<p class="empty">No open reports.</p>')+
+    `<div class="repf">${open.length>1?'<button type="button" class="rb" id="rall">Clear all open reports</button>':""}${cleared?`<button type="button" class="rb" id="rsh">${showCleared?"Hide cleared reports":`Show ${cleared} cleared`}</button>`:""}</div>`;
+  const set=async(rows,resolved)=>{box.querySelectorAll("button").forEach(b=>b.disabled=true);let msg="";
+    for(const bank of Object.keys(BN)){const mine=rows.filter(r=>r.bank===bank);for(let i=0;i<mine.length;i+=200){const part=mine.slice(i,i+200);try{await vet({action:"resolve",bank,report_ids:part.map(r=>r.id),resolved});part.forEach(r=>r.resolved=resolved)}catch(e){msg=e.message}}}
+    drawReports(msg)};
+  box.querySelectorAll("[data-ri]").forEach(b=>b.onclick=()=>{const r=reps.find(x=>x.bank===b.dataset.rb&&String(x.id)===b.dataset.ri);set([r],!r.resolved)});
+  const ra=document.getElementById("rall");if(ra)ra.onclick=()=>set(open,true);
+  const rs=document.getElementById("rsh");if(rs)rs.onclick=()=>{showCleared=!showCleared;drawReports()}}
 const cols=[["email","Email"],["joined","Joined"],["access","Access"],["accessUntil","Access until"],["answered","Answered","num"],["score","Score","num"],["lastStudied","Last studied"],["lastSignIn","Last sign-in"]];
 function drawStudents(){
   const q=(document.getElementById("q").value||"").toLowerCase();

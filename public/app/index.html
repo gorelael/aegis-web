@@ -271,7 +271,7 @@ function noteBlock(code){const n=state.notes&&state.notes.get(code);if(!n)return
 function reportBlock(q){if(DEMO)return document.createComment("");const w=h("div","report");const b=h("button","link","Report a problem with this question");w.append(b);
   b.onclick=()=>{b.remove();const l=h("label",null,"What looks wrong? For example, the keyed answer, a calculation, a reference or the wording.");l.htmlFor="rp";const t=h("textarea");t.id="rp";t.rows=3;t.maxLength=2000;
     const go=h("button","b2","Send report");const out=h("span","fine");go.onclick=async()=>{const m=t.value.trim();if(m.length<3){out.textContent=" Please describe the problem.";return}go.disabled=true;
-      const {error}=await sb.from(BANK.T.reports).insert({question_id:q.id,message:m});if(error){go.disabled=false;out.textContent=" Couldn't send it. Email info@aegishealthphysics.com instead."}else{w.innerHTML="";w.append(h("p","fine","Thanks. Your report was sent for review."))}};
+      let ok=false;try{const r=await fetch("/api/report",{method:"POST",headers:{Authorization:"Bearer "+session.access_token,"content-type":"application/json"},body:JSON.stringify({bank:BANK.key,question_id:q.id,message:m})});ok=r.ok}catch(e){}if(!ok){go.disabled=false;out.textContent=" Couldn't send it. Email info@aegishealthphysics.com instead."}else{w.innerHTML="";w.append(h("p","fine","Thanks. Your report was sent for review."))}};
     w.append(l,t,go,out);t.focus()};return w}
 function analytics(){const M=state.meta,wrap=h("div","an");
   const ans=M.filter(q=>state.last.has(q.id)),n=ans.length;
