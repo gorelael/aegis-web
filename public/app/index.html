@@ -214,7 +214,7 @@ async function route(){
   let paid=await isPaid();
   if(!paid&&p.get("checkout")==="success"){clear();root.append(msg("Payment received. Activating your account…"));for(let k=0;k<12&&!paid;k++){await new Promise(r=>setTimeout(r,2500));paid=await isPaid()}}
   if(p.get("checkout"))history.replaceState(null,"",BANK.app);
-  if(!paid)return showSubscribe();
+  if(!paid||p.get("test")==="1")return showSubscribe(); // ?test=1: owner purchase test (checkout refuses anyone else)
   showDashboard();
 }
 async function isPaid(){const {data,error}=await sb.rpc(BANK.rpc);return !error&&data===true}

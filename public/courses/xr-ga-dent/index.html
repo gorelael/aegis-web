@@ -83,7 +83,11 @@ async function init(){
   sb.auth.onAuthStateChange((ev,s)=>{const was=session&&session.user&&session.user.id,now=s&&s.user&&s.user.id;session=s;if(ev==="SIGNED_IN"&&was===now)return;if(ev==="PASSWORD_RECOVERY")return newPassword();if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")route()});
   route();
 }
-async function courseCall(){const r=await fetch("/api/course?id="+COURSE,{headers:{Authorization:"Bearer "+session.access_token}});return {status:r.status,body:await r.json().catch(()=>({}))}}
+// Owner purchase test: "Test a purchase" in the owner view opens this page with ?test=1, which treats the owner as a customer
+// until ?test=0 or the tab closes. Has no effect for customers.
+let trial="";try{const t=new URLSearchParams(location.search).get("test");if(t==="1")sessionStorage.setItem("aegisTest","1");if(t==="0")sessionStorage.removeItem("aegisTest");if(sessionStorage.getItem("aegisTest"))trial="&as=customer"}catch(e){}
+if(trial)document.querySelector("main.cs").insertAdjacentHTML("afterbegin",`<p style="margin:0 0 20px;padding:10px 14px;border:1px dashed #9aa;border-radius:8px;font-size:15px">Purchase test: this page is treating you as a customer. <a href="${PATH}?test=0">End the test</a></p>`);
+async function courseCall(){const r=await fetch("/api/course?id="+COURSE+trial,{headers:{Authorization:"Bearer "+session.access_token}});return {status:r.status,body:await r.json().catch(()=>({}))}}
 async function route(){
   if(!session)return auth("up");
   side.innerHTML="<p>Checking your access…</p>";
@@ -92,7 +96,7 @@ async function route(){
   if(r.status===402&&p.get("checkout")==="success"){side.innerHTML=msg("Payment received. Unlocking your course…");for(let k=0;k<12&&r.status===402;k++){await new Promise(x=>setTimeout(x,2500));r=await courseCall();if(r.status===402){const q=await fetch("/api/seats?course="+COURSE,{headers:{Authorization:"Bearer "+session.access_token}}).then(x=>x.json()).catch(()=>({}));if(q.seats&&q.seats.length)break}}}
   if(p.get("checkout"))history.replaceState(null,"",PATH);
   if(r.status===200&&r.body.html&&p.get("seats")==="1"){buy(false);return}
-  if(r.status===200&&r.body.html){if(!(r.body.access&&r.body.access.admin)||p.get("preview")==="1")return openCourse(r.body.html);if(r.body.open)buy(false);else soon();side.insertAdjacentHTML("beforeend",`<div class="fine" style="margin-top:14px;padding:10px 12px;border:1px dashed #9aa;border-radius:8px">Owner view: customers see the panel above. <a href="${PATH}?preview=1">Open the course as owner</a></div>`);return}
+  if(r.status===200&&r.body.html){if(!(r.body.access&&r.body.access.admin)||p.get("preview")==="1")return openCourse(r.body.html);if(r.body.open)buy(false);else soon();side.insertAdjacentHTML("beforeend",`<div class="fine" style="margin-top:14px;padding:10px 12px;border:1px dashed #9aa;border-radius:8px">Owner view: customers see the panel above. <a href="${PATH}?preview=1">Open the course as owner</a> · <a href="${PATH}?test=1">Test a purchase</a></div>`);return}
   if(r.status===402)return r.body.open===false?soon():buy(p.get("checkout")==="cancel");
   side.innerHTML=msg(r.body.error||"Something went wrong. Please try again.",true);
 }

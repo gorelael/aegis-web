@@ -21,12 +21,12 @@ export default async (req) => {
     if (data && data.length) access = { until: data[0].access_until };
   }
   const open = trial || String(process.env.STRIPE_SECRET_KEY || "").startsWith("sk_live");
-  if (!access) return json({ error: "No access yet.", price: c.price, name: c.name, open: open && c.sellable !== false, status: c.status || null }, 402);
-  if (c.kind === "bundle") return json({ bundle: c.includes.map((k) => ({ id: k, name: COURSES[k].name, path: COURSES[k].path, kind: COURSES[k].kind || "course" })), access, open: open && c.sellable !== false });
+  if (!access) return json({ error: "No access yet.", price: c.price, name: c.name, open: trial || (open && c.sellable !== false), status: c.status || null }, 402);
+  if (c.kind === "bundle") return json({ bundle: c.includes.map((k) => ({ id: k, name: COURSES[k].name, path: COURSES[k].path, kind: COURSES[k].kind || "course" })), access, open: trial || (open && c.sellable !== false) });
   let html;
   try { html = await courseHtml(c.page); }
   catch (e) { console.error(e); return json({ error: "The course could not be loaded. Please try again in a minute." }, 503); }
   html = html.replace("<head>", `<head><script>window.AEGIS_COURSE=${JSON.stringify(id)};${access.admin ? "window.AEGIS_OWNER=true;" : ""}${c.edition ? "window.AEGIS_ED=" + JSON.stringify(c.edition) + ";" : ""}</script>`);
-  return json({ html, access, open: open && c.sellable !== false });
+  return json({ html, access, open: trial || (open && c.sellable !== false) });
 };
 export const config = { path: "/api/course" };
