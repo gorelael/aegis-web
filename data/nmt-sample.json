@@ -17,7 +17,7 @@
     "Ignore it and discharge the patient"
    ],
    "a": 2,
-   "ex": "Mild reactions are monitored, with physician evaluation; they may progress. Treatment depends on symptoms and physician orders.",
+   "ex": "What it's really asking: What to do about a mild contrast reaction.\n\nAnswer explained: Hives with normal breathing and vital signs are mild, but a mild reaction can turn serious within minutes. So you stay, keep checking and tell the physician. Epinephrine is for a severe reaction, such as trouble breathing or low blood pressure, and it is given on a physician's order or standing protocol.\n\nExam takeaway: Mild reaction: stay, watch, notify. Never leave the patient alone.",
    "why": [
     "Not indicated.",
     "Do not leave the patient.",
@@ -47,7 +47,7 @@
     "Not at all"
    ],
    "a": 0,
-   "ex": "10 CFR 20.2106 requires keeping individual monitoring results until the Commission terminates the license. Many other Part 35 records are kept for 3 years.",
+   "ex": "What it's really asking: How long dose records are kept.\n\nAnswer explained: A worker may need their dose history decades later, so 10 CFR 20.2106 keeps it until the NRC ends the license. Leaving the job doesn't end it. The 3-year period you may remember covers many routine survey and Part 35 records.\n\nExam takeaway: Worker dose records = until the license ends. Most routine records = 3 years.",
    "why": [
     "Correct.",
     "Too short.",
@@ -77,7 +77,7 @@
     "Increasing her hot lab time"
    ],
    "a": 1,
-   "ex": "Programs may adjust duties (such as limiting elutions or therapy handling) and provide fetal monitoring to keep fetal dose well below 5 mSv.",
+   "ex": "What it's really asking: Which change really lowers her dose.\n\nAnswer explained: Dose comes from activity, time and distance. Giving someone else the generator elutions or therapies cuts the activity she handles. Taking off the dosimeter only hides the dose. The embryo or fetus limit is 5 mSv for the whole pregnancy.\n\nExam takeaway: Declared pregnancy: 5 mSv (0.5 rem) for the whole pregnancy, with a fetal badge and lower-dose tasks.",
    "why": [
     "Fetal monitoring is common.",
     "Correct.",
@@ -108,7 +108,7 @@
     "Better resolution, less sensitivity"
    ],
    "a": 0,
-   "ex": "Thicker crystals stop more high-energy photons but spread light more, degrading intrinsic resolution. 3/8 inch is common for Tc-99m work.",
+   "ex": "What it's really asking: What you gain and lose with a thicker crystal.\n\nAnswer explained: A thicker crystal stops more photons, so you get more counts. But the light spreads out more before it reaches the tubes, so the camera can't place each event as well. You can't have the best of both. A 3/8 inch crystal is the usual compromise for Tc-99m.\n\nExam takeaway: Thicker crystal = more counts, blurrier image.",
    "why": [
     "Correct.",
     "Performance changes.",
@@ -138,7 +138,7 @@
     "Longer scan range"
    ],
    "a": 1,
-   "ex": "Low-dose CT for attenuation correction and localization uses lower mA (often with automatic modulation). Dose scales roughly with mAs.",
+   "ex": "What it's really asking: Which setting turns the CT dose down.\n\nAnswer explained: Tube current sets how many x-rays come out. Halve the mA and the dose drops by about half. Attenuation correction doesn't need a pretty picture, so low mA is fine. Lower pitch, a longer range or a repeat scan all add dose.\n\nExam takeaway: Dose follows mAs. Lower mA = lower dose.",
    "why": [
     "Increases dose.",
     "Correct.",
@@ -169,7 +169,7 @@
     "Radiochemical impurity"
    ],
    "a": 2,
-   "ex": "A radionuclidic impurity is a different radionuclide than the one wanted (Mo-99 in Tc-99m). A radiochemical impurity is the right radionuclide in the wrong chemical form (free pertechnetate in Tc-99m MDP). A chemical impurity is a non-radioactive contaminant (aluminum ion).",
+   "ex": "What it's really asking: Which kind of impurity a different nuclide is.\n\nAnswer explained: Ask what is wrong with it. Mo-99 is the wrong radionuclide, so it is a radionuclidic impurity. Free pertechnetate is the right nuclide in the wrong chemical form, so it is radiochemical. Aluminum isn't radioactive, so it is chemical.\n\nExam takeaway: Wrong nuclide = radionuclidic. Wrong form = radiochemical. Not radioactive = chemical.",
    "why": [
     "Chemical impurity is non-radioactive, like aluminum.",
     "Particulates are visible particles in a solution.",
@@ -200,7 +200,7 @@
     "Acquiring with a coarse 32 x 32 matrix"
    ],
    "a": 0,
-   "ex": "In men especially, the diaphragm and abdominal contents attenuate inferior wall counts. Prone imaging shifts the heart and diaphragm, and attenuation correction compensates directly. A defect that resolves prone or with correction is likely artifact.",
+   "ex": "What it's really asking: How to tell a soft tissue shadow from a real defect.\n\nAnswer explained: The diaphragm can block counts from the inferior wall and look like a defect. Turn the patient prone and the heart and diaphragm shift. CT-based correction puts the lost counts back. If the defect goes away with either one, it was probably an artifact.\n\nExam takeaway: Inferior defect that clears prone or with correction = likely attenuation.",
    "why": [
     "Correct.",
     "Pinhole collimators are not used for cardiac SPECT.",
@@ -230,7 +230,7 @@
     "The tracer decays within a few minutes"
    ],
    "a": 3,
-   "ex": "Truncal melanoma can drain to the axillae, groins, neck or unusual sites, sometimes bilaterally. Dynamic and delayed imaging identify all draining nodes and in-transit nodes for the surgeon.",
+   "ex": "What it's really asking: Why you watch the tracer move from a trunk melanoma.\n\nAnswer explained: An arm or leg usually drains to one place. The trunk can drain to either armpit, either groin, the neck or somewhere unusual, and sometimes more than one. Watching from the start shows every path, so the surgeon doesn't miss a node.\n\nExam takeaway: Trunk melanoma = unpredictable drainage. Image early and late, and include every basin.",
    "why": [
     "Not the purpose.",
     "Delayed images are also used.",
@@ -261,7 +261,7 @@
     "Locate the kidney for split function"
    ],
    "a": 3,
-   "ex": "The colon is divided into regions; the weighted average of counts across regions (geometric center) expresses how far activity has moved at each time point.",
+   "ex": "What it's really asking: What one number says about the whole colon.\n\nAnswer explained: The colon is split into numbered regions. Each region's share of the counts is multiplied by its number, and the results are added. A low number means most of the activity is still near the start. A high one means it has moved along.\n\nExam takeaway: Geometric center = where the activity is, on average. It should rise over time.",
    "why": [
     "Not related.",
     "Not related.",
@@ -291,7 +291,7 @@
     "Tc-99m bound to large albumin particles"
    ],
    "a": 3,
-   "ex": "Technegas is made by heating pertechnetate in a graphite crucible to form tiny carbon particles labeled with Tc-99m. They deposit in the alveoli like a gas and stay put, allowing multiple views or SPECT.",
+   "ex": "What it's really asking: What Technegas is made of.\n\nAnswer explained: Pertechnetate is heated in a graphite crucible until it forms tiny carbon particles carrying Tc-99m. They are so small that they spread through the lungs like a gas, but they stay where they land. That gives you time for several views or SPECT. Xenon is a true gas and washes out.\n\nExam takeaway: Technegas = Tc-99m on carbon nanoparticles. It acts like a gas and stays put.",
    "why": [
     "That is RBC labeling.",
     "That is Xe-133.",

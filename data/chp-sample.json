@@ -6,16 +6,16 @@
    "q": "Which set correctly lists the 10 CFR 20 annual occupational dose limits for adults?",
    "o": [
     "TEDE 2 rem; organ 20 rem; lens 2 rem; skin 50 rem",
-    "TEDE 5 rem; lens 5 rem; skin 15 rem; extremity 75 rem",
+    "TEDE 5 rem; organ 50 rem; lens 5 rem; skin 15 rem",
     "TEDE 50 rem; organ 5 rem; lens 15 rem; skin 50 rem",
-    "TEDE 5 rem; any organ or tissue (DDE + CDE) 50 rem; lens (LDE) 15 rem; skin or extremity (SDE) 50 rem",
+    "TEDE 5 rem; organ 50 rem; lens 15 rem; skin 50 rem",
     "TEDE 5 rem; organ 15 rem; lens 50 rem; skin 50 rem"
    ],
    "a": 3,
-   "ex": "10 CFR 20.1201(a). These differ from ICRP 103 (20 mSv/y average effective dose) and ICRP 118's 20 mSv lens limit.",
+   "ex": "What it's really asking: Which limit goes with which part of the body.\n\nAnswer explained: 10 CFR 20.1201 gives each tissue its own yearly limit. The whole body, counting internal and external dose, gets 5 rem. Any single organ gets 50, the lens of the eye gets 15, and the skin or an extremity gets 50. The wrong choices swap those numbers or use international values. ICRP recommends lower limits for the whole body and the lens, but they aren't the NRC's.\n\nCHP exam takeaway: 5 whole body, 15 lens, 50 for skin, extremity or any organ. Read whether the question asks about the NRC or ICRP.",
    "why": [
     "ICRP-style values.",
-    "Wrong values.",
+    "Lens and skin values are wrong.",
     "TEDE and organ swapped.",
     "Correct.",
     "Organ and lens swapped."
@@ -172,7 +172,7 @@
     "0.75 h"
    ],
    "a": 1,
-   "ex": "8,000 → 4,000 → 2,000 → 1,000 is three half-lives. 6 h ÷ 3 = 2 h.\nOr: T = t × ln2 / ln(C₀/C) = 6 × 0.693 / ln 8 = 6 × 0.693 / 2.079 = 2.0 h.",
+   "ex": "What it's really asking: How many times the count rate was cut in half.\n\nAnswer explained: The count rate drops by half every half-life. Count the halvings, then divide the time by that number. Logs do the same job when the drop isn't a neat power of two.\nFormula: T½ = 0.693 × t ÷ ln(R₀ ÷ R)\nGiven: R₀ = 8,000 cpm at the start; R = 1,000 cpm at the end; t = 6 h between them\nAssume: Background is already subtracted, since these are net rates; The sample holds one nuclide; The counting setup didn't change\nStep 1: Find how much the rate dropped: R₀ ÷ R = 8,000 ÷ 1,000 = 8.\nStep 2: Take the log: ln(8) = 2.079.\nStep 3: Put it into the formula: T½ = 0.693 × 6 ÷ 2.079 = 2.0 h.\nYou can check it in your head. 8,000 to 4,000 to 2,000 to 1,000 is three halvings in 6 hours, so each takes 2.\n\nCHP exam takeaway: Count the halvings first. A drop of 8 is 3 half-lives, and a drop of 10 is about 3.3.",
    "why": [
     "No basis.",
     "Correct.",
@@ -619,22 +619,22 @@
   {
    "topic": "Deterministic effects",
    "diff": "Easy",
-   "q": "Which statement best describes a deterministic (tissue reaction) effect?",
+   "q": "How does a deterministic effect (tissue reaction) change as dose increases?",
    "o": [
-    "It has a threshold dose, and its severity increases with dose above the threshold",
-    "Its probability increases with dose, but severity is independent of dose",
-    "It occurs only in descendants of the exposed person",
-    "It occurs only after internal exposures",
-    "It has no threshold"
+    "Severity rises once a threshold is passed",
+    "Probability rises, but severity stays the same",
+    "Severity rises from zero dose, with no threshold",
+    "Severity rises only if the dose rate also rises",
+    "Severity is the same at any dose above a threshold"
    ],
    "a": 0,
-   "ex": "Deterministic effects (e.g., erythema, cataract, hematopoietic syndrome, sterility) result from killing many cells; below a threshold the tissue compensates. Above it, both the frequency and severity rise (a sigmoid dose-response). Stochastic effects (cancer, heritable effects) have probability, not severity, that increases with dose.",
+   "ex": "What it's really asking: What more dose does to a tissue reaction.\n\nAnswer explained: These effects come from killing many cells. At low dose the tissue makes up for the loss and nothing shows. Past the threshold it can't keep up, and the more cells you kill, the worse it gets. Skin reddening and cataracts work this way. Cancer doesn't. More dose makes cancer more likely, not more severe.\n\nCHP exam takeaway: Deterministic = threshold, then severity. Stochastic = no threshold assumed, probability.",
    "why": [
     "Correct.",
-    "That's stochastic.",
-    "That's heritable (a stochastic effect).",
-    "Either exposure route can cause them.",
-    "That's the stochastic assumption."
+    "That describes a stochastic effect, such as cancer.",
+    "Below the threshold, the tissue makes up for the lost cells.",
+    "Dose rate matters, but severity also rises with total dose.",
+    "Severity keeps rising above the threshold."
    ],
    "ref": [
     "Johnson, Introduction to Health Physics, 5th ed. (McGraw-Hill, 2017), Ch. 7, Radiation Effects: Deterministic",
@@ -2665,7 +2665,7 @@
     "0.66 MeV"
    ],
    "a": 2,
-   "ex": "E' = E / [1 + (E/0.511)(1 − cos θ)]. At 90°, cos θ = 0:\nE' = 1.0 / (1 + 1.957) = 0.338 MeV.\nThe recoil electron gets 0.662 MeV. At 90°, E' can never exceed 0.511 MeV, however high E is; at 180° (backscatter), E' = 0.20 MeV here.",
+   "ex": "What it's really asking: How much energy a photon keeps after it scatters sideways.\n\nAnswer explained: The photon hits an electron and gives it part of its energy. How much it keeps depends only on its starting energy and the angle. At 90°, the angle part of the formula becomes 1, which makes the math short.\nFormula: E′ = E ÷ [1 + (E ÷ 0.511) × (1 − cos θ)]\nGiven: E = 1.0 MeV before the scatter; θ = 90°; 0.511 MeV is the electron's rest energy; E′ = the energy after the scatter\nAssume: The electron was free and at rest, which is close enough at this energy\nStep 1: Find the angle part: 1 − cos 90° = 1 − 0 = 1.\nStep 2: Find the bottom of the fraction: 1 + 1.0 ÷ 0.511 = 2.957.\nStep 3: Divide: E′ = 1.0 ÷ 2.957 = 0.34 MeV.\nThe electron takes the other 0.66 MeV, which is one of the choices. So is 0.20, the energy for a photon that bounces straight back.\n\nCHP exam takeaway: At 90° the scattered photon is always under 0.511 MeV, no matter how high it started. At 180° it is always under 0.256.",
    "why": [
     "Backscatter (180°) energy.",
     "Half the energy; no basis.",
@@ -3835,22 +3835,22 @@
   {
    "topic": "Sum of fractions for a mixture",
    "diff": "Medium",
-   "q": "Air in a work area contains Co-60 at 0.3 DAC and Cs-137 at 0.5 DAC (each nuclide's concentration divided by its own DAC). How should the mixture be evaluated?",
+   "q": "Air in a work area contains Co-60 at 0.3 DAC and Cs-137 at 0.5 DAC (each nuclide's concentration divided by its own DAC). What value should be used for the mixture?",
    "o": [
-    "Sum of fractions = 0.8; the mixture is at 0.8 DAC, below 1",
-    "Average the fractions: 0.4 DAC",
-    "Take the larger value, 0.5 DAC",
-    "Each nuclide is evaluated separately; the mixture doesn't matter",
-    "Multiply: 0.15 DAC"
+    "0.8 DAC",
+    "0.4 DAC",
+    "0.5 DAC",
+    "0.2 DAC",
+    "0.15 DAC"
    ],
    "a": 0,
-   "ex": "For mixtures, 10 CFR 20 Appendix B requires the sum of C_i/DAC_i ≤ 1 (and the same rule for effluent concentrations). Here 0.3 + 0.5 = 0.8, so DAC-hours accrue at 0.8 per hour of exposure.",
+   "ex": "What it's really asking: How two nuclides in the same air add up.\n\nAnswer explained: Each nuclide uses up its own share of what the worker is allowed. The worker breathes both at once, so the shares are added.\nFormula: F = C₁ ÷ DAC₁ + C₂ ÷ DAC₂\nGiven: C₁ ÷ DAC₁ = 0.3 for Co-60; C₂ ÷ DAC₂ = 0.5 for Cs-137; F = the fraction for the mixture\nAssume: No other nuclides are in the air\nStep 1: Add the two fractions: F = 0.3 + 0.5 = 0.8.\nThe mixture counts as 0.8 DAC, so each hour in that air adds 0.8 DAC-hours. Looking at each nuclide alone would make the air seem cleaner than it is.\n\nCHP exam takeaway: Mixtures: add the fractions and compare the total with 1. Never average them or use only the largest.",
    "why": [
     "Correct.",
-    "Underestimates.",
-    "Underestimates.",
-    "The rule applies to mixtures.",
-    "No physical basis."
+    "Averages the two fractions.",
+    "Uses only the larger fraction.",
+    "Subtracts one fraction from the other.",
+    "Multiplies the fractions."
    ],
    "ref": [
     "10 CFR 20 Appendix B, Introduction"
@@ -3902,22 +3902,22 @@
   {
    "topic": "Selecting respirator by APF",
    "diff": "Medium",
-   "q": "Airborne activity in a work area is 300 DAC. The goal is to keep intake under 1 DAC inside the respirator. Given APFs of 10 (half-face APR), 50 (full-face APR), 1,000 (full-face PAPR) and 10,000 (pressure-demand SCBA), the least protective device that works is:",
+   "q": "Airborne activity in a work area is 300 DAC. The goal is to keep the concentration inside the respirator under 1 DAC. The 10 CFR 20 Appendix A APFs are 10 (half-face APR), 100 (full-face APR), 1,000 (full-face PAPR) and 10,000 (pressure-demand SCBA). Which is the least protective device that works?",
    "o": [
-    "SCBA only",
-    "no respirator",
-    "full-face PAPR (300/1,000 = 0.3 DAC)",
-    "half-face APR",
-    "full-face APR (300/50 = 6 DAC)"
+    "Pressure-demand SCBA",
+    "None of these devices",
+    "Full-face PAPR",
+    "Half-face APR",
+    "Full-face APR"
    ],
    "a": 2,
-   "ex": "Required APF > 300.\nFull-face APR: 300/50 = 6 DAC (too high).\nFull-face PAPR: 300/1,000 = 0.3 DAC ✓.\nSCBA would also work but isn't the least protective option. Engineering controls should be considered first.",
+   "ex": "What it's really asking: The smallest protection factor that gets 300 below 1.\n\nAnswer explained: The assigned protection factor (APF) says how many times cleaner the air is inside the mask. Divide the outside air by it, starting with the smallest factor, and stop at the first device that passes.\nFormula: C_in = C_out ÷ APF\nGiven: C_out = 300 DAC in the room; C_in must be under 1 DAC inside the mask; APF = 10, 100, 1,000 or 10,000\nAssume: The mask fits and the worker is in a respirator program; The cartridge is right for what is in the air\nStep 1: Try the half-face APR: C_in = 300 ÷ 10 = 30 DAC.\nStep 2: Try the full-face APR: C_in = 300 ÷ 100 = 3 DAC.\nStep 3: Try the full-face PAPR: C_in = 300 ÷ 1,000 = 0.3 DAC.\nThat is the first one under 1. The SCBA also works, but it adds weight and heat the worker doesn't need. OSHA gives the full-face APR a factor of 50, so check whose table the question uses.\n\nCHP exam takeaway: You need an APF bigger than the DAC number. Pick the smallest one that passes.",
    "why": [
-    "More than needed.",
-    "300 DAC.",
+    "It works, but it protects more than needed.",
+    "The PAPR and the SCBA both work.",
     "Correct.",
     "300/10 = 30 DAC.",
-    "Gives 6 DAC."
+    "300/100 = 3 DAC."
    ],
    "ref": [
     "Johnson, Introduction to Health Physics, 5th ed. (McGraw-Hill, 2017), Ch. 11, Internal Radiation",
@@ -3930,7 +3930,7 @@
      100
     ],
     "yl": true,
-    "yt": "concentration inside the facepiece (DAC)",
+    "yt": "DAC inside the mask",
     "mb": 70,
     "b": [
      {
@@ -3939,8 +3939,8 @@
       "c": 3
      },
      {
-      "n": "full-face APR\nAPF 50",
-      "v": 6,
+      "n": "full-face APR\nAPF 100",
+      "v": 3,
       "c": 3
      },
      {
@@ -3975,19 +3975,19 @@
    "diff": "Medium",
    "q": "A large spill of I-131 solution in a nuclear medicine hot lab is classified as a major spill. The correct first steps are:",
    "o": [
-    "turn up the room ventilation and leave",
-    "clean it up alone right away and tell the RSO later",
-    "ignore it if it's short-lived",
-    "mop it into the sink",
-    "clear the area, prevent spread (cover with absorbent, limit traffic), shield if possible, close the room, and notify the RSO immediately"
+    "raise the room ventilation, then call the RSO",
+    "clean it up alone, then tell the RSO later",
+    "let it decay for a day, then survey the room",
+    "mop it toward the drain, then survey the floor",
+    "clear the area, contain it and notify the RSO"
    ],
    "a": 4,
-   "ex": "Major spills need RSO direction for decontamination, surveys and personnel monitoring. Minor spills can be handled by trained staff following procedures. Criteria for major versus minor depend on nuclide and activity.",
+   "ex": "What it's really asking: What comes first in a major spill.\n\nAnswer explained: People come first, then stopping the spread, then getting help. Move everyone who isn't needed out, cover the liquid with absorbent, keep people from walking through it, close the room and call the RSO. Cleanup waits for the RSO's direction. The wrong choices all start with something that spreads the iodine or delays the call.\n\nCHP exam takeaway: Major spill: clear, contain, call. Cleanup comes after the RSO is involved.",
    "why": [
-    "Can spread contamination.",
+    "Extra airflow can spread volatile iodine.",
     "Major spills need RSO direction.",
-    "Not acceptable.",
-    "Spreads contamination.",
+    "The spill would spread, and I-131 has an 8-day half-life.",
+    "This spreads contamination and may break sewer limits.",
     "Correct."
    ],
    "ref": [
@@ -4081,16 +4081,16 @@
     "1.6 cm",
     "2.7 cm",
     "3.2 cm",
-    "80 cm",
+    "9.0 cm",
     "0.8 cm"
    ],
    "a": 1,
-   "ex": "Number of TVLs = log₁₀(50) = 1.70.\nThickness = 1.70 × 1.6 = 2.7 cm.",
+   "ex": "What it's really asking: How many tenth-value layers give a factor of 50.\n\nAnswer explained: One tenth-value layer (TVL) cuts the dose rate by 10, and two cut it by 100. A factor of 50 is between them, and a log gives the exact number.\nFormula: n = log₁₀(F)\nFormula: x = n × TVL\nGiven: F = 50, the reduction needed; TVL = 1.6 cm of lead for Ir-192; x = the lead thickness\nAssume: The TVL is for a broad beam, so scatter is already included; Each layer cuts by the same factor\nStep 1: Find the number of layers: n = log₁₀(50) = 1.70.\nStep 2: Multiply by one layer: x = 1.70 × 1.6 = 2.7 cm.\nOne layer is 1.6 cm and two are 3.2, so the answer has to fall between them.\n\nCHP exam takeaway: Number of TVLs = log₁₀ of the reduction. Factor of 50 is 1.7 TVLs, or about 5.6 half-value layers.",
    "why": [
     "One TVL (factor 10).",
     "Correct.",
     "Two TVLs (factor 100).",
-    "Multiplied by 50.",
+    "Counts 5.6 half-value layers, but uses the TVL thickness.",
     "Half a TVL."
    ],
    "ref": [
@@ -4513,20 +4513,20 @@
    "diff": "Medium",
    "q": "Radiation-induced malformations of the embryo are most likely when exposure occurs:",
    "o": [
-    "during organogenesis (about 2-8 weeks after conception), with a threshold around 100-200 mGy",
-    "at any dose, with no threshold",
-    "only in the third trimester",
-    "in the first week (pre-implantation), when malformations are common",
-    "only after birth"
+    "about 2 to 8 weeks after conception",
+    "about 30 to 38 weeks after conception",
+    "about 16 to 25 weeks after conception",
+    "in the first week after conception",
+    "in the month before conception"
    ],
    "a": 0,
-   "ex": "Before implantation, the effect is all-or-none (death or no effect). During organogenesis, malformations are the main risk. Later, risks include growth effects and, at 8-15 weeks, reduced IQ at higher doses.",
+   "ex": "What it's really asking: When the organs are being built.\n\nAnswer explained: Damage shows up as a malformation only if it hits while an organ is forming, and that is about weeks 2 to 8. Earlier, the embryo either dies or recovers fully. Later, the organs are already there, so the concerns shift to growth and the brain. Malformations are thought to have a threshold of about 100 to 200 mGy, far above most diagnostic exams.\n\nCHP exam takeaway: Before implantation: all or none. Weeks 2 to 8: malformations. Weeks 8 to 15: the brain.",
    "why": [
     "Correct.",
-    "A threshold is assumed for malformations.",
-    "Malformation risk is lower.",
-    "All-or-none effect dominates then.",
-    "Not prenatal."
+    "The organs have formed by then.",
+    "Growth and brain effects are the main concern by then.",
+    "The effect is all-or-none this early.",
+    "Exposure before conception hasn't been shown to cause malformations in people."
    ],
    "ref": [
     "Johnson, Introduction to Health Physics, 5th ed. (McGraw-Hill, 2017), Ch. 7, Radiation Effects: Deterministic",
@@ -4617,20 +4617,20 @@
    "diff": "Hard",
    "q": "At elution, a Tc-99m eluate has 800 mCi Tc-99m and 80 µCi Mo-99 (0.10 µCi/mCi). Twelve hours later, the Mo-99/Tc-99m ratio is about (T½: Mo-99 66 h, Tc-99m 6.0 h):",
    "o": [
-    "0.05 µCi/mCi",
-    "0.35 µCi/mCi, above the 0.15 limit at administration",
-    "0.10 µCi/mCi, unchanged",
-    "0.88 µCi/mCi",
-    "0.15 µCi/mCi exactly"
+    "0.03 µCi/mCi",
+    "0.35 µCi/mCi",
+    "0.10 µCi/mCi",
+    "0.09 µCi/mCi",
+    "0.40 µCi/mCi"
    ],
    "a": 1,
-   "ex": "Mo-99 factor = e^(−0.693 × 12/66) = 0.882.\nTc-99m factor = e^(−0.693 × 12/6.0) = 0.25.\nRatio = 0.10 × 0.882/0.25 = 0.35 µCi/mCi.\nThe ratio rises with time because Tc-99m decays faster, so the limit in 35.204 must be met when the dose is given.",
+   "ex": "What it's really asking: What happens to the ratio when one nuclide fades faster.\n\nAnswer explained: Both nuclides decay, but Tc-99m goes much faster. The bottom of the ratio shrinks more than the top, so the ratio climbs. Find how much of each is left, then adjust the starting ratio.\nFormula: f = e^(−0.693 × t ÷ T½)\nFormula: R = R₀ × f_Mo ÷ f_Tc\nGiven: R₀ = 0.10 µCi/mCi at elution; t = 12 h; T½ = 66 h for Mo-99; T½ = 6.0 h for Tc-99m; f = the fraction of each one left\nAssume: No new Tc-99m is added; The little Tc-99m made by the Mo-99 in the vial is ignored\nStep 1: Find the Mo-99 left: f_Mo = e^(−0.693 × 12 ÷ 66) = 0.882.\nStep 2: Find the Tc-99m left: f_Tc = e^(−0.693 × 12 ÷ 6.0) = 0.25.\nStep 3: Adjust the ratio: R = 0.10 × 0.882 ÷ 0.25 = 0.35 µCi/mCi.\nThat is over the 0.15 limit in 10 CFR 35.204, even though the eluate passed at elution.\n\nCHP exam takeaway: The Mo-99 ratio goes up with time. The 0.15 µCi per mCi limit applies when the dose is given, not when the generator is eluted.",
    "why": [
-    "Ratio goes up, not down.",
+    "Divides the decay factors the wrong way around.",
     "Correct.",
     "Ignores decay.",
-    "Used Mo decay alone.",
-    "Not supported."
+    "Uses Mo-99 decay alone.",
+    "Uses Tc-99m decay alone."
    ],
    "ref": [
     "Johnson, Introduction to Health Physics, 5th ed. (McGraw-Hill, 2017), Ch. 4, Transformation Kinetics",
@@ -5059,7 +5059,7 @@
   },
   {
    "topic": "2.3",
-   "body": "Use and application asks you to apply limits and requirements to a situation.\n\nOccupational limits in 10 CFR 20.1201: 50 mSv (5 rem) total effective dose equivalent a year; 500 mSv to any organ or tissue and to skin or extremities; 150 mSv to the lens. Minors: 10% of adult limits. Embryo or fetus of a declared pregnant worker: 5 mSv over the pregnancy. Members of the public: 1 mSv a year and 0.02 mSv in any hour in unrestricted areas.\n\nMonitoring is required for workers likely to receive more than 10% of a limit. Postings follow dose-rate thresholds: radiation area above 0.05 mSv in an hour at 30 cm; high radiation area above 1 mSv in an hour at 30 cm; very high radiation area above 5 Gy in an hour at 1 m.\n\nEffluents are compared with Appendix B, Table 2 concentrations; sewer disposal with Table 3.",
+   "body": "Use and application asks you to apply limits and requirements to a situation.\n\nOccupational limits in 10 CFR 20.1201: 50 mSv (5 rem) total effective dose equivalent a year; 500 mSv to any organ or tissue and to skin or extremities; 150 mSv to the lens. Minors: 10% of adult limits. Embryo or fetus of a declared pregnant worker: 5 mSv over the pregnancy. Members of the public: 1 mSv a year and 0.02 mSv in any hour in unrestricted areas.\n\nMonitoring is required for adult workers likely to receive more than 10% of a limit, for minors and declared pregnant women likely to receive more than 1 mSv deep dose, and for anyone entering a high or very high radiation area. Postings follow dose-rate thresholds: radiation area above 0.05 mSv in an hour at 30 cm; high radiation area above 1 mSv in an hour at 30 cm; very high radiation area above 5 Gy in an hour at 1 m.\n\nEffluents are compared with Appendix B, Table 2 concentrations; sewer disposal with Table 3.",
    "refs": [
     "10 CFR 20.1201–20.1302, 20.1502, 20.1902 and Appendix B",
     "10 CFR 835 (DOE equivalents)",
@@ -5068,7 +5068,7 @@
   },
   {
    "topic": "3.2",
-   "body": "Assess significance by estimating dose and comparing it with limits and constraints.\n\nExternal: point-source gamma dose rate ≈ Γ × A ÷ d², with the specific gamma ray constant Γ for the nuclide; a rule of thumb is about 0.5 × E(MeV) × activity(Ci) R/h at 1 foot for each photon. Inverse square applies to point sources; line sources fall as 1/d close in. Beta skin dose rates from contamination can be large.\n\nInternal: committed dose = intake × dose coefficient, or intake ÷ ALI × 50 mSv. Airborne exposure in DAC-hours: 2,000 DAC-hours ≈ 50 mSv.\n\nEffective half-life: 1/Te = 1/Tp + 1/Tb.\n\nRisk: about 5% per sievert for fatal cancer in a population (ICRP 103 detriment-adjusted). Deterministic effects have thresholds: skin erythema near 2 Gy, cataract threshold now about 0.5 Gy.",
+   "body": "Assess significance by estimating dose and comparing it with limits and constraints.\n\nExternal: point-source gamma dose rate ≈ Γ × A ÷ d², with the specific gamma ray constant Γ for the nuclide; a rule of thumb is 6 × C(Ci) × E(MeV) × photons per decay in R/h at 1 foot, or about 0.5 × C × E × n at 1 meter. Inverse square applies to point sources; line sources fall as 1/d close in. Beta skin dose rates from contamination can be large.\n\nInternal: committed dose = intake × dose coefficient, or intake ÷ ALI × 50 mSv. Airborne exposure in DAC-hours: 2,000 DAC-hours ≈ 50 mSv.\n\nEffective half-life: 1/Te = 1/Tp + 1/Tb.\n\nRisk: about 5% per sievert for fatal cancer in a population (ICRP 103 detriment-adjusted). Deterministic effects have thresholds: skin erythema near 2 Gy, cataract threshold now about 0.5 Gy.",
    "refs": [
     "ICRP Publication 103, 2007",
     "ICRP Publication 118, 2012",
@@ -5086,7 +5086,7 @@
   },
   {
    "topic": "3.6",
-   "body": "Selection and evaluation of protective equipment and controls.\n\nRespirators: assigned protection factors (APFs) from 10 CFR 20 Appendix A, for example half-face air-purifying 10, full-face air-purifying 50, supplied-air and SCBA much higher depending on mode. The maximum use concentration is APF × DAC. Fit testing, medical clearance and training are required in a respiratory protection program.\n\nProtective clothing controls contamination, not external gamma dose. Lead aprons (0.25 to 0.5 mm lead equivalent) work for diagnostic x-ray scatter but not for high-energy gamma such as 511 keV or Cs-137. Beta shields and safety glasses protect eyes from betas.\n\nEvaluate whether a control works: compare survey or air sample results before and after, and check dosimetry trends.",
+   "body": "Selection and evaluation of protective equipment and controls.\n\nRespirators: assigned protection factors (APFs) from 10 CFR 20 Appendix A, for example half-face air-purifying 10, full-face air-purifying 100 (OSHA uses 50), supplied-air and SCBA much higher depending on mode. The maximum use concentration is APF × DAC. Fit testing, medical clearance and training are required in a respiratory protection program.\n\nProtective clothing controls contamination, not external gamma dose. Lead aprons (0.25 to 0.5 mm lead equivalent) work for diagnostic x-ray scatter but not for high-energy gamma such as 511 keV or Cs-137. Beta shields and safety glasses protect eyes from betas.\n\nEvaluate whether a control works: compare survey or air sample results before and after, and check dosimetry trends.",
    "refs": [
     "10 CFR 20.1701–20.1704 and Appendix A",
     "NUREG-0041 Rev. 1, Manual of Respiratory Protection Against Airborne Radioactive Material, 2001",
@@ -5095,7 +5095,7 @@
   },
   {
    "topic": "4.2",
-   "body": "Emergency response covers planning for and responding to radiological incidents.\n\nPriorities: lifesaving and medical care first, then protection of responders and public, then control of the source. Protective action guides (EPA PAG Manual) for the early phase: evacuation or sheltering when projected dose exceeds 10 to 50 mSv; potassium iodide for thyroid dose above set levels, lower for children. Emergency worker dose guidelines: up to 50 mSv for routine response, 100 mSv to protect valuable property, 250 mSv for lifesaving, with higher doses only by informed volunteers.\n\nNuclear power plants use emergency classes (unusual event, alert, site area emergency, general emergency) and planning zones of about 10 miles (plume) and 50 miles (ingestion).\n\nMedical response: contaminated injured patients are treated first and decontaminated as care allows; radiation does not delay lifesaving care.",
+   "body": "Emergency response covers planning for and responding to radiological incidents.\n\nPriorities: lifesaving and medical care first, then protection of responders and public, then control of the source. Protective action guides (EPA PAG Manual) for the early phase: evacuation or sheltering when projected dose exceeds 10 to 50 mSv; potassium iodide for thyroid dose above set levels, lower for children. Emergency worker dose guidelines: up to 50 mSv for routine response, 100 mSv to protect critical infrastructure, 250 mSv for lifesaving or protecting large populations, with higher doses only by informed volunteers.\n\nNuclear power plants use emergency classes (unusual event, alert, site area emergency, general emergency) and planning zones of about 10 miles (plume) and 50 miles (ingestion).\n\nMedical response: contaminated injured patients are treated first and decontaminated as care allows; radiation does not delay lifesaving care.",
    "refs": [
     "EPA, PAG Manual: Protective Action Guides and Planning Guidance for Radiological Incidents, 2017",
     "NUREG-0654/FEMA-REP-1 Rev. 2, 2019",

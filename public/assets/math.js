@@ -107,7 +107,7 @@ function display(sen){let s=sen.trim().replace(/[.]$/,''),label='',note='';if(!/
  return rows?{label,rows,note}:null}
 /* DOM */
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const INL=new RegExp('('+S1+'+)|('+S2+'+)|\\^\\(((?:[^()]|\\([^()]*\\))*)\\)|\\^([−-]?(?:\\d+(?:\\.\\d+)?|[A-Za-z]))|(?<=[A-Za-zα-ωΑ-Ωµ])_([A-Za-zα-ωΔ0-9]+)|(?<=[Tt])(½)|√(\\((?:[^()]|\\([^()]*\\))*\\)|[\\d.,]*\\d|[A-Za-zα-ω]+)','g');
+const INL=new RegExp('('+S1+'+)|('+S2+'+)|\\^\\(((?:[^()]|\\([^()]*\\))*)\\)|\\^([−-]?(?:\\d+(?:\\.\\d+)?|[A-Za-z]))|(?<=[A-Za-zα-ωΑ-ΩµḊḢẊĊ])_([A-Za-zα-ωΔ0-9]+)|(?<=[Tt])(½)|√(\\((?:[^()]|\\([^()]*\\))*\\)|[\\d.,]*\\d|[A-Za-zα-ω]+)','g');
 function inline(s,box){box=box||document.createDocumentFragment();let i=0;for(const m of s.matchAll(INL)){if(m.index>i)box.append(s.slice(i,m.index));i=m.index+m[0].length;
   if(m[1])box.append(el('sup',null,[...m[1]].map(c=>SUP[c]).join('')));
   else if(m[2])box.append(el('sub',null,[...m[2]].map(c=>SUB[c]).join('')));

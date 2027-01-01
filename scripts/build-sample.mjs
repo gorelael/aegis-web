@@ -42,7 +42,7 @@ window.AEGIS_DEMO={client:{from,rpc:()=>Promise.resolve({data:false,error:null})
 let out = app
   .replace(/<title>[^<]*<\/title>/, "<title>Free ABHP CHP Part I Exam Prep sample: 10 questions | Aegis Health Physics</title>")
   .replace('<meta name="robots" content="noindex">',
-    '<meta name="description" content="Try 10 free ABHP CHP Part I practice questions in the same study app as the full bank: filters, flashcards with worked solutions, timed exams, concept notes and progress tracking.">')
+    '<meta name="description" content="Try 10 free ABHP CHP Part I practice questions in the same study app as the full bank: filters, flashcards with worked solutions, timed exams and progress tracking.">')
   .replace('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>', demo)
   .replace(' aria-current="page">Education', '>Education');
 if (out === app || !out.includes("window.AEGIS_DEMO=")) throw new Error("Sample build failed: app page layout changed.");
