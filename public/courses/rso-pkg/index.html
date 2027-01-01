@@ -89,7 +89,9 @@ async function init(){
   sb.auth.onAuthStateChange((ev,s)=>{const was=session&&session.user&&session.user.id,now=s&&s.user&&s.user.id;session=s;if(ev==="SIGNED_IN"&&was===now)return;if(ev==="PASSWORD_RECOVERY")return newPassword();if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")route()});
   route();
 }
-async function courseCall(){const r=await fetch("/api/download?id="+COURSE,{headers:{Authorization:"Bearer "+session.access_token}});return {status:r.status,body:await r.json().catch(()=>({}))}}
+// Owner purchase test: open this page with ?test=1 (ends with ?test=0 or when the tab closes). Has no effect for customers.
+let trial="";try{const t=new URLSearchParams(location.search).get("test");if(t==="1")sessionStorage.setItem("aegisTest","1");if(t==="0")sessionStorage.removeItem("aegisTest");if(sessionStorage.getItem("aegisTest"))trial="&as=customer"}catch(e){}
+async function courseCall(){const r=await fetch("/api/download?id="+COURSE+trial,{headers:{Authorization:"Bearer "+session.access_token}});return {status:r.status,body:await r.json().catch(()=>({}))}}
 async function route(){
   if(!session)return auth("up");
   side.innerHTML="<p>Checking your access…</p>";
@@ -106,7 +108,7 @@ function files(b){
   side.innerHTML=whoLine()+`<h2>Your files</h2><p style="margin:0 0 10px">${until?"Download and update access through "+esc(until)+".":b.access&&b.access.tester?"Tester access.":"Owner access."}</p><ul style="list-style:none;margin:0;padding:0" id="fl">${[...b.files].sort((x,y)=>(y.name.endsWith(".zip")?1:0)-(x.name.endsWith(".zip")?1:0)).map(f=>`<li style="margin:8px 0"><button class="link" data-i="${f.i}" data-n="${esc(f.name)}" style="text-align:left${f.name.endsWith(".zip")?";font-weight:700":""}">${f.name.endsWith(".zip")?"All five files (.zip)":esc(f.name)}</button></li>`).join("")}</ul><div id="dout"></div><p class="fine">Open the files in Microsoft Word or another editor that reads .docx. Replace each highlighted field, have your RSO review, and keep the signed versions with your license records.</p>`;
   bindOut();
   side.querySelectorAll("button[data-i]").forEach(btn=>btn.onclick=async()=>{const out=document.getElementById("dout");out.innerHTML="";btn.disabled=true;
-    try{const r=await fetch("/api/download?id="+COURSE+"&f="+btn.dataset.i,{headers:{Authorization:"Bearer "+session.access_token}});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||"Download failed")}
+    try{const r=await fetch("/api/download?id="+COURSE+"&f="+btn.dataset.i+trial,{headers:{Authorization:"Bearer "+session.access_token}});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||"Download failed")}
       const blob=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=btn.dataset.n;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
     catch(e){out.innerHTML=msg(e.message,true)}btn.disabled=false});
 }

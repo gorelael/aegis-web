@@ -84,7 +84,9 @@ async function init(){
   sb.auth.onAuthStateChange((ev,s)=>{const was=session&&session.user&&session.user.id,now=s&&s.user&&s.user.id;session=s;if(ev==="SIGNED_IN"&&was===now)return;if(ev==="PASSWORD_RECOVERY")return newPassword();if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")route()});
   route();
 }
-async function courseCall(){const r=await fetch("/api/course?id="+COURSE,{headers:{Authorization:"Bearer "+session.access_token}});return {status:r.status,body:await r.json().catch(()=>({}))}}
+// Owner purchase test: open this page with ?test=1 (ends with ?test=0 or when the tab closes). Has no effect for customers.
+let trial="";try{const t=new URLSearchParams(location.search).get("test");if(t==="1")sessionStorage.setItem("aegisTest","1");if(t==="0")sessionStorage.removeItem("aegisTest");if(sessionStorage.getItem("aegisTest"))trial="&as=customer"}catch(e){}
+async function courseCall(){const r=await fetch("/api/course?id="+COURSE+trial,{headers:{Authorization:"Bearer "+session.access_token}});return {status:r.status,body:await r.json().catch(()=>({}))}}
 async function route(){
   if(!session)return auth("up");
   side.innerHTML="<p>Checking your access…</p>";

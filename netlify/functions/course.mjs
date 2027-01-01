@@ -10,7 +10,9 @@ export default async (req) => {
   if (!c || (c.kind !== "bundle" && !PAGES.has(c.page))) return json({ error: "Unknown course." }, 404);
   const user = await userFrom(req);
   if (!user) return json({ error: "Please sign in first." }, 401);
-  let access = isAdminEmail(user.email) ? { admin: true } : isTesterEmail(user.email) ? { tester: true } : null;
+  // Owner and tester accounts can ask to be treated as a customer (?as=customer), to test a purchase while Stripe is in test mode.
+  const trial = new URL(req.url).searchParams.get("as") === "customer" && (isAdminEmail(user.email) || isTesterEmail(user.email));
+  let access = trial ? null : isAdminEmail(user.email) ? { admin: true } : isTesterEmail(user.email) ? { tester: true } : null;
   if (!access) {
     const { data, error } = await admin().from("course_purchases").select("access_until")
       .eq("user_id", user.id).in("course_id", grantedBy(id)).eq("status", "active").gt("access_until", new Date().toISOString())
@@ -18,7 +20,7 @@ export default async (req) => {
     if (error) return json({ error: "Could not check your purchase. Please try again." }, 500);
     if (data && data.length) access = { until: data[0].access_until };
   }
-  const open = String(process.env.STRIPE_SECRET_KEY || "").startsWith("sk_live");
+  const open = trial || String(process.env.STRIPE_SECRET_KEY || "").startsWith("sk_live");
   if (!access) return json({ error: "No access yet.", price: c.price, name: c.name, open: open && c.sellable !== false, status: c.status || null }, 402);
   if (c.kind === "bundle") return json({ bundle: c.includes.map((k) => ({ id: k, name: COURSES[k].name, path: COURSES[k].path, kind: COURSES[k].kind || "course" })), access, open: open && c.sellable !== false });
   let html;
