@@ -29,8 +29,9 @@ for (const k of keys) {
   const used = [];
   const cite = (list) => list.split(",").map((r) => { if (!REFS[r]) throw new Error(`${k}: unknown reference ${r}`); if (!used.includes(r)) used.push(r); const j = used.indexOf(r) + 1; return `<a href="#ref-${j}" aria-label="Reference ${j}">${j}</a>`; }).join(",").replace(/^(.*)$/, '<sup class="ref">$1</sup>');
   const refd = (t) => t.replace(/\[([a-z0-9,]+)\]/g, (_, l) => cite(l));
-  const title = `${x.name} (${k}) Information: Half-life${g ? ", Dose Rate, Shielding" : " and Decay"} | Aegis`;
-  const desc = `${x.name} (${k}) half-life is ${hl}. Free decay calculator${g ? ", gamma constant, dose rate and lead half-value layers" : ", decay table and handling notes"}.`;
+  const title = `${k} Decay Calculator, Half-Life${g ? ", Dose Rate & Shielding" : " & Decay Table"} | Aegis`;
+  const hlAdj = hl.replace(" ", "-").replace(/s$/, "");
+  const desc = `Free ${x.name.toLowerCase()} decay calculator. Enter activity and time to see what's left, plus ${g ? "dose rate by distance, lead half-value layers" : "a decay table, handling notes"} and the ${hlAdj} half-life.`;
   const facts = [["Half-life", hl], ["Ten half-lives", (() => { let t = i.t * 10, u = i.u; if (u === "min" && t >= 120) { t /= 60; u = "h"; } if (u === "h" && t >= 72) { t /= 24; u = "d"; } if (u === "d" && t >= 730) { t /= 365.25; u = "y"; } return `${n(t)} ${UN[u]}`; })()], ["Main use", x.use], ["Decay", sentence(k).replace("Decays to", "To")]];
   if (x.photons.length) facts.push(["Main photons", x.photons.slice(0, 4).map(([e, y]) => `${n(e, 4)} keV (${n(y)}%)`).join(", ")]);
   if (g) facts.push(["Gamma constant", `${n(kids.length ? g : C.gamma(k))} R·cm<sup>2</sup>/(mCi·h)${kids.length ? ` alone, ${n(C.gamma(k))} with decay products` : ""}`]);
@@ -49,9 +50,9 @@ for (const k of keys) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title}</title>
+<title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta property="og:title" content="${title}">
+<meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
 <link rel="canonical" href="${SITE}${url(k)}">
@@ -68,7 +69,7 @@ ${header}
 <section class="hero short">
   <div class="wrap">
     <p class="crumb"><a href="/calculators/">Calculators</a></p>
-    <h1>${x.name} (${k})</h1>
+    <h1>${x.name} (${k}) Decay${g ? " and Dose Rate" : ""} Calculator</h1>
   </div>
 </section>
 <main><div class="wrap">
