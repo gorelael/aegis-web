@@ -4,7 +4,10 @@
    Smith DS, Stabin MG. Health Phys 102(3):271-291, 2012, Table 1. Every value was recomputed from ICRP 107 emissions.
    Lead layers that came out thinner than narrow-beam attenuation (NIST) were raised to the narrow-beam thickness.
    Pd-103 includes the Rh-103m x-rays (+10.4%). WITH: decay products in equilibrium, as activity per unit parent activity.
-   Concrete and steel layers (cm: HVL, TVL): OSHA, Shielding Layer Examples. */
+   AR: broad-beam transmission fits (Archer equation) for materials other than lead: alpha (1/mm), beta (1/mm), gamma.
+   O: Oumano et al., J Appl Clin Med Phys 2025, doi:10.1002/acm2.70084, Table 2. Every fit reproduces their Table 3 layers.
+   P: Papagiannis et al., Med Phys 35(11), 2008, Table II. Every fit reproduces their first layers.
+   Densities (g/cm3): concrete 2.3, lightweight concrete 1.6, window glass 2.5, steel 7.85 (O) or 8.02 (P). */
 (function(root){
   const MIN=60,H=3600,D=86400,Y=365.25*86400;
   const TIME={s:1,min:MIN,h:H,d:D,y:Y};
@@ -17,7 +20,19 @@
   const ISO={};
   HL.split(";").forEach(r=>{const [n,t,u]=r.split(" ");ISO[n]={t:+t,u}});
   PH.split(";").forEach(r=>{const [n,g,pb]=r.split("|");if(!ISO[n])ISO[n]={};Object.assign(ISO[n],{g:+g,pb:pb.split(",").map(Number)})});
-  Object.assign(ISO["Cs-137"],{concrete:[4.8,15.7],steel:[1.6,5.3]});Object.assign(ISO["Co-60"],{concrete:[6.6,20.8],steel:[2.1,6.9]});
+  const AR={
+    "Tc-99m":{concrete:[.03102,-.01729,.3622],lightweight:[.02047,-.01122,.4389],steel:[.1581,-.04346,.2602],glass:[.03419,-.02009,.3076]},
+    "Lu-177":{concrete:[.02477,-.01173,.4404],lightweight:[.01615,-.007056,.5194],steel:[.0797,2.243,28.74],glass:[.02456,-.01197,.648]},
+    "I-131":{concrete:[.02062,-.0122,.4179],lightweight:[.01363,-.007896,.4847],steel:[.05786,-.02574,.8742],glass:[.02191,-.01319,.4497]},
+    "F-18":{concrete:[.01558,-.008775,.86],lightweight:[.01126,-.006463,.7475],steel:[.05032,-.02632,1.223]},
+    "Yb-169":{concrete:[.02054,.002681,1.806],steel:[.07914,2.82,6.094]},
+    "Ir-192":{concrete:[.0166,-.009368,1.159],steel:[.05594,-.02669,1.546]},
+    "Au-198":{concrete:[.01695,-.009612,.9503],steel:[.05877,-.03062,1.056]},
+    "Cs-137":{concrete:[.01433,-.007381,.8375],steel:[.04826,-.02337,.8206]},
+    "Co-60":{concrete:[.01095,-.005377,.8254],steel:[.03542,-.01654,.8584]}
+  };
+  // Their penetrating photons are the same 511 keV pair as F-18
+  ["C-11","N-13","O-15"].forEach(n=>AR[n]=AR["F-18"]);
   // Isotopes offered in the dose rate and shielding tools
   const RATE=Object.keys(ISO).filter(n=>ISO[n].g&&ISO[n].t&&!HIDE.includes(n));
   const parts=k=>[[k,1]].concat(Object.entries(WITH[k]||{}));
@@ -59,45 +74,50 @@
   const lineRate=(iso,mCi,L,h)=>1000*gamma(iso)*(mCi/L)/h*2*Math.atan(L/(2*h));
   const discRate=(iso,mCi,R,h)=>1000*Math.PI*gamma(iso)*(mCi/(Math.PI*R*R))*Math.log1p(R*R/(h*h));
 
-  // Published (thickness cm, transmission) points for an isotope and material
-  function curve(iso,mat){
-    const i=ISO[iso];
-    if(mat==="lead")return [[0,1]].concat(i.pb.map((x,n)=>[x/10,[.5,.25,.1,.01,.001][n]]));
-    const [h,t]=i[mat]; return [[0,1],[h,.5],[t,.1],[2*t,.01],[3*t,.001]];
+  // Archer equation, thickness in cm. Used down to 0.1% transmission, like the lead layers.
+  const archer=([a,b,g],x)=>{const t=Math.pow((1+b/a)*Math.exp(a*g*x*10)-b/a,-1/g);return t<.001*(1-1e-9)?null:t};
+  const archerX=([a,b,g],T)=>T>=1?0:T<.001*(1-1e-9)?null:Math.log((Math.pow(T,-g)+b/a)/(1+b/a))/(a*g)/10;
+  // Leaded glass is entered by its lead equivalence, so it follows the lead layers
+  const asLead=m=>m==="lead"||m==="leadglass";
+  // Published (thickness cm, transmission) points for lead
+  function curve(iso){
+    return [[0,1]].concat(ISO[iso].pb.map((x,n)=>[x/10,[.5,.25,.1,.01,.001][n]]));
   }
   // Straight line in log(transmission) between points; null past the last one
   function single(iso,mat,x){
-    const c=curve(iso,mat);
+    const c=curve(iso);
     for(let n=1;n<c.length;n++)if(x<=c[n][0]){
       const f=(x-c[n-1][0])/(c[n][0]-c[n-1][0]);
       return Math.exp(Math.log(c[n-1][1])*(1-f)+Math.log(c[n][1])*f);
     }
     return null;
   }
-  const deepest=(iso,mat)=>Math.max(...(mat==="lead"?parts(iso).map(p=>p[0]):[iso]).map(n=>curve(n,mat).at(-1)[0]));
+  const deepest=(iso,mat)=>Math.max(...parts(iso).map(p=>curve(p[0]).at(-1)[0]));
   // Isotope plus decay products: each part follows its own curve, weighted by its share of the unshielded rate.
   // Past a part's last published layer it is held at 0.1%, which overstates it slightly.
   function transmission(iso,mat,x){
-    if(mat!=="lead"||!WITH[iso])return single(iso,mat,x);
+    if(!asLead(mat))return archer(AR[iso][mat],x);
+    if(!WITH[iso])return single(iso,mat,x);
     if(x>deepest(iso,mat))return null;
     let s=0;parts(iso).forEach(([n,r])=>{const t=single(n,mat,x);s+=r*ISO[n].g*(t===null?.001:t)});
     return s/gamma(iso);
   }
   function thickness(iso,mat,T){
-    if(mat!=="lead"||!WITH[iso])return singleThickness(iso,mat,T);
+    if(!asLead(mat))return archerX(AR[iso][mat],T);
+    if(!WITH[iso])return singleThickness(iso,mat,T);
     if(T>=1)return 0;let lo=0,hi=deepest(iso,mat);if(T<.001*(1-1e-9))return null;
     for(let n=0;n<80;n++){const m=(lo+hi)/2;if(transmission(iso,mat,m)>T)lo=m;else hi=m}return hi;
   }
   function singleThickness(iso,mat,T){
     if(T>=1)return 0;
-    const c=curve(iso,mat);
+    const c=curve(iso);
     for(let n=1;n<c.length;n++)if(T>=c[n][1]*(1-1e-12)){
       const f=Math.log(T/c[n-1][1])/Math.log(c[n][1]/c[n-1][1]);
       return c[n-1][0]+f*(c[n][0]-c[n-1][0]);
     }
     return null;
   }
-  const materials=k=>["lead","concrete","steel"].filter(m=>m==="lead"?ISO[k].pb:ISO[k][m]);
+  const materials=k=>["lead","leadglass","concrete","lightweight","steel","glass"].filter(m=>asLead(m)?ISO[k].pb:AR[k]&&AR[k][m]);
   // Patient release. DRAFT holds DG-8070 (August 2026) Tables 1 and 3 release thresholds in mCi: [other people, 5 mSv], [caregiver, 50 mSv].
   const DRAFT={"Cu-64":[1000,2600],"F-18":[1400,3500],"Ga-67":[230,570],"Ga-68":[2400,5900],"I-123":[720,1800],"I-124":[22,54],"I-125":[8,20],"I-131":[34,86],"In-111":[68,170],"Lu-177":[440,1100],"Ra-223":[29,73],"Sm-153":[720,1800],"Tc-99m":[3200,8100],"Tl-201":[130,320],"Zr-89":[23,57]};
   // Regulatory Guide 8.39 Rev. 1, Table B-1: uptake fractions and effective half-lives (days)

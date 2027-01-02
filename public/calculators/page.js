@@ -88,22 +88,22 @@
   // Shielding
   isoList($("shIso"),C.RATE,plus,"Tc-99m",["custom","Enter my own half-value layer"]);opt($("shU"),RATE,"mR/h");
   opt($("shXU"),["mm","cm","in"],"mm");opt($("shHU"),["mm","cm","in"],"mm");
-  const cap=s=>s[0].toUpperCase()+s.slice(1);let last=null;
+  const MAT={lead:["Lead","lead"],leadglass:["Leaded glass","lead equivalence in leaded glass"],concrete:["Concrete, regular","regular concrete"],lightweight:["Concrete, lightweight","lightweight concrete"],steel:["Steel","steel"],glass:["Window glass, no lead","window glass"]};let last=null;
   bind("shForm",()=>{
     const k=$("shIso").value,cu=k==="custom",back=$("shMode").value==="thick",u=$("shU").value;
-    if(!cu&&k!==last){const keep=$("shMat").value,m=C.materials(k);opt($("shMat"),m.map(x=>[x,cap(x)]),m.includes(keep)?keep:"lead")}
+    if(!cu&&k!==last){const keep=$("shMat").value,m=C.materials(k);opt($("shMat"),m.map(x=>[x,MAT[x][0]]),m.includes(keep)?keep:"lead")}
     last=k;show("shMatRow",!cu);show("shHRow",cu);show("shXRow",!back);show("shTRow",back);$("shTU").textContent=u;
-    const mat=$("shMat").value,r=pos("shR"),hv=cu?pos("shH")*C.LEN[$("shHU").value]:0;
-    const len=c=>c<1?fmt(c*10,3)+" mm":fmt(c,3)+" cm",name=cu?"shield":mat;
+    const mat=$("shMat").value,pbg=!cu&&mat==="leadglass";show("shPb",pbg);show("shOnly",!cu&&C.materials(k).length<3);$("shXL").textContent=pbg?"Lead equivalence of the glass":"Shield thickness";const r=pos("shR"),hv=cu?pos("shH")*C.LEN[$("shHU").value]:0;
+    const len=c=>c<1?fmt(c*10,3)+" mm":fmt(c,3)+" cm",name=cu?"shield":MAT[mat][1];
     if(back){const t=pos("shT");if(isNaN(r+t+hv))return need("shOut");
       if(t>=r)return need("shOut","The target needs to be lower than the unshielded rate.");
       const x=cu?hv*Math.log2(r/t):C.thickness(k,mat,t/r);
       if(x===null)return need("shOut","That is more than a 1,000-fold reduction, which is past the published data. Have a qualified expert work this one out.");
-      out("shOut",len(x)+" of "+name,"to go from "+fmt(r)+" to "+fmt(t)+" "+u,"That is "+fmt(x/2.54,3)+" inches.",!cu&&"The math shows the transmission you need. The thickness comes from the published layers.");return W.show("shOut",cu?W.hvlX(r,t,hv,u,x):W.transX(r,t,u))}
+      out("shOut",len(x)+" of "+name,"to go from "+fmt(r)+" to "+fmt(t)+" "+u,pbg?"That is the lead equivalence to ask the glass maker for, not the thickness of the glass.":"That is "+fmt(x/2.54,3)+" inches.",!cu&&"The math shows the transmission you need. The thickness comes from published shielding data.");return W.show("shOut",cu?W.hvlX(r,t,hv,u,x):W.transX(r,t,u))}
     const x=nonneg("shX")*C.LEN[$("shXU").value];if(isNaN(r+x+hv))return need("shOut");
     const T=cu?Math.pow(2,-x/hv):C.transmission(k,mat,x);
     if(T===null)return need("shOut","That is thicker than the published data covers (0.1% transmission). The rate behind it would be below "+fmt(r/1000,3)+" "+u+".");
-    out("shOut",fmt(r*T,3)+" "+u,"behind the shield. "+fmt(100*T,3)+"% gets through.",!cu&&"Transmission comes from the published layers.");W.show("shOut",cu?W.hvl(r,x,hv,u,r*T):W.trans(r,T,u,r*T));
+    out("shOut",fmt(r*T,3)+" "+u,"behind the shield. "+fmt(100*T,3)+"% gets through.",!cu&&"Transmission comes from published shielding data.");W.show("shOut",cu?W.hvl(r,x,hv,u,r*T):W.trans(r,T,u,r*T));
   });
 
   // Units
