@@ -31,8 +31,32 @@
     "Cs-137":{concrete:[.01433,-.007381,.8375],steel:[.04826,-.02337,.8206]},
     "Co-60":{concrete:[.01095,-.005377,.8254],steel:[.03542,-.01654,.8584]}
   };
+  // CA: Aegis calculations for what those papers don't cover. Photon Monte Carlo through a wide slab, scored as deep dose, plus 5% thickness.
+  // Three numbers are an Archer fit as above. Five are the HVL, QVL, TVL, CVL and MVL in mm, for the one case the fit didn't follow.
+  const CA={
+    "In-111":{concrete:[0.020743,-0.01443,1.2594],steel:[0.077678,-0.041009,1.7662],aluminum:[0.023064,-0.016053,1.3292]},
+    "I-123":{concrete:[0.019157,-0.015774,3.428],steel:[10.091,18.06,28.938,64.291,110.555],aluminum:[0.021749,-0.017104,2.9203]},
+    "Ga-67":{concrete:[0.018161,-0.011342,1.9205],steel:[0.060235,0.12751,33.115],aluminum:[0.020412,-0.012593,1.9044]},
+    "Ga-68":{concrete:[0.014426,-0.0092882,1.2968],steel:[0.048419,-0.029286,1.2889],aluminum:[0.016084,-0.010425,1.3764]},
+    "Tl-201":{concrete:[0.026975,-0.026908,26.968],steel:[0.099902,0.53624,1.2931],aluminum:[0.030316,-0.030241,29.43]},
+    "Cu-64":{concrete:[0.01429,-0.0092587,1.3737],steel:[0.047677,-0.028902,1.3919],aluminum:[0.016143,-0.01041,1.3355]},
+    "Zr-89":{concrete:[0.012078,-0.0071041,1.1601],steel:[0.038554,-0.02151,1.2786],aluminum:[0.013439,-0.007965,1.2542]},
+    "Tc-99m":{aluminum:[0.028177,-0.020053,1.289]},
+    "Lu-177":{aluminum:[0.023895,-0.013426,1.2049]},
+    "I-131":{aluminum:[0.017976,-0.011482,1.3039]},
+    "F-18":{aluminum:[0.017142,-0.011122,1.11]},
+    "Yb-169":{aluminum:[0.022447,0.0058534,1.4392]},
+    "Ir-192":{aluminum:[0.018166,-0.011652,1.2683]},
+    "Au-198":{aluminum:[0.018316,-0.012052,1.168]},
+    "Cs-137":{aluminum:[0.015434,-0.0096419,1.0776]},
+    "Co-60":{aluminum:[0.011757,-0.0066576,0.98208]}
+  };
+  const CALCD={};
+  for(const n in CA){AR[n]=AR[n]||{};CALCD[n]={};for(const m in CA[n])if(!AR[n][m]){AR[n][m]=CA[n][m];CALCD[n][m]=1}}
+  // Lightweight concrete where it wasn't published: the same isotope's regular concrete, scaled by density (2.3 to 1.6 g/cm3)
+  for(const n in AR)if(!AR[n].lightweight){const [a,b,g]=AR[n].concrete;AR[n].lightweight=[a*1.6/2.3,b*1.6/2.3,g];CALCD[n]=CALCD[n]||{};CALCD[n].lightweight=CALCD[n].concrete?1:2}
   // Their penetrating photons are the same 511 keV pair as F-18
-  ["C-11","N-13","O-15"].forEach(n=>AR[n]=AR["F-18"]);
+  ["C-11","N-13","O-15"].forEach(n=>{AR[n]=AR["F-18"];CALCD[n]=CALCD["F-18"]});
   // Isotopes offered in the dose rate and shielding tools
   const RATE=Object.keys(ISO).filter(n=>ISO[n].g&&ISO[n].t&&!HIDE.includes(n));
   const parts=k=>[[k,1]].concat(Object.entries(WITH[k]||{}));
@@ -75,8 +99,12 @@
   const discRate=(iso,mCi,R,h)=>1000*Math.PI*gamma(iso)*(mCi/(Math.PI*R*R))*Math.log1p(R*R/(h*h));
 
   // Archer equation, thickness in cm. Used down to 0.1% transmission, like the lead layers.
-  const archer=([a,b,g],x)=>{const t=Math.pow((1+b/a)*Math.exp(a*g*x*10)-b/a,-1/g);return t<.001*(1-1e-9)?null:t};
-  const archerX=([a,b,g],T)=>T>=1?0:T<.001*(1-1e-9)?null:Math.log((Math.pow(T,-g)+b/a)/(1+b/a))/(a*g)/10;
+  const line5=(c,x)=>{for(let n=1;n<6;n++)if(x<=c[n][0]){const f=(x-c[n-1][0])/(c[n][0]-c[n-1][0]);return Math.exp(Math.log(c[n-1][1])*(1-f)+Math.log(c[n][1])*f)}return null};
+  const pts=p=>[[0,1]].concat(p.map((x,n)=>[x/10,[.5,.25,.1,.01,.001][n]]));
+  const archer=(p,x)=>{if(p.length===5)return line5(pts(p),x);const [a,b,g]=p,t=Math.pow((1+b/a)*Math.exp(a*g*x*10)-b/a,-1/g);return t<.001*(1-1e-9)?null:t};
+  const archerX=(p,T)=>{if(T>=1)return 0;if(T<.001*(1-1e-9))return null;
+    if(p.length===5){const c=pts(p);for(let n=1;n<6;n++)if(T>=c[n][1]*(1-1e-12)){const f=Math.log(T/c[n-1][1])/Math.log(c[n][1]/c[n-1][1]);return c[n-1][0]+f*(c[n][0]-c[n-1][0])}return null}
+    const [a,b,g]=p;return Math.log((Math.pow(T,-g)+b/a)/(1+b/a))/(a*g)/10};
   // Leaded glass is entered by its lead equivalence, so it follows the lead layers
   const asLead=m=>m==="lead"||m==="leadglass";
   // Published (thickness cm, transmission) points for lead
@@ -117,7 +145,9 @@
     }
     return null;
   }
-  const materials=k=>["lead","leadglass","concrete","lightweight","steel","glass"].filter(m=>asLead(m)?ISO[k].pb:AR[k]&&AR[k][m]);
+  const materials=k=>["lead","leadglass","concrete","lightweight","steel","aluminum","glass"].filter(m=>asLead(m)?ISO[k].pb:AR[k]&&AR[k][m]);
+  // "published", "calculated" (Aegis) or "scaled" (published regular concrete scaled by density)
+  const basis=(k,m)=>["published","calculated","scaled"][(CALCD[k]&&CALCD[k][m])||0];
   // Patient release. DRAFT holds DG-8070 (August 2026) Tables 1 and 3 release thresholds in mCi: [other people, 5 mSv], [caregiver, 50 mSv].
   const DRAFT={"Cu-64":[1000,2600],"F-18":[1400,3500],"Ga-67":[230,570],"Ga-68":[2400,5900],"I-123":[720,1800],"I-124":[22,54],"I-125":[8,20],"I-131":[34,86],"In-111":[68,170],"Lu-177":[440,1100],"Ra-223":[29,73],"Sm-153":[720,1800],"Tc-99m":[3200,8100],"Tl-201":[130,320],"Zr-89":[23,57]};
   // Regulatory Guide 8.39 Rev. 1, Table B-1: uptake fractions and effective half-lives (days)
@@ -130,5 +160,5 @@
     }else{const T=teff||Tp;fb=T/Tp;now=k*T*(Tp>1?.25:1)}
     return {Tp,now,other:.5*n*mci*fb/DRAFT[iso][0],care:5*n*mci*fb/DRAFT[iso][1]};
   }
-  root.CALC={ISO,TIME,LEN,UNITS,MED,MORE,RATE,WITH,gamma,find,halfLifeSec,decay,timeTo,rateAt,distFor,exposureRate,lineRate,discRate,transmission,thickness,materials,release,DRAFT,convert};
+  root.CALC={ISO,TIME,LEN,UNITS,MED,MORE,RATE,WITH,gamma,find,halfLifeSec,decay,timeTo,rateAt,distFor,exposureRate,lineRate,discRate,transmission,thickness,materials,basis,release,DRAFT,convert};
 })(typeof window!=="undefined"?window:globalThis);
